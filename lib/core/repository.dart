@@ -13,10 +13,14 @@ class CeeRepository {
     if (!AppConfig.isSupabaseConfigured) return DemoData.examSets;
     final rows = await Supabase.instance.client
         .from('exam_sets')
-        .select('id, title, description, set_type, duration_minutes, negative_mark')
+        .select('id, title, description, set_type, duration_minutes, negative_mark, exam_set_questions(count)')
         .eq('is_published', true)
         .order('id');
     return (rows as List).map((r) {
+      final countList = r['exam_set_questions'] as List?;
+      final qCount = (countList != null && countList.isNotEmpty)
+          ? (countList.first['count'] as int? ?? 0)
+          : 0;
       return ExamSet(
         id: r['id'] as int,
         title: r['title'] as String,
@@ -24,7 +28,7 @@ class CeeRepository {
         setType: r['set_type'] as String,
         durationMinutes: r['duration_minutes'] as int,
         negativeMark: (r['negative_mark'] as num).toDouble(),
-        questionCount: 200,
+        questionCount: qCount,
       );
     }).toList();
   }
