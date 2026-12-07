@@ -1,0 +1,23 @@
+{
+  "name": "CEE Prep Nepal — High-Yield Predictor & Mock Simulator",
+  "short_name": "CEE Prep",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F766E",
+  "description": "Nepal MEC CEE past-paper analytics, predicted mock tests, and Personal ROI Study Radar.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "subject": "Physics",
+    "chapter": "Optics & Wave Optics",
+    "concept": "Lens Maker Formula & Power",
+    "stem": "A convex lens of focal length $20\\text{ cm}$ in air ($\\mu = 1.5$) is immersed in a liquid of refractive index $1.5$. Its new focal length becomes:",
+    "options": ["$20\\text{ cm}$", "$40\\text{ cm}$", "$0\\text{ cm}$", "$\\infty$"],
+    "correct_index": 3,
+    "explanation": "When $\\mu_g = \\mu_l$, $1/f = 0$, so $f = \\infty$.",
+    "source_type": "memory_based",
+    "exam_year_bs": 2080,
+    "difficulty": 2
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Optics & Wave Optics",
+    "concept": "Lens Maker Formula & Power",
+    "stem": "Two thin lenses of power $+4\\text{ D}$ and $-2\\text{ D}$ are placed in contact. The focal length of the combination is:",
+    "options": ["$+50\\text{ cm}$", "$-50\\text{ cm}$", "$+25\\text{ cm}$", "$+20\\text{ cm}$"],
+    "correct_index": 0,
+    "explanation": "Net power $P = +4 - 2 = +2\\text{ D}$, hence $f = 100 / 2 = +50\\text{ cm}$.",
+    "source_type": "memory_based",
+    "exam_year_bs": 2079,
+    "difficulty": 1
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Mechanics & Gravitation",
+    "concept": "Escape Velocity & Orbital Speed",
+    "stem": "If the orbital velocity of a satellite just above Earth's surface is $v_o$, what is the escape velocity $v_e$ from the same orbit?",
+    "options": ["$v_o$", "$\\sqrt{2} v_o$", "$2 v_o$", "$v_o / \\sqrt{2}$"],
+    "correct_index": 1,
+    "explanation": "Escape velocity $v_e = \\sqrt{2gR} = \\sqrt{2} v_o$.",
+    "source_type": "memory_based",
+    "exam_year_bs": 2081,
+    "difficulty": 1
+  }
+]
