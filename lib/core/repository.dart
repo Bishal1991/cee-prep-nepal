@@ -279,6 +279,7 @@ class CeeRepository {
       final srcOk = switch (config.sourceFilter) {
         MockSourceFilter.all => true,
         MockSourceFilter.memoryBased => q.sourceType == QuestionSourceType.memoryBased,
+        MockSourceFilter.preMec => q.sourceType == QuestionSourceType.preMec,
         MockSourceFilter.predicted => q.sourceType == QuestionSourceType.predicted,
       };
       return subOk && chOk && conOk && srcOk;

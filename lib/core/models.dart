@@ -117,7 +117,7 @@ class ExamSet {
   });
 }
 
-enum MockSourceFilter { all, memoryBased, predicted }
+enum MockSourceFilter { all, memoryBased, preMec, predicted }
 
 class CustomMockConfig {
   final String title;

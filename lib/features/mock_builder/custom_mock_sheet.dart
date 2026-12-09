@@ -60,6 +60,7 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
       final srcOk = switch (_sourceFilter) {
         MockSourceFilter.all => true,
         MockSourceFilter.memoryBased => q.sourceType == QuestionSourceType.memoryBased,
+        MockSourceFilter.preMec => q.sourceType == QuestionSourceType.preMec,
         MockSourceFilter.predicted => q.sourceType == QuestionSourceType.predicted,
       };
       return subOk && chOk && conOk && srcOk;
@@ -84,6 +85,9 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
     }
     if (_selectedSubjects.isNotEmpty && _selectedSubjects.length < 5) {
       return '${_selectedSubjects.join(' + ')} Mock ($actualCount Qs)';
+    }
+    if (_sourceFilter == MockSourceFilter.preMec) {
+      return 'IOM/MOE Archive Custom Mock ($actualCount Qs)';
     }
     if (_sourceFilter == MockSourceFilter.predicted) {
       return 'AI-Predicted Custom Mock ($actualCount Qs)';
@@ -128,7 +132,7 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                     ? 0
                     : (effectiveCount * 0.9).ceil().clamp(5, 180);
 
-                final countChoices = [10, 20, 30, 50, 100];
+                final countChoices = [10, 20, 50, 100, 200];
 
                 return Column(
                   mainAxisSize: MainAxisSize.min,
@@ -186,6 +190,11 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                           avatar: const Icon(Icons.workspace_premium, size: 16, color: AppColors.warning),
                           label: const Text('100-Q Half-Mock'),
                           onPressed: () => _applyPreset(count: 100, weighted: true),
+                        ),
+                        ActionChip(
+                          avatar: const Icon(Icons.emoji_events_rounded, size: 16, color: AppColors.danger),
+                          label: const Text('200-Q Full CEE (3 hr)'),
+                          onPressed: () => _applyPreset(count: 200, weighted: true),
                         ),
                       ],
                     ),
@@ -363,12 +372,17 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                           onSelected: (_) => setState(() => _sourceFilter = MockSourceFilter.all),
                         ),
                         ChoiceChip(
-                          label: const Text('Memory-Based Past'),
+                          label: const Text('CEE Recalled'),
                           selected: _sourceFilter == MockSourceFilter.memoryBased,
                           onSelected: (_) => setState(() => _sourceFilter = MockSourceFilter.memoryBased),
                         ),
                         ChoiceChip(
-                          label: const Text('AI-Predicted Only'),
+                          label: const Text('IOM/MOE Archive'),
+                          selected: _sourceFilter == MockSourceFilter.preMec,
+                          onSelected: (_) => setState(() => _sourceFilter = MockSourceFilter.preMec),
+                        ),
+                        ChoiceChip(
+                          label: const Text('AI-Predicted'),
                           selected: _sourceFilter == MockSourceFilter.predicted,
                           onSelected: (_) => setState(() => _sourceFilter = MockSourceFilter.predicted),
                         ),
