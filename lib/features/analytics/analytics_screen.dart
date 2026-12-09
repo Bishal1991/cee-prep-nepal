@@ -1,6 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../app.dart';
 import '../../core/demo_data.dart';
 import '../../core/models.dart';
@@ -95,7 +96,35 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
               children: filtered
                   .map((c) => Padding(
                         padding: const EdgeInsets.only(bottom: 10),
-                        child: _ConceptInsightCard(concept: c),
+                        child: _ConceptInsightCard(
+                          concept: c,
+                          onPractice: () async {
+                            final qs = await ref
+                                .read(ceeRepositoryProvider)
+                                .fetchQuestionsForConcept(c.id);
+                            if (!context.mounted) return;
+                            if (qs.isEmpty) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('No published questions yet for this concept.'),
+                                ),
+                              );
+                              return;
+                            }
+                            context.push(
+                              '/exam/custom',
+                              extra: CustomMockConfig(
+                                title: '${c.conceptName} Drill',
+                                questionCount: qs.length,
+                                durationMinutes: (qs.length * 2).clamp(5, 30),
+                                negativeMark: 0.0,
+                                shuffle: false,
+                                studyMode: true,
+                                explicitQuestions: qs,
+                              ),
+                            );
+                          },
+                        ),
                       ))
                   .toList(),
             );
@@ -173,8 +202,12 @@ class _SubjectQuotaChart extends StatelessWidget {
 
 class _ConceptInsightCard extends StatelessWidget {
   final ConceptInsight concept;
+  final VoidCallback onPractice;
 
-  const _ConceptInsightCard({required this.concept});
+  const _ConceptInsightCard({
+    required this.concept,
+    required this.onPractice,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -233,6 +266,15 @@ class _ConceptInsightCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(4),
               backgroundColor: AppColors.canvas,
               color: concept.isOverdue ? AppColors.warning : AppColors.primary,
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                onPressed: onPractice,
+                icon: const Icon(Icons.menu_book_rounded, size: 16),
+                label: const Text('Practice Topic'),
+              ),
             ),
           ],
         ),

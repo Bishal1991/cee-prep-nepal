@@ -10,9 +10,16 @@ import '../../core/widgets/latex_text.dart';
 import '../flagging/flag_question_dialog.dart';
 
 class ExamSimulatorScreen extends ConsumerStatefulWidget {
-  final int examSetId;
+  final int? examSetId;
+  final CustomMockConfig? customConfig;
+  final bool studyMode;
 
-  const ExamSimulatorScreen({super.key, required this.examSetId});
+  const ExamSimulatorScreen({
+    super.key,
+    this.examSetId,
+    this.customConfig,
+    this.studyMode = false,
+  });
 
   @override
   ConsumerState<ExamSimulatorScreen> createState() => _ExamSimulatorScreenState();
@@ -25,29 +32,52 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
   final Map<int, int> _selectedAnswers = {};
   final Set<int> _markedForReview = {};
   bool _submitted = false;
+  bool _studyMode = false;
   int _secondsLeft = 15 * 60;
+  double _negativeMark = 0.25;
+  String _examTitle = 'CEE Practice Exam';
   Timer? _timer;
   final FocusNode _keyboardFocus = FocusNode();
-
-  static const double _negativeMark = 0.25;
 
   @override
   void initState() {
     super.initState();
+    _studyMode = widget.studyMode || (widget.customConfig?.studyMode ?? false);
     _loadQuestions();
   }
 
   Future<void> _loadQuestions() async {
-    final questions = await ref
-        .read(ceeRepositoryProvider)
-        .fetchQuestionsForSet(widget.examSetId);
+    final repo = ref.read(ceeRepositoryProvider);
+    final List<Question> questions;
+    int durationMin = 15;
+    double negMark = 0.25;
+    String title = 'CEE Practice Exam';
+
+    if (widget.customConfig != null) {
+      final cfg = widget.customConfig!;
+      questions = await repo.buildCustomMockQuestions(cfg);
+      durationMin = cfg.durationMinutes;
+      negMark = cfg.negativeMark;
+      title = cfg.title;
+    } else {
+      final setId = widget.examSetId ?? 1;
+      questions = await repo.fetchQuestionsForSet(setId);
+      final sets = await repo.fetchExamSets();
+      final match = sets.where((s) => s.id == setId).firstOrNull;
+      title = match?.title ?? 'CEE Exam Set #$setId';
+      durationMin = match?.durationMinutes ?? (questions.length >= 100 ? 180 : 15);
+      negMark = match?.negativeMark ?? 0.25;
+    }
+
     if (!mounted) return;
     setState(() {
       _questions = questions;
       _loading = false;
-      _secondsLeft = (questions.length >= 100 ? 180 : 15) * 60;
+      _secondsLeft = durationMin * 60;
+      _negativeMark = negMark;
+      _examTitle = title;
     });
-    _startTimer();
+    if (questions.isNotEmpty && !_studyMode) _startTimer();
   }
 
   void _startTimer() {
@@ -94,7 +124,13 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
   void _finalizeSubmit() {
     if (_submitted) return;
     _timer?.cancel();
-    ref.read(ceeRepositoryProvider).recordLocalAnswers(_questions, _selectedAnswers);
+    ref.read(ceeRepositoryProvider).recordAttempt(
+          examTitle: _examTitle,
+          examSetId: widget.examSetId,
+          questions: _questions,
+          selectedByQuestionId: _selectedAnswers,
+          negativeMark: _negativeMark,
+        );
     ref.read(roiRefreshTickProvider.notifier).state++;
     setState(() => _submitted = true);
   }
@@ -127,6 +163,7 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
   void _toggleOption(int optionIndex) {
     if (_submitted || _questions.isEmpty) return;
     final q = _questions[_currentIndex];
+    if (_studyMode && _selectedAnswers.containsKey(q.id)) return;
     setState(() {
       if (_selectedAnswers[q.id] == optionIndex) {
         _selectedAnswers.remove(q.id);
@@ -146,6 +183,37 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
         _markedForReview.add(q.id);
       }
     });
+  }
+
+  void _toggleBookmark(Question q) {
+    final saved = ref.read(ceeRepositoryProvider).toggleBookmark(q.id);
+    ref.read(roiRefreshTickProvider.notifier).state++;
+    setState(() {});
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 1),
+        content: Text(saved ? 'Saved to Bookmarks' : 'Removed from Bookmarks'),
+      ),
+    );
+  }
+
+  void _practiceWrongQuestions() {
+    final wrongQs = _questions.where((q) {
+      final sel = _selectedAnswers[q.id];
+      return sel != null && sel != q.correctIndex;
+    }).toList();
+    if (wrongQs.isEmpty) return;
+    final config = CustomMockConfig(
+      title: 'Mistake Review (${wrongQs.length} Qs)',
+      questionCount: wrongQs.length,
+      durationMinutes: (wrongQs.length * 1.2).ceil().clamp(5, 60),
+      negativeMark: 0.0,
+      shuffle: false,
+      studyMode: true,
+      explicitQuestions: wrongQs,
+    );
+    context.pushReplacement('/exam/custom', extra: config);
   }
 
   @override
@@ -248,7 +316,11 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
             if (_currentIndex > 0) setState(() => _currentIndex--);
           },
           const SingleActivator(LogicalKeyboardKey.arrowRight): () {
-            if (_currentIndex < _questions.length - 1) setState(() => _currentIndex++);
+            if (_currentIndex < _questions.length - 1) {
+              setState(() => _currentIndex++);
+            } else if (!_submitted) {
+              _confirmSubmit();
+            }
           },
           const SingleActivator(LogicalKeyboardKey.digit1): () => _toggleOption(0),
           const SingleActivator(LogicalKeyboardKey.digit2): () => _toggleOption(1),
@@ -259,6 +331,9 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
           const SingleActivator(LogicalKeyboardKey.keyC): () => _toggleOption(2),
           const SingleActivator(LogicalKeyboardKey.keyD): () => _toggleOption(3),
           const SingleActivator(LogicalKeyboardKey.keyM): _toggleReview,
+          const SingleActivator(LogicalKeyboardKey.keyS): () {
+            if (_questions.isNotEmpty) _toggleBookmark(_questions[_currentIndex]);
+          },
         },
         child: Focus(
           focusNode: _keyboardFocus,
@@ -279,7 +354,35 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                 ),
               ),
               actions: [
-                if (!_submitted)
+                if (!_submitted && _studyMode)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: AppColors.primarySoft,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.menu_book_rounded, size: 15, color: AppColors.primary),
+                            SizedBox(width: 6),
+                            Text(
+                              'Study Mode',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 12.5,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                if (!_submitted && !_studyMode)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: Center(
@@ -338,6 +441,9 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                           _ResultSummaryCard(
                             results: results,
                             total: _questions.length,
+                            negativeMark: _negativeMark,
+                            onPracticeMistakes:
+                                results.wrong > 0 ? _practiceWrongQuestions : null,
                           ),
                         // Question metadata & community report
                         Row(
@@ -370,6 +476,20 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                                 ],
                               ),
                             ),
+                            IconButton(
+                              tooltip: ref.read(ceeRepositoryProvider).isBookmarked(q.id)
+                                  ? 'Remove Bookmark (S)'
+                                  : 'Bookmark Question (S)',
+                              onPressed: () => _toggleBookmark(q),
+                              icon: Icon(
+                                ref.read(ceeRepositoryProvider).isBookmarked(q.id)
+                                    ? Icons.bookmark_rounded
+                                    : Icons.bookmark_border_rounded,
+                                color: ref.read(ceeRepositoryProvider).isBookmarked(q.id)
+                                    ? AppColors.warning
+                                    : AppColors.muted,
+                              ),
+                            ),
                             TextButton.icon(
                               onPressed: () => _openFlagDialog(q),
                               icon: const Icon(Icons.flag_outlined, size: 16),
@@ -399,29 +519,37 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                           final letter = String.fromCharCode(65 + i);
                           final isSelected = selected == i;
                           final isCorrect = i == q.correctIndex;
+                          final showReveal = _submitted || (_studyMode && selected != null);
 
-                          Color bg = AppColors.surface;
-                          Color border = AppColors.border;
-                          Color badgeBg = AppColors.canvas;
-                          Color badgeFg = AppColors.ink;
+                          final isDark = Theme.of(context).brightness == Brightness.dark;
+                          Color bg = isDark ? AppColors.darkSurface : AppColors.surface;
+                          Color border = isDark ? AppColors.darkBorder : AppColors.border;
+                          Color badgeBg = isDark ? AppColors.darkCanvas : AppColors.canvas;
+                          Color badgeFg = isDark ? AppColors.darkInk : AppColors.ink;
 
-                          if (_submitted) {
+                          if (showReveal) {
                             if (isCorrect) {
-                              bg = AppColors.successSoft.withValues(alpha: 0.6);
+                              bg = isDark
+                                  ? AppColors.success.withValues(alpha: 0.22)
+                                  : AppColors.successSoft.withValues(alpha: 0.6);
                               border = AppColors.success;
                               badgeBg = AppColors.success;
                               badgeFg = Colors.white;
                             } else if (isSelected && !isCorrect) {
-                              bg = AppColors.dangerSoft.withValues(alpha: 0.6);
+                              bg = isDark
+                                  ? AppColors.danger.withValues(alpha: 0.22)
+                                  : AppColors.dangerSoft.withValues(alpha: 0.6);
                               border = AppColors.danger;
                               badgeBg = AppColors.danger;
                               badgeFg = Colors.white;
                             }
                           } else if (isSelected) {
-                            bg = AppColors.primarySoft.withValues(alpha: 0.45);
-                            border = AppColors.primary;
-                            badgeBg = AppColors.primary;
-                            badgeFg = Colors.white;
+                            bg = isDark
+                                ? AppColors.primaryDark.withValues(alpha: 0.22)
+                                : AppColors.primarySoft.withValues(alpha: 0.45);
+                            border = isDark ? AppColors.primaryDark : AppColors.primary;
+                            badgeBg = isDark ? AppColors.primaryDark : AppColors.primary;
+                            badgeFg = isDark ? AppColors.darkCanvas : Colors.white;
                           }
 
                           return Padding(
@@ -434,7 +562,7 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                               ),
                               child: InkWell(
                                 borderRadius: BorderRadius.circular(12),
-                                onTap: _submitted ? null : () => _toggleOption(i),
+                                onTap: showReveal ? null : () => _toggleOption(i),
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                                   child: Row(
@@ -453,9 +581,9 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                                       ),
                                       const SizedBox(width: 14),
                                       Expanded(child: LatexText(q.options[i])),
-                                      if (_submitted && isCorrect)
+                                      if (showReveal && isCorrect)
                                         const Icon(Icons.check_circle, color: AppColors.success, size: 20),
-                                      if (_submitted && isSelected && !isCorrect)
+                                      if (showReveal && isSelected && !isCorrect)
                                         const Icon(Icons.cancel, color: AppColors.danger, size: 20),
                                     ],
                                   ),
@@ -465,8 +593,8 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                           );
                         }),
 
-                        // High-Yield Explanation after Submit
-                        if (_submitted) ...[
+                        // High-Yield Explanation after Submit or instant reveal in Study Mode
+                        if (_submitted || (_studyMode && selected != null)) ...[
                           const SizedBox(height: 12),
                           Container(
                             padding: const EdgeInsets.all(16),
@@ -526,13 +654,24 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                                 ),
                               ),
                             const Spacer(),
-                            FilledButton.icon(
-                              onPressed: _currentIndex < _questions.length - 1
-                                  ? () => setState(() => _currentIndex++)
-                                  : null,
-                              icon: const Icon(Icons.chevron_right),
-                              label: const Text('Next'),
-                            ),
+                            if (_currentIndex < _questions.length - 1)
+                              FilledButton.icon(
+                                onPressed: () => setState(() => _currentIndex++),
+                                icon: const Icon(Icons.chevron_right),
+                                label: const Text('Next'),
+                              )
+                            else if (!_submitted)
+                              FilledButton.icon(
+                                onPressed: _confirmSubmit,
+                                icon: const Icon(Icons.check_circle_outline, size: 18),
+                                label: const Text('Finish & Submit'),
+                              )
+                            else
+                              FilledButton.icon(
+                                onPressed: () => context.pop(),
+                                icon: const Icon(Icons.done_all_rounded, size: 18),
+                                label: const Text('Done Reviewing'),
+                              ),
                           ],
                         ),
                         if (isWide && !_submitted) ...[
@@ -616,11 +755,19 @@ class _ResultSummaryCard extends StatelessWidget {
     Map<String, ({int correct, int total})> bySubject,
   }) results;
   final int total;
+  final double negativeMark;
+  final VoidCallback? onPracticeMistakes;
 
-  const _ResultSummaryCard({required this.results, required this.total});
+  const _ResultSummaryCard({
+    required this.results,
+    required this.total,
+    required this.negativeMark,
+    this.onPracticeMistakes,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final negLabel = negativeMark > 0 ? ' (-$negativeMark)' : '';
     return Card(
       margin: const EdgeInsets.only(bottom: 18),
       child: Padding(
@@ -628,7 +775,11 @@ class _ResultSummaryCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            Wrap(
+              spacing: 12,
+              runSpacing: 8,
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
                   'Score: ${results.score.toStringAsFixed(2)} / $total',
@@ -638,9 +789,8 @@ class _ResultSummaryCard extends StatelessWidget {
                     color: AppColors.primary,
                   ),
                 ),
-                const Spacer(),
                 Text(
-                  '✓ ${results.correct}   ✗ ${results.wrong} (-0.25)   — ${results.skipped}',
+                  '✓ ${results.correct}   ✗ ${results.wrong}$negLabel   — ${results.skipped}',
                   style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
                 ),
               ],
@@ -666,6 +816,17 @@ class _ResultSummaryCard extends StatelessWidget {
                 );
               }).toList(),
             ),
+            if (onPracticeMistakes != null) ...[
+              const SizedBox(height: 14),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.danger,
+                ),
+                onPressed: onPracticeMistakes,
+                icon: const Icon(Icons.replay_rounded, size: 18),
+                label: Text('Practice ${results.wrong} Wrong Question${results.wrong == 1 ? '' : 's'}'),
+              ),
+            ],
           ],
         ),
       ),

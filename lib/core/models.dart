@@ -116,3 +116,113 @@ class ExamSet {
     required this.questionCount,
   });
 }
+
+enum MockSourceFilter { all, memoryBased, predicted }
+
+class CustomMockConfig {
+  final String title;
+  final Set<String> subjects; // empty = all 5 subjects
+  final Set<String> chapters; // empty = all chapters in selected subjects
+  final Set<String> concepts; // empty = all topics/concepts in selected chapters
+  final int questionCount;
+  final MockSourceFilter sourceFilter;
+  final bool mecWeighted;
+  final int durationMinutes;
+  final double negativeMark;
+  final bool shuffle;
+  final bool studyMode;
+  final List<Question>? explicitQuestions; // optional pre-selected questions (e.g. drills/reviews)
+
+  const CustomMockConfig({
+    required this.title,
+    this.subjects = const {},
+    this.chapters = const {},
+    this.concepts = const {},
+    this.questionCount = 20,
+    this.sourceFilter = MockSourceFilter.all,
+    this.mecWeighted = true,
+    this.durationMinutes = 20,
+    this.negativeMark = 0.25,
+    this.shuffle = true,
+    this.studyMode = false,
+    this.explicitQuestions,
+  });
+}
+
+class SubjectScore {
+  final int correct;
+  final int total;
+
+  const SubjectScore({required this.correct, required this.total});
+
+  Map<String, dynamic> toJson() => {'correct': correct, 'total': total};
+
+  factory SubjectScore.fromJson(Map<String, dynamic> json) => SubjectScore(
+        correct: (json['correct'] as num).toInt(),
+        total: (json['total'] as num).toInt(),
+      );
+}
+
+class AttemptRecord {
+  final String id;
+  final String examTitle;
+  final int? examSetId;
+  final DateTime completedAt;
+  final int totalQuestions;
+  final int correct;
+  final int wrong;
+  final int skipped;
+  final double score;
+  final double negativeMark;
+  final Map<String, SubjectScore> subjectScores;
+
+  const AttemptRecord({
+    required this.id,
+    required this.examTitle,
+    this.examSetId,
+    required this.completedAt,
+    required this.totalQuestions,
+    required this.correct,
+    required this.wrong,
+    required this.skipped,
+    required this.score,
+    required this.negativeMark,
+    required this.subjectScores,
+  });
+
+  double get accuracyPercent =>
+      totalQuestions == 0 ? 0.0 : (correct / totalQuestions) * 100.0;
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'examTitle': examTitle,
+        'examSetId': examSetId,
+        'completedAt': completedAt.toIso8601String(),
+        'totalQuestions': totalQuestions,
+        'correct': correct,
+        'wrong': wrong,
+        'skipped': skipped,
+        'score': score,
+        'negativeMark': negativeMark,
+        'subjectScores': subjectScores.map((k, v) => MapEntry(k, v.toJson())),
+      };
+
+  factory AttemptRecord.fromJson(Map<String, dynamic> json) {
+    final rawSubs = (json['subjectScores'] as Map<String, dynamic>?) ?? {};
+    return AttemptRecord(
+      id: json['id'] as String,
+      examTitle: json['examTitle'] as String,
+      examSetId: json['examSetId'] as int?,
+      completedAt: DateTime.parse(json['completedAt'] as String),
+      totalQuestions: (json['totalQuestions'] as num).toInt(),
+      correct: (json['correct'] as num).toInt(),
+      wrong: (json['wrong'] as num).toInt(),
+      skipped: (json['skipped'] as num).toInt(),
+      score: (json['score'] as num).toDouble(),
+      negativeMark: (json['negativeMark'] as num?)?.toDouble() ?? 0.25,
+      subjectScores: rawSubs.map(
+        (k, v) => MapEntry(k, SubjectScore.fromJson(v as Map<String, dynamic>)),
+      ),
+    );
+  }
+}

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../app.dart';
+import '../../core/models.dart';
 import '../../core/repository.dart';
 
 class RoiRadarScreen extends ConsumerWidget {
@@ -129,19 +131,57 @@ class RoiRadarScreen extends ConsumerWidget {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
-                                  'Exam Prob: ${(item.concept.predictionScore * 100).round()}%',
-                                  style: const TextStyle(fontSize: 12, color: AppColors.muted),
-                                ),
-                                Text(
-                                  item.attemptedCount == 0
-                                      ? 'Not attempted yet'
-                                      : 'Your Accuracy: $accPct% (${item.attemptedCount} Qs)',
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.ink,
+                                Expanded(
+                                  child: Wrap(
+                                    spacing: 12,
+                                    runSpacing: 4,
+                                    children: [
+                                      Text(
+                                        'Exam Prob: ${(item.concept.predictionScore * 100).round()}%',
+                                        style: const TextStyle(fontSize: 12, color: AppColors.muted),
+                                      ),
+                                      Text(
+                                        item.attemptedCount == 0
+                                            ? 'Not attempted yet'
+                                            : 'Your Accuracy: $accPct% (${item.attemptedCount} Qs)',
+                                        style: const TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.ink,
+                                        ),
+                                      ),
+                                    ],
                                   ),
+                                ),
+                                TextButton.icon(
+                                  onPressed: () async {
+                                    final qs = await ref
+                                        .read(ceeRepositoryProvider)
+                                        .fetchQuestionsForConcept(item.concept.id);
+                                    if (!context.mounted) return;
+                                    if (qs.isEmpty) {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(
+                                          content: Text('No published questions yet for this concept.'),
+                                        ),
+                                      );
+                                      return;
+                                    }
+                                    context.push(
+                                      '/exam/custom',
+                                      extra: CustomMockConfig(
+                                        title: '${item.concept.conceptName} Drill',
+                                        questionCount: qs.length,
+                                        durationMinutes: (qs.length * 2).clamp(5, 30),
+                                        negativeMark: 0.0,
+                                        shuffle: false,
+                                        studyMode: true,
+                                        explicitQuestions: qs,
+                                      ),
+                                    );
+                                  },
+                                  icon: const Icon(Icons.play_arrow_rounded, size: 16),
+                                  label: const Text('Practice Topic'),
                                 ),
                               ],
                             ),
