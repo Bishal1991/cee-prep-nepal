@@ -10,6 +10,7 @@ import '../analytics/analytics_screen.dart';
 import '../auth/auth_dialog.dart';
 import '../history/history_screen.dart';
 import '../mock_builder/custom_mock_sheet.dart';
+import '../past_papers/past_papers_screen.dart';
 import '../roi_radar/roi_radar_screen.dart';
 
 class HomeShell extends ConsumerStatefulWidget {
@@ -31,6 +32,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       const AnalyticsScreen(),
       RoiRadarScreen(onStartDiagnostic: () => context.push('/exam/1')),
       HistoryScreen(onStartDiagnostic: () => context.push('/exam/1')),
+      const PastPapersScreen(),
     ];
 
     return LayoutBuilder(
@@ -160,6 +162,11 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                       selectedIcon: Icon(Icons.history_edu, color: AppColors.primary),
                       label: Text('Review & History'),
                     ),
+                    NavigationRailDestination(
+                      icon: Icon(Icons.menu_book_outlined),
+                      selectedIcon: Icon(Icons.menu_book, color: AppColors.primary),
+                      label: Text('Past Year Questions'),
+                    ),
                   ],
                 ),
               if (isDesktop) VerticalDivider(width: 1, color: Theme.of(context).dividerColor),
@@ -209,6 +216,11 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                       icon: Icon(Icons.history_edu_outlined),
                       selectedIcon: Icon(Icons.history_edu, color: AppColors.primary),
                       label: 'Review',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.menu_book_outlined),
+                      selectedIcon: Icon(Icons.menu_book, color: AppColors.primary),
+                      label: 'Past Qs',
                     ),
                   ],
                 ),
