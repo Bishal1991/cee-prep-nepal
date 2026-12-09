@@ -462,15 +462,28 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                                         ? AppColors.warning
                                         : AppColors.primary,
                                   ),
-                                  if (q.examYearBs != null)
+                                  if (q.paperBadgeLabel != null)
                                     _TagPill(
-                                      label: 'CEE ${q.examYearBs} BS',
-                                      bg: AppColors.canvas,
-                                      fg: AppColors.muted,
+                                      label: q.paperBadgeLabel!,
+                                      bg: Theme.of(context).brightness == Brightness.dark
+                                          ? AppColors.darkSurface
+                                          : AppColors.canvas,
+                                      fg: Theme.of(context).brightness == Brightness.dark
+                                          ? AppColors.darkInk
+                                          : AppColors.ink,
                                     ),
                                   _TagPill(
+                                    label: q.styleDisplayLabel,
+                                    bg: Theme.of(context).brightness == Brightness.dark
+                                        ? AppColors.darkCanvas
+                                        : AppColors.canvas,
+                                    fg: AppColors.muted,
+                                  ),
+                                  _TagPill(
                                     label: q.chapterName,
-                                    bg: AppColors.canvas,
+                                    bg: Theme.of(context).brightness == Brightness.dark
+                                        ? AppColors.darkCanvas
+                                        : AppColors.canvas,
                                     fg: AppColors.muted,
                                   ),
                                 ],

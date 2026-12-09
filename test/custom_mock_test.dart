@@ -127,5 +127,84 @@ void main() {
       );
       expect(byConcept.map((q) => q.id).toList(), [2]);
     });
+
+    test('Exam board, BS year filters, and past-paper display badges work accurately', () async {
+      const qMec = Question(
+        id: 10,
+        conceptId: 1,
+        subjectName: 'Physics',
+        chapterName: 'Mechanics',
+        conceptName: 'Units',
+        stem: '6 N and 16 N resultant?',
+        options: ['4 N', '8 N', '12 N', '24 N'],
+        correctIndex: 2,
+        explanation: 'MEC CEE 2081 BS',
+        sourceType: QuestionSourceType.memoryBased,
+        examBoard: 'MEC_CEE',
+        examYearBs: 2081,
+        questionStyle: 'numerical',
+        difficulty: 1,
+      );
+      const qIom = Question(
+        id: 11,
+        conceptId: 2,
+        subjectName: 'Chemistry',
+        chapterName: 'Inorganic',
+        conceptName: 's-Block & p-Block',
+        stem: 'Aqua regia ratio?',
+        options: ['1:3', '3:1', '1:1', '2:1'],
+        correctIndex: 1,
+        explanation: 'IOM 2076 BS',
+        sourceType: QuestionSourceType.preMec,
+        examBoard: 'IOM',
+        examYearBs: 2076,
+        questionStyle: 'exception_trap',
+        difficulty: 1,
+      );
+      const qBpkihs = Question(
+        id: 12,
+        conceptId: 3,
+        subjectName: 'Botany',
+        chapterName: 'Taxonomy',
+        conceptName: 'Families',
+        stem: 'Pea stamen bundle?',
+        options: ['(9)+1', '10 free', '(5)+(5)', '6'],
+        correctIndex: 0,
+        explanation: 'BPKIHS 2074 BS',
+        sourceType: QuestionSourceType.preMec,
+        examBoard: 'BPKIHS',
+        examYearBs: 2074,
+        questionStyle: 'direct_fact',
+        difficulty: 1,
+      );
+
+      expect(qMec.paperBadgeLabel, 'MEC CEE 2081 BS');
+      expect(qMec.styleDisplayLabel, 'Numerical');
+      expect(qIom.paperBadgeLabel, 'IOM 2076 BS');
+      expect(qIom.styleDisplayLabel, 'Exception Trap');
+      expect(qBpkihs.paperBadgeLabel, 'BPKIHS 2074 BS');
+      expect(qBpkihs.styleDisplayLabel, 'Direct Fact');
+
+      final repo = CeeRepository(initialPublishedCache: [qMec, qIom, qBpkihs]);
+      final iomOnly = await repo.buildCustomMockQuestions(
+        const CustomMockConfig(
+          title: 'IOM Vault',
+          examBoards: {'IOM'},
+          questionCount: 10,
+          mecWeighted: false,
+        ),
+      );
+      expect(iomOnly.map((q) => q.id).toList(), [11]);
+
+      final year2074 = await repo.buildCustomMockQuestions(
+        const CustomMockConfig(
+          title: '2074 BS Vault',
+          examYears: {2074},
+          questionCount: 10,
+          mecWeighted: false,
+        ),
+      );
+      expect(year2074.map((q) => q.id).toList(), [12]);
+    });
   });
 }

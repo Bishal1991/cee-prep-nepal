@@ -77,7 +77,9 @@ class Question {
   final int correctIndex;
   final String explanation;
   final QuestionSourceType sourceType;
+  final String examBoard;
   final int? examYearBs;
+  final String questionStyle;
   final int difficulty;
 
   const Question({
@@ -92,9 +94,40 @@ class Question {
     required this.correctIndex,
     required this.explanation,
     required this.sourceType,
+    this.examBoard = 'MEC_CEE',
     this.examYearBs,
+    this.questionStyle = 'conceptual',
     required this.difficulty,
   });
+
+  String get boardDisplayLabel => switch (examBoard) {
+        'MEC_CEE' => 'MEC CEE',
+        'IOM' => 'IOM',
+        'BPKIHS' => 'BPKIHS',
+        'MOE' => 'MOE',
+        'KU' => 'KU',
+        'AI_PREDICTED' => 'AI-Predicted',
+        _ => examBoard,
+      };
+
+  String? get paperBadgeLabel {
+    if (sourceType == QuestionSourceType.predicted) return null;
+    if (examYearBs != null) return '$boardDisplayLabel $examYearBs BS';
+    if (examBoard != 'MEC_CEE' && examBoard != 'AI_PREDICTED') {
+      return boardDisplayLabel;
+    }
+    return null;
+  }
+
+  String get styleDisplayLabel => switch (questionStyle) {
+        'numerical' => 'Numerical',
+        'conceptual' => 'Conceptual',
+        'direct_fact' => 'Direct Fact',
+        'reaction_mechanism' => 'Reaction / Mechanism',
+        'exception_trap' => 'Exception Trap',
+        'reasoning' => 'Reasoning',
+        _ => 'Conceptual',
+      };
 }
 
 class ExamSet {
@@ -124,6 +157,8 @@ class CustomMockConfig {
   final Set<String> subjects; // empty = all 5 subjects
   final Set<String> chapters; // empty = all chapters in selected subjects
   final Set<String> concepts; // empty = all topics/concepts in selected chapters
+  final Set<String> examBoards; // empty = all boards (MEC_CEE, IOM, BPKIHS, MOE, KU)
+  final Set<int> examYears; // empty = all BS exam years
   final int questionCount;
   final MockSourceFilter sourceFilter;
   final bool mecWeighted;
@@ -138,6 +173,8 @@ class CustomMockConfig {
     this.subjects = const {},
     this.chapters = const {},
     this.concepts = const {},
+    this.examBoards = const {},
+    this.examYears = const {},
     this.questionCount = 20,
     this.sourceFilter = MockSourceFilter.all,
     this.mecWeighted = true,

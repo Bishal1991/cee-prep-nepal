@@ -1,0 +1,380 @@
+{
+  "total_questions": 600,
+  "dated_past_papers_count": 15,
+  "subject_totals": {
+    "Physics": 150,
+    "Chemistry": 150,
+    "Botany": 120,
+    "Zoology": 120,
+    "MAT": 60
+  },
+  "papers": [
+    {
+      "paper_code": "MEC-CEE-2082",
+      "title": "MEC CEE 2082 BS Memory-Based Paper",
+      "exam_board": "MEC_CEE",
+      "exam_year_bs": 2082,
+      "exam_year_ad": 2025,
+      "question_count": 39,
+      "file": "by_paper/MEC-CEE-2082.json",
+      "subject_breakdown": {
+        "Physics": 9,
+        "Chemistry": 10,
+        "Botany": 6,
+        "Zoology": 8,
+        "MAT": 6
+      },
+      "style_breakdown": {
+        "conceptual": 9,
+        "direct_fact": 13,
+        "exception_trap": 4,
+        "numerical": 6,
+        "reaction_mechanism": 1,
+        "reasoning": 6
+      }
+    },
+    {
+      "paper_code": "MEC-CEE-2081",
+      "title": "MEC CEE 2081 BS Memory-Based Paper",
+      "exam_board": "MEC_CEE",
+      "exam_year_bs": 2081,
+      "exam_year_ad": 2024,
+      "question_count": 72,
+      "file": "by_paper/MEC-CEE-2081.json",
+      "subject_breakdown": {
+        "Physics": 15,
+        "Chemistry": 16,
+        "Botany": 10,
+        "Zoology": 11,
+        "MAT": 20
+      },
+      "style_breakdown": {
+        "conceptual": 18,
+        "direct_fact": 18,
+        "exception_trap": 1,
+        "numerical": 13,
+        "reaction_mechanism": 2,
+        "reasoning": 20
+      }
+    },
+    {
+      "paper_code": "MEC-CEE-2080",
+      "title": "MEC CEE 2080 BS Memory-Based Paper",
+      "exam_board": "MEC_CEE",
+      "exam_year_bs": 2080,
+      "exam_year_ad": 2023,
+      "question_count": 89,
+      "file": "by_paper/MEC-CEE-2080.json",
+      "subject_breakdown": {
+        "Physics": 35,
+        "Chemistry": 15,
+        "Botany": 15,
+        "Zoology": 8,
+        "MAT": 16
+      },
+      "style_breakdown": {
+        "conceptual": 29,
+        "direct_fact": 22,
+        "exception_trap": 1,
+        "numerical": 17,
+        "reaction_mechanism": 4,
+        "reasoning": 16
+      }
+    },
+    {
+      "paper_code": "MEC-CEE-2079",
+      "title": "MEC CEE 2079 BS Memory-Based Paper",
+      "exam_board": "MEC_CEE",
+      "exam_year_bs": 2079,
+      "exam_year_ad": 2022,
+      "question_count": 105,
+      "file": "by_paper/MEC-CEE-2079.json",
+      "subject_breakdown": {
+        "Physics": 25,
+        "Chemistry": 33,
+        "Botany": 21,
+        "Zoology": 18,
+        "MAT": 8
+      },
+      "style_breakdown": {
+        "conceptual": 41,
+        "direct_fact": 36,
+        "exception_trap": 1,
+        "numerical": 10,
+        "reaction_mechanism": 9,
+        "reasoning": 8
+      }
+    },
+    {
+      "paper_code": "MEC-CEE-2078",
+      "title": "MEC CEE 2078 BS Memory-Based Paper",
+      "exam_board": "MEC_CEE",
+      "exam_year_bs": 2078,
+      "exam_year_ad": 2021,
+      "question_count": 74,
+      "file": "by_paper/MEC-CEE-2078.json",
+      "subject_breakdown": {
+        "Physics": 3,
+        "Chemistry": 2,
+        "Botany": 26,
+        "Zoology": 39,
+        "MAT": 4
+      },
+      "style_breakdown": {
+        "conceptual": 5,
+        "direct_fact": 61,
+        "exception_trap": 3,
+        "numerical": 1,
+        "reasoning": 4
+      }
+    },
+    {
+      "paper_code": "MEC-CEE-2077",
+      "title": "MEC CEE 2077 BS Inaugural Unified Paper",
+      "exam_board": "MEC_CEE",
+      "exam_year_bs": 2077,
+      "exam_year_ad": 2020,
+      "question_count": 26,
+      "file": "by_paper/MEC-CEE-2077.json",
+      "subject_breakdown": {
+        "Physics": 6,
+        "Chemistry": 7,
+        "Botany": 5,
+        "Zoology": 4,
+        "MAT": 4
+      },
+      "style_breakdown": {
+        "conceptual": 4,
+        "direct_fact": 11,
+        "exception_trap": 1,
+        "numerical": 6,
+        "reasoning": 4
+      }
+    },
+    {
+      "paper_code": "IOM-2076",
+      "title": "TU IOM MBBS 2076 BS Past Paper",
+      "exam_board": "IOM",
+      "exam_year_bs": 2076,
+      "exam_year_ad": 2019,
+      "question_count": 27,
+      "file": "by_paper/IOM-2076.json",
+      "subject_breakdown": {
+        "Physics": 8,
+        "Chemistry": 9,
+        "Botany": 6,
+        "Zoology": 4,
+        "MAT": 0
+      },
+      "style_breakdown": {
+        "conceptual": 7,
+        "direct_fact": 6,
+        "exception_trap": 7,
+        "numerical": 6,
+        "reaction_mechanism": 1
+      }
+    },
+    {
+      "paper_code": "BPKIHS-2075",
+      "title": "BPKIHS Dharan MBBS 2075 BS Past Paper",
+      "exam_board": "BPKIHS",
+      "exam_year_bs": 2075,
+      "exam_year_ad": 2018,
+      "question_count": 14,
+      "file": "by_paper/BPKIHS-2075.json",
+      "subject_breakdown": {
+        "Physics": 5,
+        "Chemistry": 5,
+        "Botany": 2,
+        "Zoology": 2,
+        "MAT": 0
+      },
+      "style_breakdown": {
+        "conceptual": 7,
+        "direct_fact": 4,
+        "numerical": 3
+      }
+    },
+    {
+      "paper_code": "IOM-2075",
+      "title": "TU IOM MBBS 2075 BS Past Paper",
+      "exam_board": "IOM",
+      "exam_year_bs": 2075,
+      "exam_year_ad": 2018,
+      "question_count": 26,
+      "file": "by_paper/IOM-2075.json",
+      "subject_breakdown": {
+        "Physics": 6,
+        "Chemistry": 10,
+        "Botany": 6,
+        "Zoology": 4,
+        "MAT": 0
+      },
+      "style_breakdown": {
+        "conceptual": 10,
+        "direct_fact": 10,
+        "exception_trap": 1,
+        "numerical": 4,
+        "reaction_mechanism": 1
+      }
+    },
+    {
+      "paper_code": "KU-2075",
+      "title": "Kathmandu University (KU) MBBS 2075 BS Past Paper",
+      "exam_board": "KU",
+      "exam_year_bs": 2075,
+      "exam_year_ad": 2018,
+      "question_count": 15,
+      "file": "by_paper/KU-2075.json",
+      "subject_breakdown": {
+        "Physics": 5,
+        "Chemistry": 5,
+        "Botany": 2,
+        "Zoology": 3,
+        "MAT": 0
+      },
+      "style_breakdown": {
+        "conceptual": 5,
+        "direct_fact": 7,
+        "exception_trap": 2,
+        "reaction_mechanism": 1
+      }
+    },
+    {
+      "paper_code": "MOE-2075",
+      "title": "MOE MBBS Scholarship 2075 BS Past Paper",
+      "exam_board": "MOE",
+      "exam_year_bs": 2075,
+      "exam_year_ad": 2018,
+      "question_count": 16,
+      "file": "by_paper/MOE-2075.json",
+      "subject_breakdown": {
+        "Physics": 7,
+        "Chemistry": 5,
+        "Botany": 2,
+        "Zoology": 2,
+        "MAT": 0
+      },
+      "style_breakdown": {
+        "conceptual": 9,
+        "direct_fact": 3,
+        "numerical": 3,
+        "reaction_mechanism": 1
+      }
+    },
+    {
+      "paper_code": "BPKIHS-2074",
+      "title": "BPKIHS Dharan MBBS 2074 BS Past Paper",
+      "exam_board": "BPKIHS",
+      "exam_year_bs": 2074,
+      "exam_year_ad": 2017,
+      "question_count": 16,
+      "file": "by_paper/BPKIHS-2074.json",
+      "subject_breakdown": {
+        "Physics": 6,
+        "Chemistry": 6,
+        "Botany": 2,
+        "Zoology": 2,
+        "MAT": 0
+      },
+      "style_breakdown": {
+        "conceptual": 6,
+        "direct_fact": 6,
+        "exception_trap": 1,
+        "numerical": 2,
+        "reaction_mechanism": 1
+      }
+    },
+    {
+      "paper_code": "IOM-2074",
+      "title": "TU IOM MBBS 2074 BS Past Paper",
+      "exam_board": "IOM",
+      "exam_year_bs": 2074,
+      "exam_year_ad": 2017,
+      "question_count": 24,
+      "file": "by_paper/IOM-2074.json",
+      "subject_breakdown": {
+        "Physics": 5,
+        "Chemistry": 9,
+        "Botany": 5,
+        "Zoology": 5,
+        "MAT": 0
+      },
+      "style_breakdown": {
+        "conceptual": 8,
+        "direct_fact": 10,
+        "exception_trap": 1,
+        "numerical": 3,
+        "reaction_mechanism": 2
+      }
+    },
+    {
+      "paper_code": "MOE-2074",
+      "title": "MOE MBBS Scholarship 2074 BS Past Paper",
+      "exam_board": "MOE",
+      "exam_year_bs": 2074,
+      "exam_year_ad": 2017,
+      "question_count": 17,
+      "file": "by_paper/MOE-2074.json",
+      "subject_breakdown": {
+        "Physics": 5,
+        "Chemistry": 6,
+        "Botany": 2,
+        "Zoology": 4,
+        "MAT": 0
+      },
+      "style_breakdown": {
+        "conceptual": 7,
+        "direct_fact": 6,
+        "numerical": 4
+      }
+    },
+    {
+      "paper_code": "IOM-2073",
+      "title": "TU IOM MBBS 2073 BS Past Paper",
+      "exam_board": "IOM",
+      "exam_year_bs": 2073,
+      "exam_year_ad": 2016,
+      "question_count": 21,
+      "file": "by_paper/IOM-2073.json",
+      "subject_breakdown": {
+        "Physics": 5,
+        "Chemistry": 8,
+        "Botany": 6,
+        "Zoology": 2,
+        "MAT": 0
+      },
+      "style_breakdown": {
+        "conceptual": 8,
+        "direct_fact": 7,
+        "exception_trap": 2,
+        "numerical": 3,
+        "reaction_mechanism": 1
+      }
+    },
+    {
+      "paper_code": "AI-PREDICTED",
+      "title": "AI-Predicted High-Yield Bank",
+      "exam_board": "AI_PREDICTED",
+      "exam_year_bs": null,
+      "exam_year_ad": null,
+      "question_count": 19,
+      "file": "by_paper/AI-PREDICTED.json",
+      "subject_breakdown": {
+        "Physics": 5,
+        "Chemistry": 4,
+        "Botany": 4,
+        "Zoology": 4,
+        "MAT": 2
+      },
+      "style_breakdown": {
+        "conceptual": 7,
+        "direct_fact": 6,
+        "exception_trap": 1,
+        "numerical": 1,
+        "reaction_mechanism": 2,
+        "reasoning": 2
+      }
+    }
+  ]
+}

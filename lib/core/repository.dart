@@ -192,7 +192,7 @@ class CeeRepository {
     final rows = await Supabase.instance.client
         .from('exam_set_questions')
         .select(
-          'position, questions(id, concept_id, stem, image_url, options, correct_index, explanation, source_type, exam_year_bs, difficulty, concepts(name, chapters(name, subjects(name))))',
+          'position, questions(id, concept_id, stem, image_url, options, correct_index, explanation, source_type, exam_board, exam_year_bs, question_style, difficulty, concepts(name, chapters(name, subjects(name))))',
         )
         .eq('exam_set_id', examSetId)
         .order('position');
@@ -214,7 +214,9 @@ class CeeRepository {
         correctIndex: q['correct_index'] as int,
         explanation: q['explanation'] as String,
         sourceType: QuestionSourceTypeX.fromDb(q['source_type'] as String),
+        examBoard: (q['exam_board'] as String?) ?? 'MEC_CEE',
         examYearBs: q['exam_year_bs'] as int?,
+        questionStyle: (q['question_style'] as String?) ?? 'conceptual',
         difficulty: q['difficulty'] as int,
       );
     }).toList();
@@ -232,7 +234,7 @@ class CeeRepository {
     final rows = await Supabase.instance.client
         .from('questions')
         .select(
-          'id, concept_id, stem, image_url, options, correct_index, explanation, source_type, exam_year_bs, difficulty, concepts(name, chapters(name, subjects(name)))',
+          'id, concept_id, stem, image_url, options, correct_index, explanation, source_type, exam_board, exam_year_bs, question_style, difficulty, concepts(name, chapters(name, subjects(name)))',
         )
         .eq('status', 'published')
         .order('id');
@@ -253,7 +255,9 @@ class CeeRepository {
         correctIndex: q['correct_index'] as int,
         explanation: q['explanation'] as String,
         sourceType: QuestionSourceTypeX.fromDb(q['source_type'] as String),
+        examBoard: (q['exam_board'] as String?) ?? 'MEC_CEE',
         examYearBs: q['exam_year_bs'] as int?,
+        questionStyle: (q['question_style'] as String?) ?? 'conceptual',
         difficulty: q['difficulty'] as int,
       );
     }).toList();
@@ -276,13 +280,16 @@ class CeeRepository {
       final subOk = config.subjects.isEmpty || config.subjects.contains(q.subjectName);
       final chOk = config.chapters.isEmpty || config.chapters.contains(q.chapterName);
       final conOk = config.concepts.isEmpty || config.concepts.contains(q.conceptName);
+      final boardOk = config.examBoards.isEmpty || config.examBoards.contains(q.examBoard);
+      final yearOk = config.examYears.isEmpty ||
+          (q.examYearBs != null && config.examYears.contains(q.examYearBs));
       final srcOk = switch (config.sourceFilter) {
         MockSourceFilter.all => true,
         MockSourceFilter.memoryBased => q.sourceType == QuestionSourceType.memoryBased,
         MockSourceFilter.preMec => q.sourceType == QuestionSourceType.preMec,
         MockSourceFilter.predicted => q.sourceType == QuestionSourceType.predicted,
       };
-      return subOk && chOk && conOk && srcOk;
+      return subOk && chOk && conOk && boardOk && yearOk && srcOk;
     }).toList();
 
     if (filtered.isEmpty) return [];

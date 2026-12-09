@@ -24,10 +24,19 @@ class _CustomMockBuilderSheet extends ConsumerStatefulWidget {
 
 class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet> {
   static const _allSubjects = ['Physics', 'Chemistry', 'Botany', 'Zoology', 'MAT'];
+  static const _boardLabels = <String, String>{
+    'MEC_CEE': 'MEC CEE',
+    'IOM': 'IOM',
+    'BPKIHS': 'BPKIHS',
+    'MOE': 'MOE',
+    'KU': 'KU',
+  };
 
   final Set<String> _selectedSubjects = {};
   final Set<String> _selectedChapters = {};
   final Set<String> _selectedConcepts = {};
+  final Set<String> _selectedBoards = {};
+  final Set<int> _selectedYears = {};
   MockSourceFilter _sourceFilter = MockSourceFilter.all;
   int _questionCount = 20;
   bool _mecWeighted = true;
@@ -46,6 +55,8 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
         ..addAll(subjects);
       _selectedChapters.clear();
       _selectedConcepts.clear();
+      _selectedBoards.clear();
+      _selectedYears.clear();
       _sourceFilter = source;
       _questionCount = count;
       _mecWeighted = weighted;
@@ -57,13 +68,16 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
       final subOk = _selectedSubjects.isEmpty || _selectedSubjects.contains(q.subjectName);
       final chOk = _selectedChapters.isEmpty || _selectedChapters.contains(q.chapterName);
       final conOk = _selectedConcepts.isEmpty || _selectedConcepts.contains(q.conceptName);
+      final boardOk = _selectedBoards.isEmpty || _selectedBoards.contains(q.examBoard);
+      final yearOk = _selectedYears.isEmpty ||
+          (q.examYearBs != null && _selectedYears.contains(q.examYearBs));
       final srcOk = switch (_sourceFilter) {
         MockSourceFilter.all => true,
         MockSourceFilter.memoryBased => q.sourceType == QuestionSourceType.memoryBased,
         MockSourceFilter.preMec => q.sourceType == QuestionSourceType.preMec,
         MockSourceFilter.predicted => q.sourceType == QuestionSourceType.predicted,
       };
-      return subOk && chOk && conOk && srcOk;
+      return subOk && chOk && conOk && boardOk && yearOk && srcOk;
     }).toList();
   }
 
@@ -86,8 +100,16 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
     if (_selectedSubjects.isNotEmpty && _selectedSubjects.length < 5) {
       return '${_selectedSubjects.join(' + ')} Mock ($actualCount Qs)';
     }
+    if (_selectedBoards.length == 1 && _selectedYears.length == 1) {
+      final bLabel = _boardLabels[_selectedBoards.first] ?? _selectedBoards.first;
+      return '$bLabel ${_selectedYears.first} BS Paper ($actualCount Qs)';
+    }
+    if (_selectedBoards.length == 1) {
+      final bLabel = _boardLabels[_selectedBoards.first] ?? _selectedBoards.first;
+      return '$bLabel Past Paper Drill ($actualCount Qs)';
+    }
     if (_sourceFilter == MockSourceFilter.preMec) {
-      return 'IOM/MOE Archive Custom Mock ($actualCount Qs)';
+      return 'IOM/BPKIHS/MOE Archive Mock ($actualCount Qs)';
     }
     if (_sourceFilter == MockSourceFilter.predicted) {
       return 'AI-Predicted Custom Mock ($actualCount Qs)';
@@ -372,22 +394,115 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                           onSelected: (_) => setState(() => _sourceFilter = MockSourceFilter.all),
                         ),
                         ChoiceChip(
-                          label: const Text('CEE Recalled'),
+                          label: const Text('MEC CEE Recalled'),
                           selected: _sourceFilter == MockSourceFilter.memoryBased,
-                          onSelected: (_) => setState(() => _sourceFilter = MockSourceFilter.memoryBased),
+                          onSelected: (_) => setState(() {
+                            _sourceFilter = MockSourceFilter.memoryBased;
+                            _selectedBoards.clear();
+                          }),
                         ),
                         ChoiceChip(
-                          label: const Text('IOM/MOE Archive'),
+                          label: const Text('IOM/BPKIHS/MOE Archive'),
                           selected: _sourceFilter == MockSourceFilter.preMec,
-                          onSelected: (_) => setState(() => _sourceFilter = MockSourceFilter.preMec),
+                          onSelected: (_) => setState(() {
+                            _sourceFilter = MockSourceFilter.preMec;
+                            _selectedBoards.clear();
+                          }),
                         ),
                         ChoiceChip(
                           label: const Text('AI-Predicted'),
                           selected: _sourceFilter == MockSourceFilter.predicted,
-                          onSelected: (_) => setState(() => _sourceFilter = MockSourceFilter.predicted),
+                          onSelected: (_) => setState(() {
+                            _sourceFilter = MockSourceFilter.predicted;
+                            _selectedBoards.clear();
+                            _selectedYears.clear();
+                          }),
                         ),
                       ],
                     ),
+                    if (_sourceFilter != MockSourceFilter.predicted) ...[
+                      const SizedBox(height: 14),
+                      Builder(
+                        builder: (context) {
+                          final availableYears = allQuestions
+                              .where((q) =>
+                                  q.examYearBs != null &&
+                                  (_selectedBoards.isEmpty || _selectedBoards.contains(q.examBoard)))
+                              .map((q) => q.examYearBs!)
+                              .toSet()
+                              .toList()
+                            ..sort((a, b) => b.compareTo(a));
+
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    'Exam Board & Year (Past Papers)',
+                                    style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
+                                  ),
+                                  const Spacer(),
+                                  if (_selectedBoards.isNotEmpty || _selectedYears.isNotEmpty)
+                                    TextButton(
+                                      onPressed: () => setState(() {
+                                        _selectedBoards.clear();
+                                        _selectedYears.clear();
+                                      }),
+                                      child: const Text('All Papers'),
+                                    ),
+                                ],
+                              ),
+                              const SizedBox(height: 6),
+                              Wrap(
+                                spacing: 6,
+                                runSpacing: 6,
+                                children: [
+                                  for (final entry in _boardLabels.entries)
+                                    FilterChip(
+                                      label: Text(entry.value),
+                                      selected: _selectedBoards.contains(entry.key),
+                                      onSelected: (sel) {
+                                        setState(() {
+                                          if (sel) {
+                                            _selectedBoards.add(entry.key);
+                                          } else {
+                                            _selectedBoards.remove(entry.key);
+                                          }
+                                          _selectedYears.clear();
+                                        });
+                                      },
+                                    ),
+                                ],
+                              ),
+                              if (availableYears.isNotEmpty) ...[
+                                const SizedBox(height: 8),
+                                Wrap(
+                                  spacing: 6,
+                                  runSpacing: 6,
+                                  children: [
+                                    for (final yr in availableYears)
+                                      FilterChip(
+                                        label: Text('$yr BS'),
+                                        selected: _selectedYears.contains(yr),
+                                        onSelected: (sel) {
+                                          setState(() {
+                                            if (sel) {
+                                              _selectedYears.add(yr);
+                                            } else {
+                                              _selectedYears.remove(yr);
+                                            }
+                                          });
+                                        },
+                                      ),
+                                  ],
+                                ),
+                              ],
+                            ],
+                          );
+                        },
+                      ),
+                    ],
                     const SizedBox(height: 18),
 
                     // Question Count
@@ -473,6 +588,8 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                                   subjects: Set<String>.from(_selectedSubjects),
                                   chapters: Set<String>.from(_selectedChapters),
                                   concepts: Set<String>.from(_selectedConcepts),
+                                  examBoards: Set<String>.from(_selectedBoards),
+                                  examYears: Set<int>.from(_selectedYears),
                                   questionCount: effectiveCount,
                                   sourceFilter: _sourceFilter,
                                   mecWeighted: _mecWeighted,
