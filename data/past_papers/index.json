@@ -1,12 +1,12 @@
 {
-  "total_questions": 600,
+  "total_questions": 754,
   "dated_past_papers_count": 15,
   "subject_totals": {
-    "Physics": 150,
-    "Chemistry": 150,
-    "Botany": 120,
-    "Zoology": 120,
-    "MAT": 60
+    "Physics": 193,
+    "Chemistry": 190,
+    "Botany": 152,
+    "Zoology": 147,
+    "MAT": 72
   },
   "papers": [
     {
@@ -107,25 +107,26 @@
     },
     {
       "paper_code": "MEC-CEE-2078",
-      "title": "MEC CEE 2078 BS Memory-Based Paper",
+      "title": "MEC CEE 2078 BS (2021 AD) Complete Recalled Paper",
       "exam_board": "MEC_CEE",
       "exam_year_bs": 2078,
       "exam_year_ad": 2021,
-      "question_count": 74,
+      "question_count": 228,
       "file": "by_paper/MEC-CEE-2078.json",
       "subject_breakdown": {
-        "Physics": 3,
-        "Chemistry": 2,
-        "Botany": 26,
-        "Zoology": 39,
-        "MAT": 4
+        "Physics": 46,
+        "Chemistry": 42,
+        "Botany": 58,
+        "Zoology": 66,
+        "MAT": 16
       },
       "style_breakdown": {
-        "conceptual": 5,
-        "direct_fact": 61,
-        "exception_trap": 3,
-        "numerical": 1,
-        "reasoning": 4
+        "conceptual": 29,
+        "direct_fact": 127,
+        "exception_trap": 15,
+        "numerical": 34,
+        "reaction_mechanism": 7,
+        "reasoning": 16
       }
     },
     {

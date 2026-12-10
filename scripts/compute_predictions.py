@@ -2,7 +2,7 @@
 Multi-Signal Pattern Prediction Engine & Question Bank Validator (Offline Utility)
 
 Usage:
-    python scripts/compute_predictions.py [data/past_papers/master_bank_600.json]
+    python scripts/compute_predictions.py [data/past_papers/master_bank.json]
 
 Validates schema & clean-Unicode formatting (no raw '$' or '\\' LaTeX escapes),
 then computes the 4-signal Layer 1 concept probability score matching
@@ -18,7 +18,7 @@ import json
 import sys
 from pathlib import Path
 
-DEFAULT_BANK = Path(__file__).resolve().parent.parent / "data" / "past_papers" / "master_bank_600.json"
+DEFAULT_BANK = Path(__file__).resolve().parent.parent / "data" / "past_papers" / "master_bank.json"
 
 REQUIRED_FIELDS = {
     "subject",

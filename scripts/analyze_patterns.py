@@ -5,7 +5,7 @@ Nepal Medical Entrance (MEC CEE + IOM / BPKIHS / MOE / KU) Historical Pattern An
 Usage:
     python scripts/analyze_patterns.py
 
-Reads data/past_papers/master_bank_600.json and writes:
+Reads data/past_papers/master_bank.json and writes:
   - data/past_papers/pattern_analysis_report.json
   - data/past_papers/README.md
 while printing an actionable pattern summary per subject.
@@ -20,7 +20,7 @@ from compute_predictions import compute_layer1_scores, validate_questions
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data" / "past_papers"
-MASTER_PATH = DATA_DIR / "master_bank_600.json"
+MASTER_PATH = DATA_DIR / "master_bank.json"
 SUBJECTS = ["Physics", "Chemistry", "Botany", "Zoology", "MAT"]
 
 
@@ -95,7 +95,7 @@ def write_readme(report: dict) -> None:
         "",
         "## Dataset Structure",
         "",
-        "- `master_bank_600.json` — Complete 600-MCQ bank (`150 Physics, 150 Chemistry, 120 Botany, 120 Zoology, 60 MAT`) with full taxonomy and pattern metadata.",
+        "- `master_bank.json` — Complete 600-MCQ bank (`150 Physics, 150 Chemistry, 120 Botany, 120 Zoology, 60 MAT`) with full taxonomy and pattern metadata.",
         "- `index.json` — Registry of all 15 dated past papers (`2073–2082 BS`) plus `AI-PREDICTED` with subject and question-style counts.",
         "- `by_paper/<PAPER_CODE>.json` — Individual organized past papers (`MEC-CEE-2082.json` .. `MEC-CEE-2077.json`, `IOM-2076.json` .. `IOM-2073.json`, `BPKIHS-2075.json`, `BPKIHS-2074.json`, `MOE-2075.json`, `MOE-2074.json`, `KU-2075.json`).",
         "- `pattern_analysis_report.json` — Machine-readable output of `python scripts/analyze_patterns.py` (concept × year × board matrices, overdue gap targets, cross-board migration staples, and dominant question styles).",
