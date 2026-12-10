@@ -1,12 +1,12 @@
 {
-  "total_questions": 754,
+  "total_questions": 680,
   "dated_past_papers_count": 15,
   "subject_totals": {
-    "Physics": 193,
-    "Chemistry": 190,
-    "Botany": 152,
-    "Zoology": 147,
-    "MAT": 72
+    "Physics": 190,
+    "Chemistry": 188,
+    "Botany": 126,
+    "Zoology": 108,
+    "MAT": 68
   },
   "papers": [
     {
@@ -111,22 +111,22 @@
       "exam_board": "MEC_CEE",
       "exam_year_bs": 2078,
       "exam_year_ad": 2021,
-      "question_count": 228,
+      "question_count": 154,
       "file": "by_paper/MEC-CEE-2078.json",
       "subject_breakdown": {
-        "Physics": 46,
-        "Chemistry": 42,
-        "Botany": 58,
-        "Zoology": 66,
-        "MAT": 16
+        "Physics": 43,
+        "Chemistry": 40,
+        "Botany": 32,
+        "Zoology": 27,
+        "MAT": 12
       },
       "style_breakdown": {
-        "conceptual": 29,
-        "direct_fact": 127,
-        "exception_trap": 15,
-        "numerical": 34,
+        "conceptual": 24,
+        "direct_fact": 66,
+        "exception_trap": 12,
+        "numerical": 33,
         "reaction_mechanism": 7,
-        "reasoning": 16
+        "reasoning": 12
       }
     },
     {

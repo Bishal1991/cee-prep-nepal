@@ -1,7 +1,7 @@
 {
   "dataset_summary": {
-    "total_questions": 754,
-    "dated_past_questions": 735,
+    "total_questions": 680,
+    "dated_past_questions": 661,
     "ai_predicted_questions": 19,
     "distinct_concepts": 74,
     "year_span_bs": "2073-2082 BS (2016-2025 AD)",
@@ -37,7 +37,7 @@
     {
       "exam_board": "MEC_CEE",
       "exam_year_bs": 2078,
-      "count": 228
+      "count": 154
     },
     {
       "exam_board": "MEC_CEE",
@@ -92,32 +92,32 @@
   ],
   "question_style_by_subject": {
     "Physics": {
-      "conceptual": 94,
-      "numerical": 74,
+      "conceptual": 92,
+      "numerical": 73,
       "direct_fact": 21,
       "exception_trap": 4
     },
     "Chemistry": {
-      "conceptual": 78,
+      "conceptual": 76,
       "direct_fact": 39,
       "reaction_mechanism": 33,
       "numerical": 26,
       "exception_trap": 14
     },
     "Botany": {
-      "direct_fact": 114,
+      "direct_fact": 90,
       "conceptual": 18,
       "numerical": 10,
-      "exception_trap": 10
+      "exception_trap": 8
     },
     "Zoology": {
-      "direct_fact": 118,
-      "conceptual": 14,
-      "exception_trap": 10,
+      "direct_fact": 81,
+      "conceptual": 13,
+      "exception_trap": 9,
       "numerical": 5
     },
     "MAT": {
-      "reasoning": 72
+      "reasoning": 68
     }
   },
   "overdue_2083_prime_targets": [
@@ -125,11 +125,11 @@
       "subject": "Botany",
       "chapter": "Plant Anatomy & Taxonomy",
       "concept": "Morphology, Inflorescence & Angiosperm Families",
-      "prediction_score": 1.0,
-      "total_past_hits": 16,
-      "mec_cee_hits": 10,
+      "prediction_score": 0.9811,
+      "total_past_hits": 15,
+      "mec_cee_hits": 9,
       "pre_mec_hits": 6,
-      "avg_per_year": 1.6,
+      "avg_per_year": 1.5,
       "last_seen_year_bs": 2081,
       "years_appeared_bs": [
         2073,
@@ -144,33 +144,6 @@
         "BPKIHS",
         "IOM",
         "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
-      "subject": "Botany",
-      "chapter": "Microbiology, Fungi & Bryophytes",
-      "concept": "Algae, Lichens, Pteridophytes & Gymnosperms",
-      "prediction_score": 0.95,
-      "total_past_hits": 16,
-      "mec_cee_hits": 8,
-      "pre_mec_hits": 8,
-      "avg_per_year": 1.6,
-      "last_seen_year_bs": 2078,
-      "years_appeared_bs": [
-        2073,
-        2074,
-        2075,
-        2076,
-        2077,
-        2078
-      ],
-      "boards_appeared": [
-        "IOM",
-        "KU",
-        "MEC_CEE",
-        "MOE"
       ],
       "dominant_question_style": "direct_fact",
       "is_overdue": true
@@ -207,11 +180,11 @@
       "subject": "Botany",
       "chapter": "Plant Physiology",
       "concept": "Water Relations, Transpiration & Respiration",
-      "prediction_score": 0.8656,
-      "total_past_hits": 13,
-      "mec_cee_hits": 10,
+      "prediction_score": 0.7924,
+      "total_past_hits": 11,
+      "mec_cee_hits": 8,
       "pre_mec_hits": 3,
-      "avg_per_year": 1.3,
+      "avg_per_year": 1.1,
       "last_seen_year_bs": 2080,
       "years_appeared_bs": [
         2074,
@@ -229,88 +202,14 @@
       "is_overdue": true
     },
     {
-      "subject": "Botany",
-      "chapter": "Ecology & Plant Reproduction",
-      "concept": "Ecosystems, Biodiversity & Succession",
-      "prediction_score": 0.7963,
-      "total_past_hits": 12,
-      "mec_cee_hits": 11,
-      "pre_mec_hits": 1,
-      "avg_per_year": 1.2,
-      "last_seen_year_bs": 2081,
-      "years_appeared_bs": [
-        2073,
-        2078,
-        2079,
-        2080,
-        2081
-      ],
-      "boards_appeared": [
-        "IOM",
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
-      "subject": "Zoology",
-      "chapter": "Evolution & Human Immunity",
-      "concept": "Origin of Life, Human Evolution & Diseases",
-      "prediction_score": 0.7917,
-      "total_past_hits": 18,
-      "mec_cee_hits": 15,
-      "pre_mec_hits": 3,
-      "avg_per_year": 1.8,
-      "last_seen_year_bs": 2081,
-      "years_appeared_bs": [
-        2074,
-        2075,
-        2076,
-        2078,
-        2079,
-        2081
-      ],
-      "boards_appeared": [
-        "IOM",
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
-      "subject": "Zoology",
-      "chapter": "Animal Kingdom & Phyla",
-      "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
-      "prediction_score": 0.7904,
-      "total_past_hits": 17,
-      "mec_cee_hits": 13,
-      "pre_mec_hits": 4,
-      "avg_per_year": 1.7,
-      "last_seen_year_bs": 2081,
-      "years_appeared_bs": [
-        2074,
-        2076,
-        2078,
-        2079,
-        2081
-      ],
-      "boards_appeared": [
-        "IOM",
-        "MEC_CEE",
-        "MOE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
       "subject": "MAT",
       "chapter": "Coding-Decoding & Direction Sense",
       "concept": "Letter Shift Coding & Direction Displacement",
-      "prediction_score": 0.7868,
-      "total_past_hits": 12,
-      "mec_cee_hits": 12,
+      "prediction_score": 0.7783,
+      "total_past_hits": 11,
+      "mec_cee_hits": 11,
       "pre_mec_hits": 0,
-      "avg_per_year": 1.2,
+      "avg_per_year": 1.1,
       "last_seen_year_bs": 2081,
       "years_appeared_bs": [
         2078,
@@ -353,16 +252,42 @@
     {
       "subject": "Botany",
       "chapter": "Microbiology, Fungi & Bryophytes",
-      "concept": "Virus Structure, Fungi & Alternation of Generations",
-      "prediction_score": 0.7431,
+      "concept": "Algae, Lichens, Pteridophytes & Gymnosperms",
+      "prediction_score": 0.7357,
       "total_past_hits": 11,
-      "mec_cee_hits": 9,
-      "pre_mec_hits": 2,
+      "mec_cee_hits": 3,
+      "pre_mec_hits": 8,
       "avg_per_year": 1.1,
+      "last_seen_year_bs": 2078,
+      "years_appeared_bs": [
+        2073,
+        2074,
+        2075,
+        2076,
+        2077,
+        2078
+      ],
+      "boards_appeared": [
+        "IOM",
+        "KU",
+        "MEC_CEE",
+        "MOE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": true
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Ecology & Plant Reproduction",
+      "concept": "Ecosystems, Biodiversity & Succession",
+      "prediction_score": 0.6726,
+      "total_past_hits": 9,
+      "mec_cee_hits": 8,
+      "pre_mec_hits": 1,
+      "avg_per_year": 0.9,
       "last_seen_year_bs": 2081,
       "years_appeared_bs": [
         2073,
-        2076,
         2078,
         2079,
         2080,
@@ -376,14 +301,63 @@
       "is_overdue": true
     },
     {
+      "subject": "Zoology",
+      "chapter": "Animal Kingdom & Phyla",
+      "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
+      "prediction_score": 0.6515,
+      "total_past_hits": 10,
+      "mec_cee_hits": 6,
+      "pre_mec_hits": 4,
+      "avg_per_year": 1.0,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2074,
+        2076,
+        2078,
+        2079,
+        2081
+      ],
+      "boards_appeared": [
+        "IOM",
+        "MEC_CEE",
+        "MOE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": true
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Ecology & Plant Reproduction",
+      "concept": "Population Ecology & Double Fertilization",
+      "prediction_score": 0.6364,
+      "total_past_hits": 8,
+      "mec_cee_hits": 7,
+      "pre_mec_hits": 1,
+      "avg_per_year": 0.8,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2075,
+        2078,
+        2079,
+        2080,
+        2081
+      ],
+      "boards_appeared": [
+        "BPKIHS",
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": true
+    },
+    {
       "subject": "Physics",
       "chapter": "Mechanics & Gravitation",
       "concept": "Work, Energy & Spring PE",
-      "prediction_score": 0.6817,
-      "total_past_hits": 9,
-      "mec_cee_hits": 7,
+      "prediction_score": 0.6338,
+      "total_past_hits": 8,
+      "mec_cee_hits": 6,
       "pre_mec_hits": 2,
-      "avg_per_year": 0.9,
+      "avg_per_year": 0.8,
       "last_seen_year_bs": 2080,
       "years_appeared_bs": [
         2074,
@@ -402,24 +376,25 @@
       "is_overdue": true
     },
     {
-      "subject": "Botany",
-      "chapter": "Ecology & Plant Reproduction",
-      "concept": "Population Ecology & Double Fertilization",
-      "prediction_score": 0.6681,
-      "total_past_hits": 9,
-      "mec_cee_hits": 8,
-      "pre_mec_hits": 1,
-      "avg_per_year": 0.9,
+      "subject": "Zoology",
+      "chapter": "Evolution & Human Immunity",
+      "concept": "Origin of Life, Human Evolution & Diseases",
+      "prediction_score": 0.6215,
+      "total_past_hits": 10,
+      "mec_cee_hits": 7,
+      "pre_mec_hits": 3,
+      "avg_per_year": 1.0,
       "last_seen_year_bs": 2081,
       "years_appeared_bs": [
+        2074,
         2075,
+        2076,
         2078,
         2079,
-        2080,
         2081
       ],
       "boards_appeared": [
-        "BPKIHS",
+        "IOM",
         "MEC_CEE"
       ],
       "dominant_question_style": "direct_fact",
@@ -427,50 +402,27 @@
     },
     {
       "subject": "Botany",
-      "chapter": "Plant Anatomy & Taxonomy",
-      "concept": "Root Endodermis & Casparian Strips",
-      "prediction_score": 0.6594,
-      "total_past_hits": 9,
-      "mec_cee_hits": 7,
-      "pre_mec_hits": 2,
-      "avg_per_year": 0.9,
-      "last_seen_year_bs": 2079,
-      "years_appeared_bs": [
-        2075,
-        2078,
-        2079
-      ],
-      "boards_appeared": [
-        "IOM",
-        "MEC_CEE",
-        "MOE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
-      "subject": "Physics",
-      "chapter": "Optics & Wave Optics",
-      "concept": "Young Double Slit & Total Internal Reflection",
-      "prediction_score": 0.6459,
+      "chapter": "Microbiology, Fungi & Bryophytes",
+      "concept": "Virus Structure, Fungi & Alternation of Generations",
+      "prediction_score": 0.6175,
       "total_past_hits": 8,
       "mec_cee_hits": 6,
       "pre_mec_hits": 2,
       "avg_per_year": 0.8,
       "last_seen_year_bs": 2081,
       "years_appeared_bs": [
-        2074,
+        2073,
         2076,
         2078,
+        2079,
         2080,
         2081
       ],
       "boards_appeared": [
-        "BPKIHS",
         "IOM",
         "MEC_CEE"
       ],
-      "dominant_question_style": "conceptual",
+      "dominant_question_style": "direct_fact",
       "is_overdue": true
     },
     {
@@ -504,6 +456,31 @@
     },
     {
       "subject": "Physics",
+      "chapter": "Optics & Wave Optics",
+      "concept": "Young Double Slit & Total Internal Reflection",
+      "prediction_score": 0.598,
+      "total_past_hits": 7,
+      "mec_cee_hits": 5,
+      "pre_mec_hits": 2,
+      "avg_per_year": 0.7,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2074,
+        2076,
+        2078,
+        2080,
+        2081
+      ],
+      "boards_appeared": [
+        "BPKIHS",
+        "IOM",
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "conceptual",
+      "is_overdue": true
+    },
+    {
+      "subject": "Physics",
       "chapter": "Waves, Sound & SHM",
       "concept": "Simple Pendulum & Doppler Effect",
       "prediction_score": 0.5812,
@@ -525,6 +502,29 @@
         "MEC_CEE"
       ],
       "dominant_question_style": "conceptual",
+      "is_overdue": true
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Plant Anatomy & Taxonomy",
+      "concept": "Root Endodermis & Casparian Strips",
+      "prediction_score": 0.5786,
+      "total_past_hits": 7,
+      "mec_cee_hits": 5,
+      "pre_mec_hits": 2,
+      "avg_per_year": 0.7,
+      "last_seen_year_bs": 2079,
+      "years_appeared_bs": [
+        2075,
+        2078,
+        2079
+      ],
+      "boards_appeared": [
+        "IOM",
+        "MEC_CEE",
+        "MOE"
+      ],
+      "dominant_question_style": "direct_fact",
       "is_overdue": true
     },
     {
@@ -602,29 +602,26 @@
       "is_overdue": true
     },
     {
-      "subject": "Physics",
-      "chapter": "Electricity & Magnetism",
-      "concept": "Kirchhoff Laws & Wheatstone Bridge",
-      "prediction_score": 0.5317,
-      "total_past_hits": 6,
-      "mec_cee_hits": 3,
-      "pre_mec_hits": 3,
-      "avg_per_year": 0.6,
-      "last_seen_year_bs": 2080,
+      "subject": "MAT",
+      "chapter": "Logical & Analytical Reasoning",
+      "concept": "Syllogisms & Blood Relations",
+      "prediction_score": 0.5484,
+      "total_past_hits": 7,
+      "mec_cee_hits": 7,
+      "pre_mec_hits": 0,
+      "avg_per_year": 0.7,
+      "last_seen_year_bs": 2081,
       "years_appeared_bs": [
-        2073,
-        2075,
-        2076,
+        2077,
         2078,
         2079,
-        2080
+        2080,
+        2081
       ],
       "boards_appeared": [
-        "IOM",
-        "MEC_CEE",
-        "MOE"
+        "MEC_CEE"
       ],
-      "dominant_question_style": "numerical",
+      "dominant_question_style": "reasoning",
       "is_overdue": true
     }
   ],
@@ -633,11 +630,11 @@
       "subject": "Botany",
       "chapter": "Plant Anatomy & Taxonomy",
       "concept": "Morphology, Inflorescence & Angiosperm Families",
-      "prediction_score": 1.0,
-      "total_past_hits": 16,
-      "mec_cee_hits": 10,
+      "prediction_score": 0.9811,
+      "total_past_hits": 15,
+      "mec_cee_hits": 9,
       "pre_mec_hits": 6,
-      "avg_per_year": 1.6,
+      "avg_per_year": 1.5,
       "last_seen_year_bs": 2081,
       "years_appeared_bs": [
         2073,
@@ -652,33 +649,6 @@
         "BPKIHS",
         "IOM",
         "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
-      "subject": "Botany",
-      "chapter": "Microbiology, Fungi & Bryophytes",
-      "concept": "Algae, Lichens, Pteridophytes & Gymnosperms",
-      "prediction_score": 0.95,
-      "total_past_hits": 16,
-      "mec_cee_hits": 8,
-      "pre_mec_hits": 8,
-      "avg_per_year": 1.6,
-      "last_seen_year_bs": 2078,
-      "years_appeared_bs": [
-        2073,
-        2074,
-        2075,
-        2076,
-        2077,
-        2078
-      ],
-      "boards_appeared": [
-        "IOM",
-        "KU",
-        "MEC_CEE",
-        "MOE"
       ],
       "dominant_question_style": "direct_fact",
       "is_overdue": true
@@ -709,31 +679,6 @@
         "MEC_CEE"
       ],
       "dominant_question_style": "conceptual",
-      "is_overdue": true
-    },
-    {
-      "subject": "Botany",
-      "chapter": "Plant Physiology",
-      "concept": "Water Relations, Transpiration & Respiration",
-      "prediction_score": 0.8656,
-      "total_past_hits": 13,
-      "mec_cee_hits": 10,
-      "pre_mec_hits": 3,
-      "avg_per_year": 1.3,
-      "last_seen_year_bs": 2080,
-      "years_appeared_bs": [
-        2074,
-        2076,
-        2077,
-        2078,
-        2080
-      ],
-      "boards_appeared": [
-        "BPKIHS",
-        "IOM",
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
       "is_overdue": true
     },
     {
@@ -800,10 +745,10 @@
       "chapter": "Human Physiology",
       "concept": "Digestion, Respiration & Renal Excretion",
       "prediction_score": 0.85,
-      "total_past_hits": 22,
-      "mec_cee_hits": 18,
+      "total_past_hits": 17,
+      "mec_cee_hits": 13,
       "pre_mec_hits": 4,
-      "avg_per_year": 2.2,
+      "avg_per_year": 1.7,
       "last_seen_year_bs": 2082,
       "years_appeared_bs": [
         2073,
@@ -826,26 +771,26 @@
       "is_overdue": false
     },
     {
-      "subject": "Zoology",
-      "chapter": "Animal Kingdom & Phyla",
-      "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
-      "prediction_score": 0.7904,
-      "total_past_hits": 17,
-      "mec_cee_hits": 13,
-      "pre_mec_hits": 4,
-      "avg_per_year": 1.7,
-      "last_seen_year_bs": 2081,
+      "subject": "Botany",
+      "chapter": "Plant Physiology",
+      "concept": "Water Relations, Transpiration & Respiration",
+      "prediction_score": 0.7924,
+      "total_past_hits": 11,
+      "mec_cee_hits": 8,
+      "pre_mec_hits": 3,
+      "avg_per_year": 1.1,
+      "last_seen_year_bs": 2080,
       "years_appeared_bs": [
         2074,
         2076,
+        2077,
         2078,
-        2079,
-        2081
+        2080
       ],
       "boards_appeared": [
+        "BPKIHS",
         "IOM",
-        "MEC_CEE",
-        "MOE"
+        "MEC_CEE"
       ],
       "dominant_question_style": "direct_fact",
       "is_overdue": true
@@ -877,6 +822,33 @@
       "is_overdue": true
     },
     {
+      "subject": "Botany",
+      "chapter": "Microbiology, Fungi & Bryophytes",
+      "concept": "Algae, Lichens, Pteridophytes & Gymnosperms",
+      "prediction_score": 0.7357,
+      "total_past_hits": 11,
+      "mec_cee_hits": 3,
+      "pre_mec_hits": 8,
+      "avg_per_year": 1.1,
+      "last_seen_year_bs": 2078,
+      "years_appeared_bs": [
+        2073,
+        2074,
+        2075,
+        2076,
+        2077,
+        2078
+      ],
+      "boards_appeared": [
+        "IOM",
+        "KU",
+        "MEC_CEE",
+        "MOE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": true
+    },
+    {
       "subject": "Physics",
       "chapter": "Mechanics & Gravitation",
       "concept": "Units, Dimensions & Kinematics",
@@ -903,23 +875,22 @@
       "is_overdue": false
     },
     {
-      "subject": "Zoology",
-      "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
-      "concept": "Earthworm Anatomy & Frog Organ Systems",
-      "prediction_score": 0.709,
-      "total_past_hits": 19,
-      "mec_cee_hits": 14,
-      "pre_mec_hits": 5,
-      "avg_per_year": 1.9,
+      "subject": "Botany",
+      "chapter": "Genetics & Molecular Biology",
+      "concept": "Mendelian Ratios & Genetic Code",
+      "prediction_score": 0.6614,
+      "total_past_hits": 11,
+      "mec_cee_hits": 9,
+      "pre_mec_hits": 2,
+      "avg_per_year": 1.1,
       "last_seen_year_bs": 2082,
       "years_appeared_bs": [
+        2073,
         2074,
-        2075,
-        2076,
-        2077,
         2078,
         2079,
         2080,
+        2081,
         2082
       ],
       "boards_appeared": [
@@ -931,14 +902,39 @@
       "is_overdue": false
     },
     {
+      "subject": "Zoology",
+      "chapter": "Animal Kingdom & Phyla",
+      "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
+      "prediction_score": 0.6515,
+      "total_past_hits": 10,
+      "mec_cee_hits": 6,
+      "pre_mec_hits": 4,
+      "avg_per_year": 1.0,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2074,
+        2076,
+        2078,
+        2079,
+        2081
+      ],
+      "boards_appeared": [
+        "IOM",
+        "MEC_CEE",
+        "MOE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": true
+    },
+    {
       "subject": "Physics",
       "chapter": "Mechanics & Gravitation",
       "concept": "Work, Energy & Spring PE",
-      "prediction_score": 0.6817,
-      "total_past_hits": 9,
-      "mec_cee_hits": 7,
+      "prediction_score": 0.6338,
+      "total_past_hits": 8,
+      "mec_cee_hits": 6,
       "pre_mec_hits": 2,
-      "avg_per_year": 0.9,
+      "avg_per_year": 0.8,
       "last_seen_year_bs": 2080,
       "years_appeared_bs": [
         2074,
@@ -957,70 +953,23 @@
       "is_overdue": true
     },
     {
-      "subject": "Botany",
-      "chapter": "Plant Anatomy & Taxonomy",
-      "concept": "Root Endodermis & Casparian Strips",
-      "prediction_score": 0.6594,
-      "total_past_hits": 9,
-      "mec_cee_hits": 7,
-      "pre_mec_hits": 2,
-      "avg_per_year": 0.9,
-      "last_seen_year_bs": 2079,
-      "years_appeared_bs": [
-        2075,
-        2078,
-        2079
-      ],
-      "boards_appeared": [
-        "IOM",
-        "MEC_CEE",
-        "MOE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
-      "subject": "Physics",
-      "chapter": "Optics & Wave Optics",
-      "concept": "Young Double Slit & Total Internal Reflection",
-      "prediction_score": 0.6459,
-      "total_past_hits": 8,
-      "mec_cee_hits": 6,
-      "pre_mec_hits": 2,
-      "avg_per_year": 0.8,
-      "last_seen_year_bs": 2081,
-      "years_appeared_bs": [
-        2074,
-        2076,
-        2078,
-        2080,
-        2081
-      ],
-      "boards_appeared": [
-        "BPKIHS",
-        "IOM",
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "conceptual",
-      "is_overdue": true
-    },
-    {
-      "subject": "Botany",
-      "chapter": "Genetics & Molecular Biology",
-      "concept": "Mendelian Ratios & Genetic Code",
-      "prediction_score": 0.6406,
-      "total_past_hits": 11,
-      "mec_cee_hits": 9,
-      "pre_mec_hits": 2,
-      "avg_per_year": 1.1,
+      "subject": "Zoology",
+      "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
+      "concept": "Earthworm Anatomy & Frog Organ Systems",
+      "prediction_score": 0.63,
+      "total_past_hits": 13,
+      "mec_cee_hits": 8,
+      "pre_mec_hits": 5,
+      "avg_per_year": 1.3,
       "last_seen_year_bs": 2082,
       "years_appeared_bs": [
-        2073,
         2074,
+        2075,
+        2076,
+        2077,
         2078,
         2079,
         2080,
-        2081,
         2082
       ],
       "boards_appeared": [
@@ -1113,6 +1062,54 @@
         "MOE"
       ],
       "dominant_question_style": "numerical",
+      "is_overdue": true
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Optics & Wave Optics",
+      "concept": "Young Double Slit & Total Internal Reflection",
+      "prediction_score": 0.598,
+      "total_past_hits": 7,
+      "mec_cee_hits": 5,
+      "pre_mec_hits": 2,
+      "avg_per_year": 0.7,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2074,
+        2076,
+        2078,
+        2080,
+        2081
+      ],
+      "boards_appeared": [
+        "BPKIHS",
+        "IOM",
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "conceptual",
+      "is_overdue": true
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Plant Anatomy & Taxonomy",
+      "concept": "Root Endodermis & Casparian Strips",
+      "prediction_score": 0.5786,
+      "total_past_hits": 7,
+      "mec_cee_hits": 5,
+      "pre_mec_hits": 2,
+      "avg_per_year": 0.7,
+      "last_seen_year_bs": 2079,
+      "years_appeared_bs": [
+        2075,
+        2078,
+        2079
+      ],
+      "boards_appeared": [
+        "IOM",
+        "MEC_CEE",
+        "MOE"
+      ],
+      "dominant_question_style": "direct_fact",
       "is_overdue": true
     },
     {
@@ -1308,11 +1305,11 @@
         "subject": "Physics",
         "chapter": "Mechanics & Gravitation",
         "concept": "Work, Energy & Spring PE",
-        "prediction_score": 0.6817,
-        "total_past_hits": 9,
-        "mec_cee_hits": 7,
+        "prediction_score": 0.6338,
+        "total_past_hits": 8,
+        "mec_cee_hits": 6,
         "pre_mec_hits": 2,
-        "avg_per_year": 0.9,
+        "avg_per_year": 0.8,
         "last_seen_year_bs": 2080,
         "years_appeared_bs": [
           2074,
@@ -1473,29 +1470,30 @@
       {
         "subject": "Chemistry",
         "chapter": "Electrochemistry & Solutions",
-        "concept": "Atomic Structure, Quantum Numbers & Gaseous State",
-        "prediction_score": 0.5041,
-        "total_past_hits": 15,
-        "mec_cee_hits": 7,
-        "pre_mec_hits": 8,
-        "avg_per_year": 1.5,
-        "last_seen_year_bs": 2082,
+        "concept": "Nernst Equation & Colligative Properties",
+        "prediction_score": 0.5026,
+        "total_past_hits": 9,
+        "mec_cee_hits": 4,
+        "pre_mec_hits": 5,
+        "avg_per_year": 0.9,
+        "last_seen_year_bs": 2081,
         "years_appeared_bs": [
+          2073,
           2074,
           2075,
-          2076,
+          2077,
           2078,
-          2082
+          2080,
+          2081
         ],
         "boards_appeared": [
           "BPKIHS",
           "IOM",
-          "KU",
           "MEC_CEE",
           "MOE"
         ],
-        "dominant_question_style": "conceptual",
-        "is_overdue": false
+        "dominant_question_style": "numerical",
+        "is_overdue": true
       }
     ],
     "Botany": [
@@ -1503,11 +1501,11 @@
         "subject": "Botany",
         "chapter": "Plant Anatomy & Taxonomy",
         "concept": "Morphology, Inflorescence & Angiosperm Families",
-        "prediction_score": 1.0,
-        "total_past_hits": 16,
-        "mec_cee_hits": 10,
+        "prediction_score": 0.9811,
+        "total_past_hits": 15,
+        "mec_cee_hits": 9,
         "pre_mec_hits": 6,
-        "avg_per_year": 1.6,
+        "avg_per_year": 1.5,
         "last_seen_year_bs": 2081,
         "years_appeared_bs": [
           2073,
@@ -1528,13 +1526,38 @@
       },
       {
         "subject": "Botany",
+        "chapter": "Plant Physiology",
+        "concept": "Water Relations, Transpiration & Respiration",
+        "prediction_score": 0.7924,
+        "total_past_hits": 11,
+        "mec_cee_hits": 8,
+        "pre_mec_hits": 3,
+        "avg_per_year": 1.1,
+        "last_seen_year_bs": 2080,
+        "years_appeared_bs": [
+          2074,
+          2076,
+          2077,
+          2078,
+          2080
+        ],
+        "boards_appeared": [
+          "BPKIHS",
+          "IOM",
+          "MEC_CEE"
+        ],
+        "dominant_question_style": "direct_fact",
+        "is_overdue": true
+      },
+      {
+        "subject": "Botany",
         "chapter": "Microbiology, Fungi & Bryophytes",
         "concept": "Algae, Lichens, Pteridophytes & Gymnosperms",
-        "prediction_score": 0.95,
-        "total_past_hits": 16,
-        "mec_cee_hits": 8,
+        "prediction_score": 0.7357,
+        "total_past_hits": 11,
+        "mec_cee_hits": 3,
         "pre_mec_hits": 8,
-        "avg_per_year": 1.6,
+        "avg_per_year": 1.1,
         "last_seen_year_bs": 2078,
         "years_appeared_bs": [
           2073,
@@ -1555,38 +1578,37 @@
       },
       {
         "subject": "Botany",
-        "chapter": "Plant Physiology",
-        "concept": "Water Relations, Transpiration & Respiration",
-        "prediction_score": 0.8656,
+        "chapter": "Genetics & Molecular Biology",
+        "concept": "Mutations, Aneuploidy & Plant Biotechnology",
+        "prediction_score": 0.7167,
         "total_past_hits": 13,
-        "mec_cee_hits": 10,
-        "pre_mec_hits": 3,
+        "mec_cee_hits": 13,
+        "pre_mec_hits": 0,
         "avg_per_year": 1.3,
-        "last_seen_year_bs": 2080,
+        "last_seen_year_bs": 2082,
         "years_appeared_bs": [
-          2074,
-          2076,
           2077,
           2078,
-          2080
+          2079,
+          2080,
+          2081,
+          2082
         ],
         "boards_appeared": [
-          "BPKIHS",
-          "IOM",
           "MEC_CEE"
         ],
         "dominant_question_style": "direct_fact",
-        "is_overdue": true
+        "is_overdue": false
       },
       {
         "subject": "Botany",
         "chapter": "Ecology & Plant Reproduction",
         "concept": "Ecosystems, Biodiversity & Succession",
-        "prediction_score": 0.7963,
-        "total_past_hits": 12,
-        "mec_cee_hits": 11,
+        "prediction_score": 0.6726,
+        "total_past_hits": 9,
+        "mec_cee_hits": 8,
         "pre_mec_hits": 1,
-        "avg_per_year": 1.2,
+        "avg_per_year": 0.9,
         "last_seen_year_bs": 2081,
         "years_appeared_bs": [
           2073,
@@ -1604,17 +1626,17 @@
       },
       {
         "subject": "Botany",
-        "chapter": "Cell Division & Cytology",
-        "concept": "Cell Organelles, Membranes & Biomolecules",
-        "prediction_score": 0.7588,
-        "total_past_hits": 14,
-        "mec_cee_hits": 12,
+        "chapter": "Genetics & Molecular Biology",
+        "concept": "Mendelian Ratios & Genetic Code",
+        "prediction_score": 0.6614,
+        "total_past_hits": 11,
+        "mec_cee_hits": 9,
         "pre_mec_hits": 2,
-        "avg_per_year": 1.4,
+        "avg_per_year": 1.1,
         "last_seen_year_bs": 2082,
         "years_appeared_bs": [
+          2073,
           2074,
-          2075,
           2078,
           2079,
           2080,
@@ -1623,35 +1645,11 @@
         ],
         "boards_appeared": [
           "IOM",
-          "MEC_CEE"
+          "MEC_CEE",
+          "MOE"
         ],
         "dominant_question_style": "direct_fact",
         "is_overdue": false
-      },
-      {
-        "subject": "Botany",
-        "chapter": "Microbiology, Fungi & Bryophytes",
-        "concept": "Virus Structure, Fungi & Alternation of Generations",
-        "prediction_score": 0.7431,
-        "total_past_hits": 11,
-        "mec_cee_hits": 9,
-        "pre_mec_hits": 2,
-        "avg_per_year": 1.1,
-        "last_seen_year_bs": 2081,
-        "years_appeared_bs": [
-          2073,
-          2076,
-          2078,
-          2079,
-          2080,
-          2081
-        ],
-        "boards_appeared": [
-          "IOM",
-          "MEC_CEE"
-        ],
-        "dominant_question_style": "direct_fact",
-        "is_overdue": true
       }
     ],
     "Zoology": [
@@ -1660,10 +1658,10 @@
         "chapter": "Human Physiology",
         "concept": "Digestion, Respiration & Renal Excretion",
         "prediction_score": 0.85,
-        "total_past_hits": 22,
-        "mec_cee_hits": 18,
+        "total_past_hits": 17,
+        "mec_cee_hits": 13,
         "pre_mec_hits": 4,
-        "avg_per_year": 2.2,
+        "avg_per_year": 1.7,
         "last_seen_year_bs": 2082,
         "years_appeared_bs": [
           2073,
@@ -1687,38 +1685,13 @@
       },
       {
         "subject": "Zoology",
-        "chapter": "Evolution & Human Immunity",
-        "concept": "Origin of Life, Human Evolution & Diseases",
-        "prediction_score": 0.7917,
-        "total_past_hits": 18,
-        "mec_cee_hits": 15,
-        "pre_mec_hits": 3,
-        "avg_per_year": 1.8,
-        "last_seen_year_bs": 2081,
-        "years_appeared_bs": [
-          2074,
-          2075,
-          2076,
-          2078,
-          2079,
-          2081
-        ],
-        "boards_appeared": [
-          "IOM",
-          "MEC_CEE"
-        ],
-        "dominant_question_style": "direct_fact",
-        "is_overdue": true
-      },
-      {
-        "subject": "Zoology",
         "chapter": "Animal Kingdom & Phyla",
         "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
-        "prediction_score": 0.7904,
-        "total_past_hits": 17,
-        "mec_cee_hits": 13,
+        "prediction_score": 0.6515,
+        "total_past_hits": 10,
+        "mec_cee_hits": 6,
         "pre_mec_hits": 4,
-        "avg_per_year": 1.7,
+        "avg_per_year": 1.0,
         "last_seen_year_bs": 2081,
         "years_appeared_bs": [
           2074,
@@ -1739,11 +1712,11 @@
         "subject": "Zoology",
         "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
         "concept": "Earthworm Anatomy & Frog Organ Systems",
-        "prediction_score": 0.709,
-        "total_past_hits": 19,
-        "mec_cee_hits": 14,
+        "prediction_score": 0.63,
+        "total_past_hits": 13,
+        "mec_cee_hits": 8,
         "pre_mec_hits": 5,
-        "avg_per_year": 1.9,
+        "avg_per_year": 1.3,
         "last_seen_year_bs": 2082,
         "years_appeared_bs": [
           2074,
@@ -1765,38 +1738,38 @@
       },
       {
         "subject": "Zoology",
-        "chapter": "Human Endocrinology & Nervous System",
-        "concept": "Brain, Eye, Ear & Animal Tissues",
-        "prediction_score": 0.5247,
-        "total_past_hits": 14,
-        "mec_cee_hits": 12,
-        "pre_mec_hits": 2,
-        "avg_per_year": 1.4,
-        "last_seen_year_bs": 2082,
+        "chapter": "Evolution & Human Immunity",
+        "concept": "Origin of Life, Human Evolution & Diseases",
+        "prediction_score": 0.6215,
+        "total_past_hits": 10,
+        "mec_cee_hits": 7,
+        "pre_mec_hits": 3,
+        "avg_per_year": 1.0,
+        "last_seen_year_bs": 2081,
         "years_appeared_bs": [
+          2074,
           2075,
           2076,
-          2077,
           2078,
-          2080,
-          2082
+          2079,
+          2081
         ],
         "boards_appeared": [
           "IOM",
           "MEC_CEE"
         ],
         "dominant_question_style": "direct_fact",
-        "is_overdue": false
+        "is_overdue": true
       },
       {
         "subject": "Zoology",
         "chapter": "Human Endocrinology & Nervous System",
         "concept": "Pituitary, Thyroid & Synaptic Transmission",
-        "prediction_score": 0.5161,
-        "total_past_hits": 8,
-        "mec_cee_hits": 6,
+        "prediction_score": 0.507,
+        "total_past_hits": 6,
+        "mec_cee_hits": 4,
         "pre_mec_hits": 2,
-        "avg_per_year": 0.8,
+        "avg_per_year": 0.6,
         "last_seen_year_bs": 2081,
         "years_appeared_bs": [
           2075,
@@ -1812,6 +1785,30 @@
         ],
         "dominant_question_style": "direct_fact",
         "is_overdue": true
+      },
+      {
+        "subject": "Zoology",
+        "chapter": "Animal Kingdom & Phyla",
+        "concept": "Coelom & Symmetry Classification",
+        "prediction_score": 0.477,
+        "total_past_hits": 6,
+        "mec_cee_hits": 5,
+        "pre_mec_hits": 1,
+        "avg_per_year": 0.6,
+        "last_seen_year_bs": 2081,
+        "years_appeared_bs": [
+          2075,
+          2078,
+          2079,
+          2080,
+          2081
+        ],
+        "boards_appeared": [
+          "KU",
+          "MEC_CEE"
+        ],
+        "dominant_question_style": "direct_fact",
+        "is_overdue": true
       }
     ],
     "MAT": [
@@ -1819,11 +1816,11 @@
         "subject": "MAT",
         "chapter": "Coding-Decoding & Direction Sense",
         "concept": "Letter Shift Coding & Direction Displacement",
-        "prediction_score": 0.7868,
-        "total_past_hits": 12,
-        "mec_cee_hits": 12,
+        "prediction_score": 0.7783,
+        "total_past_hits": 11,
+        "mec_cee_hits": 11,
         "pre_mec_hits": 0,
-        "avg_per_year": 1.2,
+        "avg_per_year": 1.1,
         "last_seen_year_bs": 2081,
         "years_appeared_bs": [
           2078,
@@ -1842,10 +1839,10 @@
         "chapter": "Number & Letter Series",
         "concept": "Alternating & Difference-of-Differences Series",
         "prediction_score": 0.77,
-        "total_past_hits": 14,
-        "mec_cee_hits": 14,
+        "total_past_hits": 13,
+        "mec_cee_hits": 13,
         "pre_mec_hits": 0,
-        "avg_per_year": 1.4,
+        "avg_per_year": 1.3,
         "last_seen_year_bs": 2082,
         "years_appeared_bs": [
           2078,
@@ -1864,11 +1861,11 @@
         "subject": "MAT",
         "chapter": "Quantitative Aptitude & Word Problems",
         "concept": "Percentages, Profit-Loss, Time & Work",
-        "prediction_score": 0.6469,
-        "total_past_hits": 12,
-        "mec_cee_hits": 12,
+        "prediction_score": 0.5895,
+        "total_past_hits": 10,
+        "mec_cee_hits": 10,
         "pre_mec_hits": 0,
-        "avg_per_year": 1.2,
+        "avg_per_year": 1.0,
         "last_seen_year_bs": 2082,
         "years_appeared_bs": [
           2077,
@@ -1888,7 +1885,7 @@
         "subject": "MAT",
         "chapter": "Logical & Analytical Reasoning",
         "concept": "Analogies, Odd-One-Out & Spatial Reasoning",
-        "prediction_score": 0.5441,
+        "prediction_score": 0.5788,
         "total_past_hits": 10,
         "mec_cee_hits": 10,
         "pre_mec_hits": 0,
@@ -1912,7 +1909,7 @@
         "subject": "MAT",
         "chapter": "Logical & Analytical Reasoning",
         "concept": "Syllogisms & Blood Relations",
-        "prediction_score": 0.5247,
+        "prediction_score": 0.5484,
         "total_past_hits": 7,
         "mec_cee_hits": 7,
         "pre_mec_hits": 0,
@@ -1935,7 +1932,7 @@
         "subject": "MAT",
         "chapter": "Logical & Analytical Reasoning",
         "concept": "Venn Diagrams, Clocks & Calendars",
-        "prediction_score": 0.4413,
+        "prediction_score": 0.4692,
         "total_past_hits": 8,
         "mec_cee_hits": 8,
         "pre_mec_hits": 0,
@@ -1961,11 +1958,11 @@
       "subject": "Botany",
       "chapter": "Plant Anatomy & Taxonomy",
       "concept": "Morphology, Inflorescence & Angiosperm Families",
-      "prediction_score": 1.0,
-      "total_past_hits": 16,
-      "mec_cee_hits": 10,
+      "prediction_score": 0.9811,
+      "total_past_hits": 15,
+      "mec_cee_hits": 9,
       "pre_mec_hits": 6,
-      "avg_per_year": 1.6,
+      "avg_per_year": 1.5,
       "last_seen_year_bs": 2081,
       "years_appeared_bs": [
         2073,
@@ -1980,33 +1977,6 @@
         "BPKIHS",
         "IOM",
         "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
-      "subject": "Botany",
-      "chapter": "Microbiology, Fungi & Bryophytes",
-      "concept": "Algae, Lichens, Pteridophytes & Gymnosperms",
-      "prediction_score": 0.95,
-      "total_past_hits": 16,
-      "mec_cee_hits": 8,
-      "pre_mec_hits": 8,
-      "avg_per_year": 1.6,
-      "last_seen_year_bs": 2078,
-      "years_appeared_bs": [
-        2073,
-        2074,
-        2075,
-        2076,
-        2077,
-        2078
-      ],
-      "boards_appeared": [
-        "IOM",
-        "KU",
-        "MEC_CEE",
-        "MOE"
       ],
       "dominant_question_style": "direct_fact",
       "is_overdue": true
@@ -2037,31 +2007,6 @@
         "MEC_CEE"
       ],
       "dominant_question_style": "conceptual",
-      "is_overdue": true
-    },
-    {
-      "subject": "Botany",
-      "chapter": "Plant Physiology",
-      "concept": "Water Relations, Transpiration & Respiration",
-      "prediction_score": 0.8656,
-      "total_past_hits": 13,
-      "mec_cee_hits": 10,
-      "pre_mec_hits": 3,
-      "avg_per_year": 1.3,
-      "last_seen_year_bs": 2080,
-      "years_appeared_bs": [
-        2074,
-        2076,
-        2077,
-        2078,
-        2080
-      ],
-      "boards_appeared": [
-        "BPKIHS",
-        "IOM",
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
       "is_overdue": true
     },
     {
@@ -2128,10 +2073,10 @@
       "chapter": "Human Physiology",
       "concept": "Digestion, Respiration & Renal Excretion",
       "prediction_score": 0.85,
-      "total_past_hits": 22,
-      "mec_cee_hits": 18,
+      "total_past_hits": 17,
+      "mec_cee_hits": 13,
       "pre_mec_hits": 4,
-      "avg_per_year": 2.2,
+      "avg_per_year": 1.7,
       "last_seen_year_bs": 2082,
       "years_appeared_bs": [
         2073,
@@ -2155,74 +2100,25 @@
     },
     {
       "subject": "Botany",
-      "chapter": "Ecology & Plant Reproduction",
-      "concept": "Ecosystems, Biodiversity & Succession",
-      "prediction_score": 0.7963,
-      "total_past_hits": 12,
-      "mec_cee_hits": 11,
-      "pre_mec_hits": 1,
-      "avg_per_year": 1.2,
-      "last_seen_year_bs": 2081,
-      "years_appeared_bs": [
-        2073,
-        2078,
-        2079,
-        2080,
-        2081
-      ],
-      "boards_appeared": [
-        "IOM",
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
-      "subject": "Zoology",
-      "chapter": "Evolution & Human Immunity",
-      "concept": "Origin of Life, Human Evolution & Diseases",
-      "prediction_score": 0.7917,
-      "total_past_hits": 18,
-      "mec_cee_hits": 15,
+      "chapter": "Plant Physiology",
+      "concept": "Water Relations, Transpiration & Respiration",
+      "prediction_score": 0.7924,
+      "total_past_hits": 11,
+      "mec_cee_hits": 8,
       "pre_mec_hits": 3,
-      "avg_per_year": 1.8,
-      "last_seen_year_bs": 2081,
+      "avg_per_year": 1.1,
+      "last_seen_year_bs": 2080,
       "years_appeared_bs": [
         2074,
-        2075,
         2076,
+        2077,
         2078,
-        2079,
-        2081
+        2080
       ],
       "boards_appeared": [
+        "BPKIHS",
         "IOM",
         "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
-      "subject": "Zoology",
-      "chapter": "Animal Kingdom & Phyla",
-      "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
-      "prediction_score": 0.7904,
-      "total_past_hits": 17,
-      "mec_cee_hits": 13,
-      "pre_mec_hits": 4,
-      "avg_per_year": 1.7,
-      "last_seen_year_bs": 2081,
-      "years_appeared_bs": [
-        2074,
-        2076,
-        2078,
-        2079,
-        2081
-      ],
-      "boards_appeared": [
-        "IOM",
-        "MEC_CEE",
-        "MOE"
       ],
       "dominant_question_style": "direct_fact",
       "is_overdue": true
@@ -2231,11 +2127,11 @@
       "subject": "MAT",
       "chapter": "Coding-Decoding & Direction Sense",
       "concept": "Letter Shift Coding & Direction Displacement",
-      "prediction_score": 0.7868,
-      "total_past_hits": 12,
-      "mec_cee_hits": 12,
+      "prediction_score": 0.7783,
+      "total_past_hits": 11,
+      "mec_cee_hits": 11,
       "pre_mec_hits": 0,
-      "avg_per_year": 1.2,
+      "avg_per_year": 1.1,
       "last_seen_year_bs": 2081,
       "years_appeared_bs": [
         2078,
@@ -2254,10 +2150,10 @@
       "chapter": "Number & Letter Series",
       "concept": "Alternating & Difference-of-Differences Series",
       "prediction_score": 0.77,
-      "total_past_hits": 14,
-      "mec_cee_hits": 14,
+      "total_past_hits": 13,
+      "mec_cee_hits": 13,
       "pre_mec_hits": 0,
-      "avg_per_year": 1.4,
+      "avg_per_year": 1.3,
       "last_seen_year_bs": 2082,
       "years_appeared_bs": [
         2078,
@@ -2299,32 +2195,6 @@
       "is_overdue": true
     },
     {
-      "subject": "Botany",
-      "chapter": "Cell Division & Cytology",
-      "concept": "Cell Organelles, Membranes & Biomolecules",
-      "prediction_score": 0.7588,
-      "total_past_hits": 14,
-      "mec_cee_hits": 12,
-      "pre_mec_hits": 2,
-      "avg_per_year": 1.4,
-      "last_seen_year_bs": 2082,
-      "years_appeared_bs": [
-        2074,
-        2075,
-        2078,
-        2079,
-        2080,
-        2081,
-        2082
-      ],
-      "boards_appeared": [
-        "IOM",
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": false
-    },
-    {
       "subject": "Physics",
       "chapter": "Modern Physics & Semiconductors",
       "concept": "Semiconductors, Diodes, Transistors & Logic Gates",
@@ -2351,24 +2221,26 @@
     {
       "subject": "Botany",
       "chapter": "Microbiology, Fungi & Bryophytes",
-      "concept": "Virus Structure, Fungi & Alternation of Generations",
-      "prediction_score": 0.7431,
+      "concept": "Algae, Lichens, Pteridophytes & Gymnosperms",
+      "prediction_score": 0.7357,
       "total_past_hits": 11,
-      "mec_cee_hits": 9,
-      "pre_mec_hits": 2,
+      "mec_cee_hits": 3,
+      "pre_mec_hits": 8,
       "avg_per_year": 1.1,
-      "last_seen_year_bs": 2081,
+      "last_seen_year_bs": 2078,
       "years_appeared_bs": [
         2073,
+        2074,
+        2075,
         2076,
-        2078,
-        2079,
-        2080,
-        2081
+        2077,
+        2078
       ],
       "boards_appeared": [
         "IOM",
-        "MEC_CEE"
+        "KU",
+        "MEC_CEE",
+        "MOE"
       ],
       "dominant_question_style": "direct_fact",
       "is_overdue": true
@@ -2400,38 +2272,10 @@
       "is_overdue": false
     },
     {
-      "subject": "Zoology",
-      "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
-      "concept": "Earthworm Anatomy & Frog Organ Systems",
-      "prediction_score": 0.709,
-      "total_past_hits": 19,
-      "mec_cee_hits": 14,
-      "pre_mec_hits": 5,
-      "avg_per_year": 1.9,
-      "last_seen_year_bs": 2082,
-      "years_appeared_bs": [
-        2074,
-        2075,
-        2076,
-        2077,
-        2078,
-        2079,
-        2080,
-        2082
-      ],
-      "boards_appeared": [
-        "IOM",
-        "MEC_CEE",
-        "MOE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": false
-    },
-    {
       "subject": "Botany",
       "chapter": "Genetics & Molecular Biology",
       "concept": "Mutations, Aneuploidy & Plant Biotechnology",
-      "prediction_score": 0.6919,
+      "prediction_score": 0.7167,
       "total_past_hits": 13,
       "mec_cee_hits": 13,
       "pre_mec_hits": 0,
@@ -2452,14 +2296,114 @@
       "is_overdue": false
     },
     {
+      "subject": "Botany",
+      "chapter": "Ecology & Plant Reproduction",
+      "concept": "Ecosystems, Biodiversity & Succession",
+      "prediction_score": 0.6726,
+      "total_past_hits": 9,
+      "mec_cee_hits": 8,
+      "pre_mec_hits": 1,
+      "avg_per_year": 0.9,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2073,
+        2078,
+        2079,
+        2080,
+        2081
+      ],
+      "boards_appeared": [
+        "IOM",
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": true
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Genetics & Molecular Biology",
+      "concept": "Mendelian Ratios & Genetic Code",
+      "prediction_score": 0.6614,
+      "total_past_hits": 11,
+      "mec_cee_hits": 9,
+      "pre_mec_hits": 2,
+      "avg_per_year": 1.1,
+      "last_seen_year_bs": 2082,
+      "years_appeared_bs": [
+        2073,
+        2074,
+        2078,
+        2079,
+        2080,
+        2081,
+        2082
+      ],
+      "boards_appeared": [
+        "IOM",
+        "MEC_CEE",
+        "MOE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": false
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Animal Kingdom & Phyla",
+      "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
+      "prediction_score": 0.6515,
+      "total_past_hits": 10,
+      "mec_cee_hits": 6,
+      "pre_mec_hits": 4,
+      "avg_per_year": 1.0,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2074,
+        2076,
+        2078,
+        2079,
+        2081
+      ],
+      "boards_appeared": [
+        "IOM",
+        "MEC_CEE",
+        "MOE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": true
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Ecology & Plant Reproduction",
+      "concept": "Population Ecology & Double Fertilization",
+      "prediction_score": 0.6364,
+      "total_past_hits": 8,
+      "mec_cee_hits": 7,
+      "pre_mec_hits": 1,
+      "avg_per_year": 0.8,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2075,
+        2078,
+        2079,
+        2080,
+        2081
+      ],
+      "boards_appeared": [
+        "BPKIHS",
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": true
+    },
+    {
       "subject": "Physics",
       "chapter": "Mechanics & Gravitation",
       "concept": "Work, Energy & Spring PE",
-      "prediction_score": 0.6817,
-      "total_past_hits": 9,
-      "mec_cee_hits": 7,
+      "prediction_score": 0.6338,
+      "total_past_hits": 8,
+      "mec_cee_hits": 6,
       "pre_mec_hits": 2,
-      "avg_per_year": 0.9,
+      "avg_per_year": 0.8,
       "last_seen_year_bs": 2080,
       "years_appeared_bs": [
         2074,
@@ -2478,118 +2422,23 @@
       "is_overdue": true
     },
     {
-      "subject": "Botany",
-      "chapter": "Ecology & Plant Reproduction",
-      "concept": "Population Ecology & Double Fertilization",
-      "prediction_score": 0.6681,
-      "total_past_hits": 9,
+      "subject": "Zoology",
+      "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
+      "concept": "Earthworm Anatomy & Frog Organ Systems",
+      "prediction_score": 0.63,
+      "total_past_hits": 13,
       "mec_cee_hits": 8,
-      "pre_mec_hits": 1,
-      "avg_per_year": 0.9,
-      "last_seen_year_bs": 2081,
-      "years_appeared_bs": [
-        2075,
-        2078,
-        2079,
-        2080,
-        2081
-      ],
-      "boards_appeared": [
-        "BPKIHS",
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
-      "subject": "Botany",
-      "chapter": "Plant Anatomy & Taxonomy",
-      "concept": "Root Endodermis & Casparian Strips",
-      "prediction_score": 0.6594,
-      "total_past_hits": 9,
-      "mec_cee_hits": 7,
-      "pre_mec_hits": 2,
-      "avg_per_year": 0.9,
-      "last_seen_year_bs": 2079,
-      "years_appeared_bs": [
-        2075,
-        2078,
-        2079
-      ],
-      "boards_appeared": [
-        "IOM",
-        "MEC_CEE",
-        "MOE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
-      "subject": "MAT",
-      "chapter": "Quantitative Aptitude & Word Problems",
-      "concept": "Percentages, Profit-Loss, Time & Work",
-      "prediction_score": 0.6469,
-      "total_past_hits": 12,
-      "mec_cee_hits": 12,
-      "pre_mec_hits": 0,
-      "avg_per_year": 1.2,
+      "pre_mec_hits": 5,
+      "avg_per_year": 1.3,
       "last_seen_year_bs": 2082,
       "years_appeared_bs": [
+        2074,
+        2075,
+        2076,
         2077,
         2078,
         2079,
         2080,
-        2081,
-        2082
-      ],
-      "boards_appeared": [
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "reasoning",
-      "is_overdue": false
-    },
-    {
-      "subject": "Physics",
-      "chapter": "Optics & Wave Optics",
-      "concept": "Young Double Slit & Total Internal Reflection",
-      "prediction_score": 0.6459,
-      "total_past_hits": 8,
-      "mec_cee_hits": 6,
-      "pre_mec_hits": 2,
-      "avg_per_year": 0.8,
-      "last_seen_year_bs": 2081,
-      "years_appeared_bs": [
-        2074,
-        2076,
-        2078,
-        2080,
-        2081
-      ],
-      "boards_appeared": [
-        "BPKIHS",
-        "IOM",
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "conceptual",
-      "is_overdue": true
-    },
-    {
-      "subject": "Botany",
-      "chapter": "Genetics & Molecular Biology",
-      "concept": "Mendelian Ratios & Genetic Code",
-      "prediction_score": 0.6406,
-      "total_past_hits": 11,
-      "mec_cee_hits": 9,
-      "pre_mec_hits": 2,
-      "avg_per_year": 1.1,
-      "last_seen_year_bs": 2082,
-      "years_appeared_bs": [
-        2073,
-        2074,
-        2078,
-        2079,
-        2080,
-        2081,
         2082
       ],
       "boards_appeared": [
@@ -2656,6 +2505,56 @@
       "is_overdue": false
     },
     {
+      "subject": "Zoology",
+      "chapter": "Evolution & Human Immunity",
+      "concept": "Origin of Life, Human Evolution & Diseases",
+      "prediction_score": 0.6215,
+      "total_past_hits": 10,
+      "mec_cee_hits": 7,
+      "pre_mec_hits": 3,
+      "avg_per_year": 1.0,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2074,
+        2075,
+        2076,
+        2078,
+        2079,
+        2081
+      ],
+      "boards_appeared": [
+        "IOM",
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": true
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Microbiology, Fungi & Bryophytes",
+      "concept": "Virus Structure, Fungi & Alternation of Generations",
+      "prediction_score": 0.6175,
+      "total_past_hits": 8,
+      "mec_cee_hits": 6,
+      "pre_mec_hits": 2,
+      "avg_per_year": 0.8,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2073,
+        2076,
+        2078,
+        2079,
+        2080,
+        2081
+      ],
+      "boards_appeared": [
+        "IOM",
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": true
+    },
+    {
       "subject": "Chemistry",
       "chapter": "Stoichiometry & Ionic Equilibrium",
       "concept": "Volumetric Analysis, Normality & Solubility Product",
@@ -2686,6 +2585,81 @@
     },
     {
       "subject": "Physics",
+      "chapter": "Optics & Wave Optics",
+      "concept": "Young Double Slit & Total Internal Reflection",
+      "prediction_score": 0.598,
+      "total_past_hits": 7,
+      "mec_cee_hits": 5,
+      "pre_mec_hits": 2,
+      "avg_per_year": 0.7,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2074,
+        2076,
+        2078,
+        2080,
+        2081
+      ],
+      "boards_appeared": [
+        "BPKIHS",
+        "IOM",
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "conceptual",
+      "is_overdue": true
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Cell Division & Cytology",
+      "concept": "Cell Organelles, Membranes & Biomolecules",
+      "prediction_score": 0.5902,
+      "total_past_hits": 10,
+      "mec_cee_hits": 8,
+      "pre_mec_hits": 2,
+      "avg_per_year": 1.0,
+      "last_seen_year_bs": 2082,
+      "years_appeared_bs": [
+        2074,
+        2075,
+        2078,
+        2079,
+        2080,
+        2081,
+        2082
+      ],
+      "boards_appeared": [
+        "IOM",
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": false
+    },
+    {
+      "subject": "MAT",
+      "chapter": "Quantitative Aptitude & Word Problems",
+      "concept": "Percentages, Profit-Loss, Time & Work",
+      "prediction_score": 0.5895,
+      "total_past_hits": 10,
+      "mec_cee_hits": 10,
+      "pre_mec_hits": 0,
+      "avg_per_year": 1.0,
+      "last_seen_year_bs": 2082,
+      "years_appeared_bs": [
+        2077,
+        2078,
+        2079,
+        2080,
+        2081,
+        2082
+      ],
+      "boards_appeared": [
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "reasoning",
+      "is_overdue": false
+    },
+    {
+      "subject": "Physics",
       "chapter": "Waves, Sound & SHM",
       "concept": "Simple Pendulum & Doppler Effect",
       "prediction_score": 0.5812,
@@ -2707,6 +2681,53 @@
         "MEC_CEE"
       ],
       "dominant_question_style": "conceptual",
+      "is_overdue": true
+    },
+    {
+      "subject": "MAT",
+      "chapter": "Logical & Analytical Reasoning",
+      "concept": "Analogies, Odd-One-Out & Spatial Reasoning",
+      "prediction_score": 0.5788,
+      "total_past_hits": 10,
+      "mec_cee_hits": 10,
+      "pre_mec_hits": 0,
+      "avg_per_year": 1.0,
+      "last_seen_year_bs": 2082,
+      "years_appeared_bs": [
+        2077,
+        2078,
+        2079,
+        2080,
+        2081,
+        2082
+      ],
+      "boards_appeared": [
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "reasoning",
+      "is_overdue": false
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Plant Anatomy & Taxonomy",
+      "concept": "Root Endodermis & Casparian Strips",
+      "prediction_score": 0.5786,
+      "total_past_hits": 7,
+      "mec_cee_hits": 5,
+      "pre_mec_hits": 2,
+      "avg_per_year": 0.7,
+      "last_seen_year_bs": 2079,
+      "years_appeared_bs": [
+        2075,
+        2078,
+        2079
+      ],
+      "boards_appeared": [
+        "IOM",
+        "MEC_CEE",
+        "MOE"
+      ],
+      "dominant_question_style": "direct_fact",
       "is_overdue": true
     },
     {
@@ -2838,26 +2859,25 @@
     {
       "subject": "MAT",
       "chapter": "Logical & Analytical Reasoning",
-      "concept": "Analogies, Odd-One-Out & Spatial Reasoning",
-      "prediction_score": 0.5441,
-      "total_past_hits": 10,
-      "mec_cee_hits": 10,
+      "concept": "Syllogisms & Blood Relations",
+      "prediction_score": 0.5484,
+      "total_past_hits": 7,
+      "mec_cee_hits": 7,
       "pre_mec_hits": 0,
-      "avg_per_year": 1.0,
-      "last_seen_year_bs": 2082,
+      "avg_per_year": 0.7,
+      "last_seen_year_bs": 2081,
       "years_appeared_bs": [
         2077,
         2078,
         2079,
         2080,
-        2081,
-        2082
+        2081
       ],
       "boards_appeared": [
         "MEC_CEE"
       ],
       "dominant_question_style": "reasoning",
-      "is_overdue": false
+      "is_overdue": true
     },
     {
       "subject": "Physics",
@@ -2883,30 +2903,6 @@
         "MOE"
       ],
       "dominant_question_style": "numerical",
-      "is_overdue": true
-    },
-    {
-      "subject": "Botany",
-      "chapter": "Cell Division & Cytology",
-      "concept": "Meiosis Prophase I & Crossing Over",
-      "prediction_score": 0.5312,
-      "total_past_hits": 6,
-      "mec_cee_hits": 4,
-      "pre_mec_hits": 2,
-      "avg_per_year": 0.6,
-      "last_seen_year_bs": 2081,
-      "years_appeared_bs": [
-        2075,
-        2078,
-        2079,
-        2081
-      ],
-      "boards_appeared": [
-        "IOM",
-        "KU",
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
       "is_overdue": true
     },
     {
@@ -2965,60 +2961,12 @@
     {
       "subject": "Zoology",
       "chapter": "Human Endocrinology & Nervous System",
-      "concept": "Brain, Eye, Ear & Animal Tissues",
-      "prediction_score": 0.5247,
-      "total_past_hits": 14,
-      "mec_cee_hits": 12,
-      "pre_mec_hits": 2,
-      "avg_per_year": 1.4,
-      "last_seen_year_bs": 2082,
-      "years_appeared_bs": [
-        2075,
-        2076,
-        2077,
-        2078,
-        2080,
-        2082
-      ],
-      "boards_appeared": [
-        "IOM",
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": false
-    },
-    {
-      "subject": "MAT",
-      "chapter": "Logical & Analytical Reasoning",
-      "concept": "Syllogisms & Blood Relations",
-      "prediction_score": 0.5247,
-      "total_past_hits": 7,
-      "mec_cee_hits": 7,
-      "pre_mec_hits": 0,
-      "avg_per_year": 0.7,
-      "last_seen_year_bs": 2081,
-      "years_appeared_bs": [
-        2077,
-        2078,
-        2079,
-        2080,
-        2081
-      ],
-      "boards_appeared": [
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "reasoning",
-      "is_overdue": true
-    },
-    {
-      "subject": "Zoology",
-      "chapter": "Human Endocrinology & Nervous System",
       "concept": "Pituitary, Thyroid & Synaptic Transmission",
-      "prediction_score": 0.5161,
-      "total_past_hits": 8,
-      "mec_cee_hits": 6,
+      "prediction_score": 0.507,
+      "total_past_hits": 6,
+      "mec_cee_hits": 4,
       "pre_mec_hits": 2,
-      "avg_per_year": 0.8,
+      "avg_per_year": 0.6,
       "last_seen_year_bs": 2081,
       "years_appeared_bs": [
         2075,
@@ -3034,33 +2982,6 @@
       ],
       "dominant_question_style": "direct_fact",
       "is_overdue": true
-    },
-    {
-      "subject": "Chemistry",
-      "chapter": "Electrochemistry & Solutions",
-      "concept": "Atomic Structure, Quantum Numbers & Gaseous State",
-      "prediction_score": 0.5041,
-      "total_past_hits": 15,
-      "mec_cee_hits": 7,
-      "pre_mec_hits": 8,
-      "avg_per_year": 1.5,
-      "last_seen_year_bs": 2082,
-      "years_appeared_bs": [
-        2074,
-        2075,
-        2076,
-        2078,
-        2082
-      ],
-      "boards_appeared": [
-        "BPKIHS",
-        "IOM",
-        "KU",
-        "MEC_CEE",
-        "MOE"
-      ],
-      "dominant_question_style": "conceptual",
-      "is_overdue": false
     },
     {
       "subject": "Chemistry",
@@ -3089,31 +3010,6 @@
       ],
       "dominant_question_style": "numerical",
       "is_overdue": true
-    },
-    {
-      "subject": "Botany",
-      "chapter": "Plant Physiology",
-      "concept": "Plant Hormones & Photosynthetic Pigments",
-      "prediction_score": 0.5,
-      "total_past_hits": 8,
-      "mec_cee_hits": 6,
-      "pre_mec_hits": 2,
-      "avg_per_year": 0.8,
-      "last_seen_year_bs": 2082,
-      "years_appeared_bs": [
-        2075,
-        2078,
-        2079,
-        2080,
-        2082
-      ],
-      "boards_appeared": [
-        "BPKIHS",
-        "MEC_CEE",
-        "MOE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": false
     },
     {
       "subject": "Physics",
@@ -3155,6 +3051,30 @@
         "MEC_CEE"
       ],
       "dominant_question_style": "numerical",
+      "is_overdue": true
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Cell Division & Cytology",
+      "concept": "Meiosis Prophase I & Crossing Over",
+      "prediction_score": 0.4937,
+      "total_past_hits": 5,
+      "mec_cee_hits": 3,
+      "pre_mec_hits": 2,
+      "avg_per_year": 0.5,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2075,
+        2078,
+        2079,
+        2081
+      ],
+      "boards_appeared": [
+        "IOM",
+        "KU",
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "direct_fact",
       "is_overdue": true
     },
     {
@@ -3208,27 +3128,79 @@
       "is_overdue": false
     },
     {
-      "subject": "Zoology",
-      "chapter": "Human Physiology",
-      "concept": "Cardiac Conduction & Musculoskeletal System",
-      "prediction_score": 0.4771,
-      "total_past_hits": 8,
-      "mec_cee_hits": 7,
+      "subject": "Botany",
+      "chapter": "Plant Physiology",
+      "concept": "C3 vs C4 Photosynthesis Pathways",
+      "prediction_score": 0.4776,
+      "total_past_hits": 5,
+      "mec_cee_hits": 4,
       "pre_mec_hits": 1,
-      "avg_per_year": 0.8,
-      "last_seen_year_bs": 2080,
+      "avg_per_year": 0.5,
+      "last_seen_year_bs": 2081,
       "years_appeared_bs": [
-        2074,
+        2076,
+        2077,
         2078,
-        2079,
-        2080
+        2080,
+        2081
       ],
       "boards_appeared": [
-        "MEC_CEE",
-        "MOE"
+        "IOM",
+        "MEC_CEE"
       ],
       "dominant_question_style": "direct_fact",
       "is_overdue": true
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Animal Kingdom & Phyla",
+      "concept": "Coelom & Symmetry Classification",
+      "prediction_score": 0.477,
+      "total_past_hits": 6,
+      "mec_cee_hits": 5,
+      "pre_mec_hits": 1,
+      "avg_per_year": 0.6,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2075,
+        2078,
+        2079,
+        2080,
+        2081
+      ],
+      "boards_appeared": [
+        "KU",
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": true
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Electrochemistry & Solutions",
+      "concept": "Atomic Structure, Quantum Numbers & Gaseous State",
+      "prediction_score": 0.4756,
+      "total_past_hits": 14,
+      "mec_cee_hits": 6,
+      "pre_mec_hits": 8,
+      "avg_per_year": 1.4,
+      "last_seen_year_bs": 2082,
+      "years_appeared_bs": [
+        2074,
+        2075,
+        2076,
+        2078,
+        2082
+      ],
+      "boards_appeared": [
+        "BPKIHS",
+        "IOM",
+        "KU",
+        "MEC_CEE",
+        "MOE"
+      ],
+      "dominant_question_style": "conceptual",
+      "is_overdue": false
     },
     {
       "subject": "Physics",
@@ -3255,25 +3227,47 @@
       "is_overdue": true
     },
     {
-      "subject": "Botany",
-      "chapter": "Plant Physiology",
-      "concept": "C3 vs C4 Photosynthesis Pathways",
-      "prediction_score": 0.4681,
-      "total_past_hits": 5,
-      "mec_cee_hits": 4,
-      "pre_mec_hits": 1,
-      "avg_per_year": 0.5,
-      "last_seen_year_bs": 2081,
+      "subject": "MAT",
+      "chapter": "Logical & Analytical Reasoning",
+      "concept": "Venn Diagrams, Clocks & Calendars",
+      "prediction_score": 0.4692,
+      "total_past_hits": 8,
+      "mec_cee_hits": 8,
+      "pre_mec_hits": 0,
+      "avg_per_year": 0.8,
+      "last_seen_year_bs": 2082,
       "years_appeared_bs": [
-        2076,
         2077,
         2078,
         2080,
-        2081
+        2081,
+        2082
       ],
       "boards_appeared": [
-        "IOM",
         "MEC_CEE"
+      ],
+      "dominant_question_style": "reasoning",
+      "is_overdue": false
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Human Physiology",
+      "concept": "Cardiac Conduction & Musculoskeletal System",
+      "prediction_score": 0.467,
+      "total_past_hits": 6,
+      "mec_cee_hits": 5,
+      "pre_mec_hits": 1,
+      "avg_per_year": 0.6,
+      "last_seen_year_bs": 2080,
+      "years_appeared_bs": [
+        2074,
+        2078,
+        2079,
+        2080
+      ],
+      "boards_appeared": [
+        "MEC_CEE",
+        "MOE"
       ],
       "dominant_question_style": "direct_fact",
       "is_overdue": true
@@ -3302,28 +3296,6 @@
       "is_overdue": true
     },
     {
-      "subject": "Botany",
-      "chapter": "Genetics & Molecular Biology",
-      "concept": "DNA Replication & Lac Operon",
-      "prediction_score": 0.4556,
-      "total_past_hits": 5,
-      "mec_cee_hits": 4,
-      "pre_mec_hits": 1,
-      "avg_per_year": 0.5,
-      "last_seen_year_bs": 2081,
-      "years_appeared_bs": [
-        2076,
-        2078,
-        2081
-      ],
-      "boards_appeared": [
-        "IOM",
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
       "subject": "Physics",
       "chapter": "Electricity & Magnetism",
       "concept": "Transformers & Capacitors",
@@ -3346,49 +3318,27 @@
       "is_overdue": true
     },
     {
-      "subject": "Physics",
-      "chapter": "Mechanics & Gravitation",
-      "concept": "Projectile Motion & Range",
-      "prediction_score": 0.4464,
+      "subject": "Zoology",
+      "chapter": "Human Physiology",
+      "concept": "Cardiac Cycle & ECG Waves",
+      "prediction_score": 0.4359,
       "total_past_hits": 5,
-      "mec_cee_hits": 5,
-      "pre_mec_hits": 0,
+      "mec_cee_hits": 4,
+      "pre_mec_hits": 1,
       "avg_per_year": 0.5,
       "last_seen_year_bs": 2081,
       "years_appeared_bs": [
-        2077,
+        2074,
         2078,
-        2080,
+        2079,
         2081
       ],
       "boards_appeared": [
+        "IOM",
         "MEC_CEE"
       ],
-      "dominant_question_style": "conceptual",
+      "dominant_question_style": "direct_fact",
       "is_overdue": true
-    },
-    {
-      "subject": "MAT",
-      "chapter": "Logical & Analytical Reasoning",
-      "concept": "Venn Diagrams, Clocks & Calendars",
-      "prediction_score": 0.4413,
-      "total_past_hits": 8,
-      "mec_cee_hits": 8,
-      "pre_mec_hits": 0,
-      "avg_per_year": 0.8,
-      "last_seen_year_bs": 2082,
-      "years_appeared_bs": [
-        2077,
-        2078,
-        2080,
-        2081,
-        2082
-      ],
-      "boards_appeared": [
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "reasoning",
-      "is_overdue": false
     },
     {
       "subject": "Chemistry",
@@ -3417,28 +3367,51 @@
       "is_overdue": true
     },
     {
-      "subject": "Zoology",
-      "chapter": "Animal Kingdom & Phyla",
-      "concept": "Coelom & Symmetry Classification",
-      "prediction_score": 0.4206,
-      "total_past_hits": 6,
-      "mec_cee_hits": 5,
-      "pre_mec_hits": 1,
-      "avg_per_year": 0.6,
-      "last_seen_year_bs": 2081,
+      "subject": "MAT",
+      "chapter": "Quantitative Aptitude & Word Problems",
+      "concept": "Age Ratios & Train Speed-Distance",
+      "prediction_score": 0.4197,
+      "total_past_hits": 7,
+      "mec_cee_hits": 7,
+      "pre_mec_hits": 0,
+      "avg_per_year": 0.7,
+      "last_seen_year_bs": 2082,
       "years_appeared_bs": [
-        2075,
         2078,
         2079,
         2080,
-        2081
+        2081,
+        2082
       ],
       "boards_appeared": [
-        "KU",
         "MEC_CEE"
       ],
+      "dominant_question_style": "reasoning",
+      "is_overdue": false
+    },
+    {
+      "subject": "Botany",
+      "chapter": "Plant Physiology",
+      "concept": "Plant Hormones & Photosynthetic Pigments",
+      "prediction_score": 0.4177,
+      "total_past_hits": 6,
+      "mec_cee_hits": 4,
+      "pre_mec_hits": 2,
+      "avg_per_year": 0.6,
+      "last_seen_year_bs": 2082,
+      "years_appeared_bs": [
+        2075,
+        2079,
+        2080,
+        2082
+      ],
+      "boards_appeared": [
+        "BPKIHS",
+        "MEC_CEE",
+        "MOE"
+      ],
       "dominant_question_style": "direct_fact",
-      "is_overdue": true
+      "is_overdue": false
     },
     {
       "subject": "Physics",
@@ -3519,11 +3492,11 @@
       "subject": "Zoology",
       "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
       "concept": "Plasmodium Lifecycle & Frog Respiration",
-      "prediction_score": 0.3957,
-      "total_past_hits": 10,
-      "mec_cee_hits": 8,
+      "prediction_score": 0.4043,
+      "total_past_hits": 8,
+      "mec_cee_hits": 6,
       "pre_mec_hits": 2,
-      "avg_per_year": 1.0,
+      "avg_per_year": 0.8,
       "last_seen_year_bs": 2082,
       "years_appeared_bs": [
         2074,
@@ -3542,50 +3515,97 @@
       "is_overdue": false
     },
     {
-      "subject": "MAT",
-      "chapter": "Quantitative Aptitude & Word Problems",
-      "concept": "Age Ratios & Train Speed-Distance",
-      "prediction_score": 0.395,
-      "total_past_hits": 7,
-      "mec_cee_hits": 7,
-      "pre_mec_hits": 0,
-      "avg_per_year": 0.7,
+      "subject": "Zoology",
+      "chapter": "Human Endocrinology & Nervous System",
+      "concept": "Brain, Eye, Ear & Animal Tissues",
+      "prediction_score": 0.4043,
+      "total_past_hits": 8,
+      "mec_cee_hits": 6,
+      "pre_mec_hits": 2,
+      "avg_per_year": 0.8,
       "last_seen_year_bs": 2082,
       "years_appeared_bs": [
+        2075,
+        2076,
+        2077,
         2078,
-        2079,
         2080,
-        2081,
         2082
-      ],
-      "boards_appeared": [
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "reasoning",
-      "is_overdue": false
-    },
-    {
-      "subject": "Zoology",
-      "chapter": "Human Physiology",
-      "concept": "Cardiac Cycle & ECG Waves",
-      "prediction_score": 0.3884,
-      "total_past_hits": 5,
-      "mec_cee_hits": 4,
-      "pre_mec_hits": 1,
-      "avg_per_year": 0.5,
-      "last_seen_year_bs": 2081,
-      "years_appeared_bs": [
-        2074,
-        2078,
-        2079,
-        2081
       ],
       "boards_appeared": [
         "IOM",
         "MEC_CEE"
       ],
       "dominant_question_style": "direct_fact",
+      "is_overdue": false
+    },
+    {
+      "subject": "Physics",
+      "chapter": "Mechanics & Gravitation",
+      "concept": "Projectile Motion & Range",
+      "prediction_score": 0.3984,
+      "total_past_hits": 4,
+      "mec_cee_hits": 4,
+      "pre_mec_hits": 0,
+      "avg_per_year": 0.4,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2077,
+        2080,
+        2081
+      ],
+      "boards_appeared": [
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "conceptual",
       "is_overdue": true
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Animal Kingdom & Phyla",
+      "concept": "Protozoa, Mollusca & Echinodermata Traits",
+      "prediction_score": 0.3959,
+      "total_past_hits": 5,
+      "mec_cee_hits": 5,
+      "pre_mec_hits": 0,
+      "avg_per_year": 0.5,
+      "last_seen_year_bs": 2081,
+      "years_appeared_bs": [
+        2078,
+        2079,
+        2080,
+        2081
+      ],
+      "boards_appeared": [
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": true
+    },
+    {
+      "subject": "Zoology",
+      "chapter": "Human Reproduction & Embryology",
+      "concept": "Gametogenesis, Fertilization & Embryonic Development",
+      "prediction_score": 0.3881,
+      "total_past_hits": 7,
+      "mec_cee_hits": 5,
+      "pre_mec_hits": 2,
+      "avg_per_year": 0.7,
+      "last_seen_year_bs": 2082,
+      "years_appeared_bs": [
+        2074,
+        2075,
+        2078,
+        2079,
+        2082
+      ],
+      "boards_appeared": [
+        "BPKIHS",
+        "MEC_CEE",
+        "MOE"
+      ],
+      "dominant_question_style": "direct_fact",
+      "is_overdue": false
     },
     {
       "subject": "Chemistry",
@@ -3610,30 +3630,26 @@
       "is_overdue": true
     },
     {
-      "subject": "Chemistry",
-      "chapter": "Chemical Equilibrium & Kinetics",
-      "concept": "First-Order Half-Life & Arrhenius",
-      "prediction_score": 0.3774,
-      "total_past_hits": 10,
-      "mec_cee_hits": 9,
+      "subject": "Botany",
+      "chapter": "Genetics & Molecular Biology",
+      "concept": "DNA Replication & Lac Operon",
+      "prediction_score": 0.3675,
+      "total_past_hits": 3,
+      "mec_cee_hits": 2,
       "pre_mec_hits": 1,
-      "avg_per_year": 1.0,
-      "last_seen_year_bs": 2082,
+      "avg_per_year": 0.3,
+      "last_seen_year_bs": 2081,
       "years_appeared_bs": [
-        2073,
-        2077,
+        2076,
         2078,
-        2079,
-        2080,
-        2081,
-        2082
+        2081
       ],
       "boards_appeared": [
         "IOM",
         "MEC_CEE"
       ],
-      "dominant_question_style": "reaction_mechanism",
-      "is_overdue": false
+      "dominant_question_style": "direct_fact",
+      "is_overdue": true
     },
     {
       "subject": "Chemistry",
@@ -3663,56 +3679,9 @@
     },
     {
       "subject": "Zoology",
-      "chapter": "Human Reproduction & Embryology",
-      "concept": "Gametogenesis, Fertilization & Embryonic Development",
-      "prediction_score": 0.3581,
-      "total_past_hits": 8,
-      "mec_cee_hits": 6,
-      "pre_mec_hits": 2,
-      "avg_per_year": 0.8,
-      "last_seen_year_bs": 2082,
-      "years_appeared_bs": [
-        2074,
-        2075,
-        2078,
-        2079,
-        2082
-      ],
-      "boards_appeared": [
-        "BPKIHS",
-        "MEC_CEE",
-        "MOE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": false
-    },
-    {
-      "subject": "Zoology",
-      "chapter": "Animal Kingdom & Phyla",
-      "concept": "Protozoa, Mollusca & Echinodermata Traits",
-      "prediction_score": 0.3474,
-      "total_past_hits": 5,
-      "mec_cee_hits": 5,
-      "pre_mec_hits": 0,
-      "avg_per_year": 0.5,
-      "last_seen_year_bs": 2081,
-      "years_appeared_bs": [
-        2078,
-        2079,
-        2080,
-        2081
-      ],
-      "boards_appeared": [
-        "MEC_CEE"
-      ],
-      "dominant_question_style": "direct_fact",
-      "is_overdue": true
-    },
-    {
-      "subject": "Zoology",
       "chapter": "Evolution & Human Immunity",
       "concept": "Hardy-Weinberg Equilibrium & Immunoglobulins",
-      "prediction_score": 0.3239,
+      "prediction_score": 0.3536,
       "total_past_hits": 3,
       "mec_cee_hits": 2,
       "pre_mec_hits": 1,
@@ -3729,6 +3698,32 @@
       ],
       "dominant_question_style": "direct_fact",
       "is_overdue": true
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Chemical Equilibrium & Kinetics",
+      "concept": "First-Order Half-Life & Arrhenius",
+      "prediction_score": 0.3489,
+      "total_past_hits": 9,
+      "mec_cee_hits": 8,
+      "pre_mec_hits": 1,
+      "avg_per_year": 0.9,
+      "last_seen_year_bs": 2082,
+      "years_appeared_bs": [
+        2073,
+        2077,
+        2078,
+        2079,
+        2080,
+        2081,
+        2082
+      ],
+      "boards_appeared": [
+        "IOM",
+        "MEC_CEE"
+      ],
+      "dominant_question_style": "reaction_mechanism",
+      "is_overdue": false
     },
     {
       "subject": "Chemistry",

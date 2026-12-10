@@ -2714,29 +2714,6 @@
     "explanation": "Using v² − u² = 2as for 1 plank: (19u/20)² − u² = 2as ⇒ 2as = −39u²/400. To stop n planks: 0 − u² = n(2as) ⇒ n = 400/39 ≈ 10.26, so 11 planks are required. (IOM)."
   },
   {
-    "id": 119,
-    "subject": "Physics",
-    "chapter": "Mechanics & Gravitation",
-    "concept": "Work, Energy & Spring PE",
-    "concept_id": 14,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "numerical",
-    "subtopic_tag": "work_energy_engine_pumps_water",
-    "difficulty": 2,
-    "stem": "An engine pumps 100 kg of water to a height of 10 m in 5 seconds (take g = 10 m/s²). If the efficiency of the engine is 60%, its input power is:",
-    "options": [
-      "1.2 kW",
-      "2.0 kW",
-      "3.33 kW",
-      "5.0 kW"
-    ],
-    "correct_index": 2,
-    "explanation": "Output power = mgh / t = (100 × 10 × 10) / 5 = 2000 W = 2 kW. Input power = Output / 0.60 = 2 / 0.6 = 3.33 kW."
-  },
-  {
     "id": 120,
     "subject": "Physics",
     "chapter": "Mechanics & Gravitation",
@@ -3379,29 +3356,6 @@
     ],
     "correct_index": 2,
     "explanation": "Longitudinal waves cannot be polarized; only transverse waves exhibit polarization."
-  },
-  {
-    "id": 148,
-    "subject": "Physics",
-    "chapter": "Optics & Wave Optics",
-    "concept": "Young Double Slit & Total Internal Reflection",
-    "concept_id": 31,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "conceptual",
-    "subtopic_tag": "young_double_optical_fibers_transmit",
-    "difficulty": 1,
-    "stem": "Optical fibers transmit signals over long distances with minimal loss based on the principle of:",
-    "options": [
-      "Diffraction",
-      "Total internal reflection",
-      "Polarization",
-      "Chromatic dispersion"
-    ],
-    "correct_index": 1,
-    "explanation": "Light enters the higher-index core at an angle exceeding the critical angle against the lower-index cladding, undergoing repeated total internal reflection."
   },
   {
     "id": 149,
@@ -4529,29 +4483,6 @@
     ],
     "correct_index": 1,
     "explanation": "At low pressure and high temperature, intermolecular attractions and molecular volume become negligible compared to container volume."
-  },
-  {
-    "id": 198,
-    "subject": "Chemistry",
-    "chapter": "Electrochemistry & Solutions",
-    "concept": "Atomic Structure, Quantum Numbers & Gaseous State",
-    "concept_id": 109,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "conceptual",
-    "subtopic_tag": "atomic_structure_random_motion_colloidal",
-    "difficulty": 1,
-    "stem": "The zig-zag random motion of colloidal particles suspended in a dispersion medium is called:",
-    "options": [
-      "Tyndall effect",
-      "Brownian movement",
-      "Electrophoresis",
-      "Coagulation"
-    ],
-    "correct_index": 1,
-    "explanation": "Unbalanced bombardment of colloidal particles by dispersion-medium molecules causes continuous zig-zag Brownian motion."
   },
   {
     "id": 199,
@@ -5796,29 +5727,6 @@
     "explanation": "Both organelles contain circular dsDNA, 70S ribosomes, and RNA, allowing them to synthesize part of their own proteins. (Recalled CEE 2079 BS)."
   },
   {
-    "id": 253,
-    "subject": "Botany",
-    "chapter": "Cell Division & Cytology",
-    "concept": "Cell Organelles, Membranes & Biomolecules",
-    "concept_id": 97,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "cell_organelles_enzyme_serves_specific",
-    "difficulty": 2,
-    "stem": "Which enzyme serves as the specific biochemical marker enzyme of the inner mitochondrial membrane?",
-    "options": [
-      "Pyruvate kinase",
-      "Aldolase",
-      "Succinate dehydrogenase",
-      "Acid phosphatase"
-    ],
-    "correct_index": 2,
-    "explanation": "Succinate dehydrogenase (Complex II of ETC and the only membrane-bound Krebs cycle enzyme) is the classic mitochondrial marker. (CEE 2078 BS)."
-  },
-  {
     "id": 254,
     "subject": "Botany",
     "chapter": "Cell Division & Cytology",
@@ -5865,75 +5773,6 @@
     "explanation": "Reflecting their endosymbiotic prokaryotic origin, mitochondria and plastids contain 70S (50S + 30S) ribosomes. (IOM / TU)."
   },
   {
-    "id": 256,
-    "subject": "Botany",
-    "chapter": "Cell Division & Cytology",
-    "concept": "Cell Organelles, Membranes & Biomolecules",
-    "concept_id": 97,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "cell_organelles_dividing_plate_formation",
-    "difficulty": 1,
-    "stem": "In dividing plant cells, cell plate formation during cytokinesis is initiated by vesicles derived from the:",
-    "options": [
-      "Endoplasmic reticulum",
-      "Golgi complex (Dictyosomes)",
-      "Lysosomes",
-      "Plastids"
-    ],
-    "correct_index": 1,
-    "explanation": "Golgi vesicles coalesce along the phragmoplast microtubules at the equator to form the pectin-rich cell plate (middle lamella). (CEE 2078 BS)."
-  },
-  {
-    "id": 257,
-    "subject": "Botany",
-    "chapter": "Cell Division & Cytology",
-    "concept": "Cell Organelles, Membranes & Biomolecules",
-    "concept_id": 97,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "exception_trap",
-    "subtopic_tag": "cell_organelles_nucleoside_differs_chemically",
-    "difficulty": 1,
-    "stem": "A nucleoside differs chemically from a nucleotide in NOT possessing a:",
-    "options": [
-      "Pentose sugar",
-      "Nitrogenous base",
-      "Phosphate group",
-      "Glycosidic bond"
-    ],
-    "correct_index": 2,
-    "explanation": "Nucleoside = Nitrogenous base + Pentose sugar; adding phosphoric acid esterified to the sugar converts it into a nucleotide. (CEE 2078 BS)."
-  },
-  {
-    "id": 258,
-    "subject": "Botany",
-    "chapter": "Cell Division & Cytology",
-    "concept": "Cell Organelles, Membranes & Biomolecules",
-    "concept_id": 97,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "cell_organelles_prokaryotic_genetic_material",
-    "difficulty": 1,
-    "stem": "Prokaryotic genetic material (nucleoid) is characterized by having:",
-    "options": [
-      "Circular dsDNA without histone proteins",
-      "Linear DNA complexed with histones",
-      "RNA only without DNA",
-      "Membrane-bound chromosomes"
-    ],
-    "correct_index": 0,
-    "explanation": "Bacteria have naked circular double-stranded DNA stabilized by polyamines/non-histone proteins rather than eukaryotic histones. (CEE 2078 BS)."
-  },
-  {
     "id": 259,
     "subject": "Botany",
     "chapter": "Cell Division & Cytology",
@@ -5955,98 +5794,6 @@
     ],
     "correct_index": 2,
     "explanation": "Chromosomes with a secondary constriction bear a distal rounded knob called a satellite (SAT-chromosome). (Recalled CEE 2079 BS)."
-  },
-  {
-    "id": 260,
-    "subject": "Botany",
-    "chapter": "Cell Division & Cytology",
-    "concept": "Meiosis Prophase I & Crossing Over",
-    "concept_id": 26,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "meiosis_prophase_disjunction_separation_homologo",
-    "difficulty": 1,
-    "stem": "Disjunction (separation of homologous chromosomes toward opposite poles while centromeres remain intact) occurs during:",
-    "options": [
-      "Anaphase I",
-      "Anaphase II",
-      "Metaphase I",
-      "Prophase I"
-    ],
-    "correct_index": 0,
-    "explanation": "Homologous chromosomes separate (disjunction) in Anaphase I, halving chromosome number; sister chromatids separate in Anaphase II. (CEE 2078 BS)."
-  },
-  {
-    "id": 261,
-    "subject": "Botany",
-    "chapter": "Microbiology, Fungi & Bryophytes",
-    "concept": "Virus Structure, Fungi & Alternation of Generations",
-    "concept_id": 39,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "exception_trap",
-    "subtopic_tag": "virus_structure_statements_true_viruses",
-    "difficulty": 1,
-    "stem": "All of the following statements are true for viruses EXCEPT that they:",
-    "options": [
-      "Are obligate intracellular parasites",
-      "Can be crystallized outside living cells",
-      "Contain both DNA and RNA together in the same virion",
-      "Possess a protein capsid"
-    ],
-    "correct_index": 2,
-    "explanation": "A virus contains EITHER DNA or RNA as its genetic material, never both together. (CEE 2078 BS)."
-  },
-  {
-    "id": 262,
-    "subject": "Botany",
-    "chapter": "Microbiology, Fungi & Bryophytes",
-    "concept": "Virus Structure, Fungi & Alternation of Generations",
-    "concept_id": 39,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "virus_structure_clamp_connections_dolipore",
-    "difficulty": 2,
-    "stem": "Clamp connections and dolipore septa are diagnostic features of which class of fungi?",
-    "options": [
-      "Phycomycetes",
-      "Ascomycetes",
-      "Basidiomycetes",
-      "Deuteromycetes"
-    ],
-    "correct_index": 2,
-    "explanation": "Basidiomycetes (club fungi like *Agaricus* and *Puccinia*) maintain dikaryotic (n + n) mycelium via clamp connections and barrel-shaped dolipore septa. (CEE 2078 BS)."
-  },
-  {
-    "id": 263,
-    "subject": "Botany",
-    "chapter": "Microbiology, Fungi & Bryophytes",
-    "concept": "Virus Structure, Fungi & Alternation of Generations",
-    "concept_id": 39,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "virus_structure_common_black_bread",
-    "difficulty": 1,
-    "stem": "Common black bread mould belongs to which fungal genus?",
-    "options": [
-      "*Rhizopus*",
-      "*Agaricus*",
-      "*Penicillium*",
-      "*Saccharomyces*"
-    ],
-    "correct_index": 0,
-    "explanation": "*Rhizopus stolonifer* (a coenocytic zygomycete) grows commonly on stale moist bread and is called black bread mould. (CEE 2078 BS)."
   },
   {
     "id": 264,
@@ -6072,52 +5819,6 @@
     "explanation": "Mycorrhizal fungi enhance water and phosphate uptake for higher plant roots in exchange for photosynthates. (IOM)."
   },
   {
-    "id": 265,
-    "subject": "Botany",
-    "chapter": "Microbiology, Fungi & Bryophytes",
-    "concept": "Algae, Lichens, Pteridophytes & Gymnosperms",
-    "concept_id": 111,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "algae_lichens_algae_rhodophyceae_blue",
-    "difficulty": 2,
-    "stem": "Red algae (Rhodophyceae) and Blue-Green Algae (Cyanobacteria) resemble each other in possessing:",
-    "options": [
-      "Flagellated zoospores",
-      "Phycobilin accessory pigments",
-      "Cellulose-pectin cell walls",
-      "Floridean starch in both"
-    ],
-    "correct_index": 1,
-    "explanation": "Both red algae and cyanobacteria possess water-soluble phycobiliproteins (phycoerythrin and phycocyanin) and completely lack flagellated stages. (CEE 2078 BS)."
-  },
-  {
-    "id": 266,
-    "subject": "Botany",
-    "chapter": "Microbiology, Fungi & Bryophytes",
-    "concept": "Algae, Lichens, Pteridophytes & Gymnosperms",
-    "concept_id": 111,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "algae_lichens_agar_agar_widely",
-    "difficulty": 1,
-    "stem": "Agar-agar, widely used as a solidifying agent in microbiological culture media, is extracted from red algae such as:",
-    "options": [
-      "*Spirogyra* and *Ulothrix*",
-      "*Gelidium* and *Gracilaria*",
-      "*Laminaria* and *Sargassum*",
-      "*Chlorella* and *Volvox*"
-    ],
-    "correct_index": 1,
-    "explanation": "Agar-agar is a sulfated polysaccharide obtained commercially from Rhodophyceae genera *Gelidium* and *Gracilaria*. (CEE 2078 BS)."
-  },
-  {
     "id": 267,
     "subject": "Botany",
     "chapter": "Microbiology, Fungi & Bryophytes",
@@ -6139,52 +5840,6 @@
     ],
     "correct_index": 0,
     "explanation": "*Cephaleuros virescens* is an unusual parasitic green alga (Chlorophyceae) causing red rust of tea and mango leaves. (IOM Past Question)."
-  },
-  {
-    "id": 268,
-    "subject": "Botany",
-    "chapter": "Microbiology, Fungi & Bryophytes",
-    "concept": "Algae, Lichens, Pteridophytes & Gymnosperms",
-    "concept_id": 111,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "algae_lichens_specialized_pore_like",
-    "difficulty": 2,
-    "stem": "Which specialized pore-like structure on the lower cortex of foliose lichens facilitates gaseous exchange (respiration)?",
-    "options": [
-      "Isidia",
-      "Soredia",
-      "Cyphellae",
-      "Cephalodia"
-    ],
-    "correct_index": 2,
-    "explanation": "Cyphellae are small aerating pits on the lower cortex of lichens analogous to stomata; isidia and soredia are vegetative propagules. (CEE 2078 BS)."
-  },
-  {
-    "id": 269,
-    "subject": "Botany",
-    "chapter": "Microbiology, Fungi & Bryophytes",
-    "concept": "Algae, Lichens, Pteridophytes & Gymnosperms",
-    "concept_id": 111,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "algae_lichens_moss_bryophyte_differs",
-    "difficulty": 1,
-    "stem": "A moss (Bryophyte) differs fundamentally from a fern (Pteridophyte) in having:",
-    "options": [
-      "Flagellated antherozoids",
-      "Flask-shaped archegonia",
-      "A sporophyte dependent on the gametophyte",
-      "Alternation of generations"
-    ],
-    "correct_index": 2,
-    "explanation": "In mosses, the haploid gametophyte is dominant and the diploid sporophyte is nutritionally dependent on it; ferns have an independent dominant sporophyte. (CEE 2078 BS)."
   },
   {
     "id": 270,
@@ -6256,29 +5911,6 @@
     "explanation": "*Selaginella*, *Salvinia*, *Marsilea*, and *Azolla* are heterosporous pteridophytes, whereas most ferns and *Equisetum* are homosporous. (IOM)."
   },
   {
-    "id": 273,
-    "subject": "Botany",
-    "chapter": "Microbiology, Fungi & Bryophytes",
-    "concept": "Algae, Lichens, Pteridophytes & Gymnosperms",
-    "concept_id": 111,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "algae_lichens_edible_chilgoza_roasted",
-    "difficulty": 1,
-    "stem": "Edible 'Chilgoza' roasted nuts are the seeds of which gymnosperm species?",
-    "options": [
-      "*Cycas revoluta*",
-      "*Pinus gerardiana*",
-      "*Pinus roxburghii*",
-      "*Ginkgo biloba*"
-    ],
-    "correct_index": 1,
-    "explanation": "Chilgoza pine (*Pinus gerardiana*) produces protein- and oil-rich edible gymnosperm seeds. (CEE 2078 BS)."
-  },
-  {
     "id": 274,
     "subject": "Botany",
     "chapter": "Microbiology, Fungi & Bryophytes",
@@ -6325,52 +5957,6 @@
     "explanation": "Dicot stems have vascular cambium between phloem and xylem ('open' for secondary growth) arranged in a eustele ring. (Recalled CEE 2079 BS)."
   },
   {
-    "id": 276,
-    "subject": "Botany",
-    "chapter": "Plant Anatomy & Taxonomy",
-    "concept": "Root Endodermis & Casparian Strips",
-    "concept_id": 19,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "root_endodermis_numerous_scattered_closed",
-    "difficulty": 1,
-    "stem": "Numerous scattered, closed vascular bundles embedded in ground tissue (atactostele) are typical of a:",
-    "options": [
-      "Dicot stem",
-      "Monocot stem",
-      "Dicot root",
-      "Fern rhizome"
-    ],
-    "correct_index": 1,
-    "explanation": "Monocot stems (e.g., maize) have an atactostele with scattered conjoint collateral closed vascular bundles lacking cambium. (CEE 2078 BS)."
-  },
-  {
-    "id": 277,
-    "subject": "Botany",
-    "chapter": "Plant Anatomy & Taxonomy",
-    "concept": "Root Endodermis & Casparian Strips",
-    "concept_id": 19,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "root_endodermis_root_cross_section",
-    "difficulty": 1,
-    "stem": "In a root cross-section, the pericycle layer lies immediately between the:",
-    "options": [
-      "Epidermis and cortex",
-      "Endodermis and vascular cylinder",
-      "Xylem and phloem",
-      "Cortex and hypodermis"
-    ],
-    "correct_index": 1,
-    "explanation": "Pericycle is the outermost layer of the stele, situated just inside the endodermis and outside the radial vascular bundles; lateral roots originate from it. (CEE 2078 BS)."
-  },
-  {
     "id": 278,
     "subject": "Botany",
     "chapter": "Plant Anatomy & Taxonomy",
@@ -6415,29 +6001,6 @@
     ],
     "correct_index": 1,
     "explanation": "Sporopollenin is one of the most chemically resistant organic biopolymers known; no known enzyme, strong acid, or alkali degrades it. (Recalled CEE 2080 BS)."
-  },
-  {
-    "id": 280,
-    "subject": "Botany",
-    "chapter": "Plant Anatomy & Taxonomy",
-    "concept": "Morphology, Inflorescence & Angiosperm Families",
-    "concept_id": 73,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "morphology_inflorescence_edible_storage_organs",
-    "difficulty": 1,
-    "stem": "Which of the following edible storage organs is a modified underground STEM (rhizome) rather than a modified root?",
-    "options": [
-      "Radish",
-      "Carrot",
-      "Turnip",
-      "Ginger"
-    ],
-    "correct_index": 3,
-    "explanation": "Ginger (*Zingiber officinale*) is a horizontal underground stem (rhizome) bearing nodes, internodes, scale leaves, and axillary buds. (CEE 2078 BS)."
   },
   {
     "id": 281,
@@ -6578,52 +6141,6 @@
     "explanation": "Palms (*Cocos nucifera*), *Musa*, and aroids bear a fleshy spike enclosed by large boat-shaped spathe bracts called a spadix. (IOM Past Question)."
   },
   {
-    "id": 287,
-    "subject": "Botany",
-    "chapter": "Plant Physiology",
-    "concept": "Water Relations, Transpiration & Respiration",
-    "concept_id": 66,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "water_relations_applying_excessive_chemical",
-    "difficulty": 1,
-    "stem": "Applying excessive chemical fertilizers around plant roots can kill the plant primarily due to:",
-    "options": [
-      "Endosmosis",
-      "Exosmosis and plasmolysis of root hairs",
-      "Excessive guttation",
-      "Root pressure burst"
-    ],
-    "correct_index": 1,
-    "explanation": "Hypertonic soil solution draws water out of root hair cells by exosmosis, causing irreversible plasmolysis and wilting. (CEE 2078 BS)."
-  },
-  {
-    "id": 288,
-    "subject": "Botany",
-    "chapter": "Plant Physiology",
-    "concept": "Water Relations, Transpiration & Respiration",
-    "concept_id": 66,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "water_relations_both_aerobic_respiration",
-    "difficulty": 1,
-    "stem": "Both aerobic respiration (mitochondrial ETC) and photosynthesis (thylakoid ETC) require which electron-carrier proteins?",
-    "options": [
-      "Sunlight",
-      "Cytochromes",
-      "RuBisCO",
-      "Leghemoglobin"
-    ],
-    "correct_index": 1,
-    "explanation": "Iron-porphyrin cytochrome proteins carry electrons in both mitochondrial oxidative phosphorylation and chloroplast photophosphorylation. (CEE 2078 BS)."
-  },
-  {
     "id": 289,
     "subject": "Botany",
     "chapter": "Plant Physiology",
@@ -6670,29 +6187,6 @@
     "explanation": "RuBisCO carboxylates 5C RuBP into an unstable 6C intermediate that immediately cleaves into two molecules of 3-carbon 3-PGA. (IOM)."
   },
   {
-    "id": 291,
-    "subject": "Botany",
-    "chapter": "Plant Physiology",
-    "concept": "Plant Hormones & Photosynthetic Pigments",
-    "concept_id": 18,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "plant_hormones_hormone_delays_leaf",
-    "difficulty": 1,
-    "stem": "Which plant hormone delays leaf senescence (Richmond-Lang effect) and is sprayed to keep cut flowers and vegetables fresh longer?",
-    "options": [
-      "Auxin",
-      "Cytokinin",
-      "Abscisic acid",
-      "Ethylene"
-    ],
-    "correct_index": 1,
-    "explanation": "Cytokinins mobilize nutrients, prevent chlorophyll degradation, and delay senescence (Richmond-Lang effect). (CEE 2078 BS)."
-  },
-  {
     "id": 292,
     "subject": "Botany",
     "chapter": "Plant Physiology",
@@ -6714,29 +6208,6 @@
     ],
     "correct_index": 1,
     "explanation": "Gibberellic acid (GA₃) promotes dramatic stem internode elongation (bolting) in rosette plants. (Recalled CEE 2079 BS)."
-  },
-  {
-    "id": 293,
-    "subject": "Botany",
-    "chapter": "Plant Physiology",
-    "concept": "Plant Hormones & Photosynthetic Pigments",
-    "concept_id": 18,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "plant_hormones_opening_closing_flower",
-    "difficulty": 1,
-    "stem": "Opening and closing of flower petals in response to diffuse light or temperature (photonasty / thermonasty) is an example of:",
-    "options": [
-      "Phototropism",
-      "Nastic movement",
-      "Chemotaxis",
-      "Geotropism"
-    ],
-    "correct_index": 1,
-    "explanation": "Non-directional turgor/growth responses independent of the direction of stimulus (like flower opening) are nastic movements. (CEE 2078 BS)."
   },
   {
     "id": 294,
@@ -6808,29 +6279,6 @@
     "explanation": "Middle numbers run 2, 3, 4, 5. First letters jump +3, +4, +5: B(2) → E(5) → I(9) → N(14). Second letters jump by the middle number + 0/+1: B(2)+2=D(4), E(5)+3=H(8), I(9)+4=M(13), N(14)+5=S(19) ⇒ N5S."
   },
   {
-    "id": 297,
-    "subject": "Zoology",
-    "chapter": "Human Physiology",
-    "concept": "Cardiac Conduction & Musculoskeletal System",
-    "concept_id": 20,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "cardiac_conduction_largest_most_bulky",
-    "difficulty": 1,
-    "stem": "Which is the largest (most bulky) muscle in the human body?",
-    "options": [
-      "Sartorius",
-      "Gluteus maximus",
-      "Stapedius",
-      "Quadriceps femoris"
-    ],
-    "correct_index": 1,
-    "explanation": "*Gluteus maximus* (hip extensor) is the largest muscle; *Sartorius* is the longest, and *Stapedius* is the smallest. (CEE 2078 BS)."
-  },
-  {
     "id": 298,
     "subject": "Zoology",
     "chapter": "Human Physiology",
@@ -6852,121 +6300,6 @@
     ],
     "correct_index": 1,
     "explanation": "Hypoxia stimulates renal erythropoietin (EPO), elevating RBC/hemoglobin concentration and ventilation to offset low atmospheric pO₂. (Recalled CEE 2079 BS)."
-  },
-  {
-    "id": 299,
-    "subject": "Botany",
-    "chapter": "Ecology & Plant Reproduction",
-    "concept": "Ecosystems, Biodiversity & Succession",
-    "concept_id": 99,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "ecosystems_biodiversity_terrestrial_biome_exhibi",
-    "difficulty": 1,
-    "stem": "Which terrestrial biome exhibits the highest species biodiversity and vertical stratification?",
-    "options": [
-      "Arctic tundra",
-      "Temperate grassland",
-      "Tropical rainforest",
-      "Hot desert"
-    ],
-    "correct_index": 2,
-    "explanation": "Warm temperatures, high rainfall, and year-round solar energy give tropical rainforests maximum species richness and multi-layered stratification. (CEE 2078 BS)."
-  },
-  {
-    "id": 300,
-    "subject": "Zoology",
-    "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
-    "concept": "Plasmodium Lifecycle & Frog Respiration",
-    "concept_id": 28,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "plasmodium_lifecycle_malignant_cerebral_tertian",
-    "difficulty": 1,
-    "stem": "Malignant (cerebral) tertian malaria, the most fatal form of human malaria, is caused by:",
-    "options": [
-      "*Plasmodium vivax*",
-      "*Plasmodium malariae*",
-      "*Plasmodium falciparum*",
-      "*Plasmodium ovale*"
-    ],
-    "correct_index": 2,
-    "explanation": "*P. falciparum* causes malignant tertian malaria because infected RBCs cytoadhere and occlude cerebral microcapillaries. (CEE 2078 & IOM)."
-  },
-  {
-    "id": 301,
-    "subject": "Botany",
-    "chapter": "Ecology & Plant Reproduction",
-    "concept": "Ecosystems, Biodiversity & Succession",
-    "concept_id": 99,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "ecosystems_biodiversity_adapted_grow_best",
-    "difficulty": 1,
-    "stem": "Plants adapted to grow best under full, bright direct sunlight are ecologically classified as:",
-    "options": [
-      "Sciophytes",
-      "Heliophytes",
-      "Halophytes",
-      "Pneumatophores"
-    ],
-    "correct_index": 1,
-    "explanation": "Heliophytes are sun-loving plants with high light saturation points, whereas sciophytes are shade-adapted plants. (CEE 2078 BS)."
-  },
-  {
-    "id": 302,
-    "subject": "Zoology",
-    "chapter": "Evolution & Human Immunity",
-    "concept": "Origin of Life, Human Evolution & Diseases",
-    "concept_id": 114,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "origin_life_colloidal_organic_droplets",
-    "difficulty": 1,
-    "stem": "Colloidal organic droplets called 'coacervates' as pre-cellular precursors in the primordial soup were proposed by:",
-    "options": [
-      "A.I. Oparin",
-      "Sidney Fox",
-      "Stanley Miller",
-      "Louis Pasteur"
-    ],
-    "correct_index": 0,
-    "explanation": "A.I. Oparin described coacervates, whereas Sidney Fox synthesized proteinoid microspheres. (CEE 2078 BS)."
-  },
-  {
-    "id": 303,
-    "subject": "Zoology",
-    "chapter": "Human Physiology",
-    "concept": "Digestion, Respiration & Renal Excretion",
-    "concept_id": 74,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "digestion_respiration_leukocytes_most_abundant",
-    "difficulty": 1,
-    "stem": "Which leukocytes are the most abundant (~60–65%) white blood cells in human blood and act as first-line phagocytes?",
-    "options": [
-      "Basophils",
-      "Eosinophils",
-      "Neutrophils",
-      "Monocytes"
-    ],
-    "correct_index": 2,
-    "explanation": "Polymorphonuclear neutrophils (PMNs) make up 60–65% of WBCs and rapidly phagocytose invading bacteria. (CEE 2078 BS)."
   },
   {
     "id": 304,
@@ -7036,29 +6369,6 @@
     ],
     "correct_index": 0,
     "explanation": "Every letter shifts +1 forward in the alphabet: K→L, A→B, T→U, H→I, M→N, A→B, N→O, D→E, U→V ⇒ LBUINBOEV."
-  },
-  {
-    "id": 307,
-    "subject": "Zoology",
-    "chapter": "Human Reproduction & Embryology",
-    "concept": "Gametogenesis, Fertilization & Embryonic Development",
-    "concept_id": 80,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "gametogenesis_fertilization_inside_seminiferous_",
-    "difficulty": 1,
-    "stem": "Inside seminiferous tubules of the human testis, which tall columnar cells nourish developing spermatozoa?",
-    "options": [
-      "Leydig (interstitial) cells",
-      "Sertoli (nurse) cells",
-      "Spermatogonia",
-      "Cowper's cells"
-    ],
-    "correct_index": 1,
-    "explanation": "Sertoli cells nourish spermatids, form the blood-testis barrier, and secrete ABP/inhibin; Leydig cells secrete testosterone. (CEE 2078 BS)."
   },
   {
     "id": 308,
@@ -7176,98 +6486,6 @@
     "explanation": "A monohybrid test cross (Tt × tt) reveals unknown dominant genotypes and yields a 1 tall : 1 dwarf ratio. (Recalled CEE 2079 BS)."
   },
   {
-    "id": 313,
-    "subject": "Zoology",
-    "chapter": "Human Endocrinology & Nervous System",
-    "concept": "Brain, Eye, Ear & Animal Tissues",
-    "concept_id": 113,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "brain_eye_vascular_melanin_pigmented",
-    "difficulty": 1,
-    "stem": "Which vascular, melanin-pigmented middle tunic of the human eyeball prevents internal reflection of light?",
-    "options": [
-      "Sclera",
-      "Choroid",
-      "Cornea",
-      "Conjunctiva"
-    ],
-    "correct_index": 1,
-    "explanation": "The dark vascular choroid nourishes the outer retina and absorbs stray light to prevent internal reflections inside the eye. (CEE 2078 BS)."
-  },
-  {
-    "id": 314,
-    "subject": "Zoology",
-    "chapter": "Animal Kingdom & Phyla",
-    "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
-    "concept_id": 78,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "porifera_cnidaria_sponges_phylum_porifera",
-    "difficulty": 1,
-    "stem": "Which cells in sponges (Phylum Porifera) are totipotent and capable of differentiating into all other sponge cell types?",
-    "options": [
-      "Pinacocytes",
-      "Porocytes",
-      "Archaeocytes",
-      "Choanocytes"
-    ],
-    "correct_index": 2,
-    "explanation": "Amoebocytic archaeocytes in the mesohyl of sponges are totipotent, giving rise to gametes, scleroblasts, and other cell types. (CEE 2078 BS)."
-  },
-  {
-    "id": 315,
-    "subject": "Zoology",
-    "chapter": "Human Endocrinology & Nervous System",
-    "concept": "Brain, Eye, Ear & Animal Tissues",
-    "concept_id": 113,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "brain_eye_connective_tissue_mast",
-    "difficulty": 1,
-    "stem": "Connective tissue Mast cells secrete which triad of vasoactive/anticoagulant mediators during allergic inflammation?",
-    "options": [
-      "Antibodies, insulin, glucagon",
-      "Histamine, heparin, and serotonin",
-      "Collagen, elastin, keratin",
-      "Rennin, pepsin, mucus"
-    ],
-    "correct_index": 1,
-    "explanation": "Mast cells release histamine (vasodilator), heparin (anticoagulant), and serotonin during IgE-mediated responses. (CEE 2078 BS)."
-  },
-  {
-    "id": 316,
-    "subject": "Zoology",
-    "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
-    "concept": "Earthworm Anatomy & Frog Organ Systems",
-    "concept_id": 101,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "earthworm_anatomy_forest_nephridia_densest",
-    "difficulty": 2,
-    "stem": "Where is the 'forest of nephridia' densest in *Pheretima posthuma*?",
-    "options": [
-      "Clitellar segments (14–16)",
-      "Pharyngeal segments",
-      "Pre-clitellar segments (7–9)",
-      "Last anal segment"
-    ],
-    "correct_index": 0,
-    "explanation": "Integumentary micronephridia increase tenfold to ~2000–2500 per segment in the clitellar region (segments 14–16), called the 'forest of nephridia'. (CEE 2078 BS)."
-  },
-  {
     "id": 317,
     "subject": "Botany",
     "chapter": "Genetics & Molecular Biology",
@@ -7289,29 +6507,6 @@
     ],
     "correct_index": 1,
     "explanation": "Living explants would be killed by heat; their surfaces are disinfected chemically using dilute sodium hypochlorite, 70% ethanol, or 0.1% HgCl₂. (CEE 2079 BS)."
-  },
-  {
-    "id": 318,
-    "subject": "Zoology",
-    "chapter": "Evolution & Human Immunity",
-    "concept": "Origin of Life, Human Evolution & Diseases",
-    "concept_id": 114,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "origin_life_prehistoric_hominid_cranial",
-    "difficulty": 1,
-    "stem": "Which prehistoric hominid had a cranial capacity of ~1650 cc (slightly larger than modern humans) and created famous polychrome cave paintings?",
-    "options": [
-      "*Australopithecus*",
-      "*Homo erectus* (Java man)",
-      "Neanderthal man",
-      "Cro-Magnon man"
-    ],
-    "correct_index": 3,
-    "explanation": "Cro-Magnon man (*Homo sapiens fossilis*) created paleolithic cave paintings in Lascaux/Altamira and had ~1650 cc cranial capacity. (CEE 2078 BS)."
   },
   {
     "id": 319,
@@ -7337,29 +6532,6 @@
     "explanation": "Snakes lack an external ear opening, tympanic membrane, middle ear cavity, and Eustachian tube, sensing ground vibrations via the quadrate bone. (Recalled CEE 2079 BS)."
   },
   {
-    "id": 320,
-    "subject": "Zoology",
-    "chapter": "Evolution & Human Immunity",
-    "concept": "Origin of Life, Human Evolution & Diseases",
-    "concept_id": 114,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "origin_life_medical_branch_oncology",
-    "difficulty": 1,
-    "stem": "The medical branch 'Oncology' is specifically the study and treatment of:",
-    "options": [
-      "Cytoplasm",
-      "Neoplasms (tumors and cancer)",
-      "Bone joints",
-      "Aging"
-    ],
-    "correct_index": 1,
-    "explanation": "Oncology studies benign and malignant neoplasms (tumors) and cancer biology. (CEE 2078 BS)."
-  },
-  {
     "id": 321,
     "subject": "MAT",
     "chapter": "Number & Letter Series",
@@ -7381,75 +6553,6 @@
     ],
     "correct_index": 2,
     "explanation": "Squares of consecutive primes are 2²=4, 3²=9, 5²=25, 7²=49, 11²=121; 81 = 9² (composite) does not belong."
-  },
-  {
-    "id": 322,
-    "subject": "Zoology",
-    "chapter": "Human Physiology",
-    "concept": "Cardiac Conduction & Musculoskeletal System",
-    "concept_id": 20,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "cardiac_conduction_histologically_cardiac_muscle",
-    "difficulty": 1,
-    "stem": "Histologically, cardiac muscle fibers are:",
-    "options": [
-      "Striated, branched, and involuntary with intercalated discs",
-      "Non-striated and voluntary",
-      "Striated, unbranched, and voluntary",
-      "Non-striated and involuntary"
-    ],
-    "correct_index": 0,
-    "explanation": "Cardiac myocytes show cross-striations, branching, gap-junction intercalated discs, and involuntary autonomic regulation. (CEE 2078 BS)."
-  },
-  {
-    "id": 323,
-    "subject": "Zoology",
-    "chapter": "Human Physiology",
-    "concept": "Digestion, Respiration & Renal Excretion",
-    "concept_id": 74,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "digestion_respiration_majority_carbon_dioxide",
-    "difficulty": 1,
-    "stem": "The majority (~70%) of carbon dioxide produced by tissues is transported in human blood in the form of:",
-    "options": [
-      "Dissolved CO₂ gas in plasma",
-      "Carbaminohemoglobin",
-      "Bicarbonate ions (HCO₃⁻)",
-      "Carboxyhemoglobin"
-    ],
-    "correct_index": 2,
-    "explanation": "RBC carbonic anhydrase converts ~70% of CO₂ into HCO₃⁻ (exchanged into plasma via Hamburger's chloride shift); ~23% travels as carbamino-Hb. (CEE 2078 BS)."
-  },
-  {
-    "id": 324,
-    "subject": "MAT",
-    "chapter": "Quantitative Aptitude & Word Problems",
-    "concept": "Percentages, Profit-Loss, Time & Work",
-    "concept_id": 102,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "reasoning",
-    "subtopic_tag": "percentages_profit_liter_mixture_milk",
-    "difficulty": 2,
-    "stem": "In a 60-liter mixture of milk and water, the ratio of milk to water is 2 : 1. How much water must be added to make the ratio 1 : 2?",
-    "options": [
-      "30 liters",
-      "40 liters",
-      "60 liters",
-      "20 liters"
-    ],
-    "correct_index": 2,
-    "explanation": "Initially milk = 40 L and water = 20 L. For milk : water = 1 : 2 with 40 L milk, total water needed = 80 L, so add 80 − 20 = 60 L."
   },
   {
     "id": 325,
@@ -7544,29 +6647,6 @@
     "explanation": "The thick ascending limb of Henle's loop actively transports Na⁺/K⁺/2Cl⁻ into the medulla while blocking water, powering the counter-current multiplier."
   },
   {
-    "id": 329,
-    "subject": "Zoology",
-    "chapter": "Human Endocrinology & Nervous System",
-    "concept": "Brain, Eye, Ear & Animal Tissues",
-    "concept_id": 113,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "brain_eye_large_flask_shaped",
-    "difficulty": 2,
-    "stem": "Large flask-shaped Purkinje neurons with elaborate dendritic trees are located in the cortex of the:",
-    "options": [
-      "Cerebrum",
-      "Cerebellum",
-      "Medulla oblongata",
-      "Spinal cord"
-    ],
-    "correct_index": 1,
-    "explanation": "Purkinje cells are GABAergic neurons in the cerebellar cortex (not to be confused with cardiac Purkinje fibers in ventricles!). (CEE 2078 BS)."
-  },
-  {
     "id": 330,
     "subject": "MAT",
     "chapter": "Quantitative Aptitude & Word Problems",
@@ -7657,75 +6737,6 @@
     ],
     "correct_index": 1,
     "explanation": "By the Pythagorean theorem on the right triangle: √(3² + 4²) = √(9 + 16) = √25 = 5 km."
-  },
-  {
-    "id": 334,
-    "subject": "Zoology",
-    "chapter": "Evolution & Human Immunity",
-    "concept": "Origin of Life, Human Evolution & Diseases",
-    "concept_id": 114,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "origin_life_hodgkin_disease_malignant",
-    "difficulty": 2,
-    "stem": "Hodgkin's disease is a malignant cancer (lymphoma) characterized by Reed-Sternberg cells affecting the:",
-    "options": [
-      "Bone cartilage",
-      "Lymphatic system (lymph nodes)",
-      "Renal tubules",
-      "Thyroid follicles"
-    ],
-    "correct_index": 1,
-    "explanation": "Hodgkin's lymphoma is a malignancy of lymphocytes originating in lymph nodes and lymphoid organs. (CEE 2078 BS)."
-  },
-  {
-    "id": 335,
-    "subject": "Zoology",
-    "chapter": "Human Endocrinology & Nervous System",
-    "concept": "Brain, Eye, Ear & Animal Tissues",
-    "concept_id": 113,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "brain_eye_resting_unexcited_neuron",
-    "difficulty": 1,
-    "stem": "In a resting (unexcited) neuron, the axonal plasma membrane is:",
-    "options": [
-      "Equally permeable to Na⁺ and K⁺",
-      "Much more permeable to K⁺ than to Na⁺",
-      "Much more permeable to Na⁺ than to K⁺",
-      "Completely impermeable to all ions"
-    ],
-    "correct_index": 1,
-    "explanation": "Open K⁺ leak channels make the resting membrane ~25–40× more permeable to K⁺ than Na⁺, establishing the −70 mV resting potential. (CEE 2078 BS)."
-  },
-  {
-    "id": 336,
-    "subject": "Zoology",
-    "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
-    "concept": "Earthworm Anatomy & Frog Organ Systems",
-    "concept_id": 101,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "earthworm_anatomy_venous_system_frog",
-    "difficulty": 1,
-    "stem": "The venous system of a frog differs from that of a human/mammal in possessing a functional:",
-    "options": [
-      "Hepatic portal system",
-      "Renal portal system",
-      "Pulmonary vein",
-      "Postcaval vein"
-    ],
-    "correct_index": 1,
-    "explanation": "Frogs possess both hepatic and renal portal systems, whereas mammals lack a renal portal system. (CEE 2078 & 2079 BS)."
   },
   {
     "id": 337,
@@ -7820,52 +6831,6 @@
     "explanation": "Sal (*Shorea robusta*, family Dipterocarpaceae) and Teak/Sissoo dominate Nepal's low-altitude Terai and Bhabar forests. (Recalled CEE 2079 BS)."
   },
   {
-    "id": 341,
-    "subject": "Botany",
-    "chapter": "Genetics & Molecular Biology",
-    "concept": "DNA Replication & Lac Operon",
-    "concept_id": 9,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "dna_replication_pyrimidine_nitrogenous_base",
-    "difficulty": 1,
-    "stem": "Which pyrimidine nitrogenous base is present in RNA in place of Thymine?",
-    "options": [
-      "Adenine",
-      "Guanine",
-      "Cytosine",
-      "Uracil"
-    ],
-    "correct_index": 3,
-    "explanation": "RNA contains Uracil (U) instead of 5-methyluracil (Thymine, T) to base-pair with Adenine. (CEE 2078 & 2079 BS)."
-  },
-  {
-    "id": 342,
-    "subject": "Zoology",
-    "chapter": "Animal Kingdom & Phyla",
-    "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
-    "concept_id": 78,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "porifera_cnidaria_annelids_such_earthworms",
-    "difficulty": 1,
-    "stem": "In annelids such as earthworms, the respiratory pigment hemoglobin is located:",
-    "options": [
-      "Inside biconcave RBCs",
-      "Dissolved directly in blood plasma",
-      "Inside leukocytes",
-      "In coelomic fluid only"
-    ],
-    "correct_index": 1,
-    "explanation": "Earthworm blood lacks red blood corpuscles; erythrocruorin/hemoglobin is dissolved directly in the plasma. (CEE 2078 & IOM)."
-  },
-  {
     "id": 343,
     "subject": "Zoology",
     "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
@@ -7887,29 +6852,6 @@
     ],
     "correct_index": 1,
     "explanation": "Earthworm has lateral hearts in segments 7 and 9, and latero-oesophageal hearts in segments 12 and 13. (MOE / IOM Past Question)."
-  },
-  {
-    "id": 344,
-    "subject": "Zoology",
-    "chapter": "Evolution & Human Immunity",
-    "concept": "Origin of Life, Human Evolution & Diseases",
-    "concept_id": 114,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "origin_life_wings_bird_wings",
-    "difficulty": 1,
-    "stem": "Wings of a bird and wings of an insect perform the same function (flight) but differ in anatomical origin; they represent:",
-    "options": [
-      "Homologous organs and divergent evolution",
-      "Analogous organs and convergent evolution",
-      "Vestigial organs",
-      "Atavism"
-    ],
-    "correct_index": 1,
-    "explanation": "Different embryonic structures adapted to similar environments/functions are analogous organs arising from convergent evolution. (CEE 2078 BS)."
   },
   {
     "id": 345,
@@ -7981,29 +6923,6 @@
     "explanation": "Alphabetical positions are 1, 3, 6, 10, 15 (differences +2, +3, +4, +5). Adding +6 gives 21, which is U."
   },
   {
-    "id": 348,
-    "subject": "Zoology",
-    "chapter": "Human Endocrinology & Nervous System",
-    "concept": "Pituitary, Thyroid & Synaptic Transmission",
-    "concept_id": 40,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "pituitary_thyroid_cushing_syndrome_endocrine",
-    "difficulty": 1,
-    "stem": "Cushing's syndrome is an endocrine disorder caused by chronic hypersecretion of glucocorticoids (cortisol) from the:",
-    "options": [
-      "Thyroid gland",
-      "Adrenal cortex",
-      "Adrenal medulla",
-      "Parathyroid gland"
-    ],
-    "correct_index": 1,
-    "explanation": "Excess cortisol from the zona fasciculata of the adrenal cortex causes Cushing's syndrome (moon face, buffalo hump, hyperglycemia). (CEE 2078 BS)."
-  },
-  {
     "id": 349,
     "subject": "MAT",
     "chapter": "Quantitative Aptitude & Word Problems",
@@ -8025,52 +6944,6 @@
     ],
     "correct_index": 2,
     "explanation": "Speed = 54 × (5/18) = 15 m/s. Total distance = 120 + 180 = 300 m. Time = 300 / 15 = 20 seconds."
-  },
-  {
-    "id": 350,
-    "subject": "Zoology",
-    "chapter": "Evolution & Human Immunity",
-    "concept": "Origin of Life, Human Evolution & Diseases",
-    "concept_id": 114,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "origin_life_enteric_typhoid_fever",
-    "difficulty": 1,
-    "stem": "Enteric typhoid fever in humans (diagnosed by the Widal test) is caused by which bacterium?",
-    "options": [
-      "*Vibrio cholerae*",
-      "*Salmonella typhi*",
-      "*Mycobacterium tuberculosis*",
-      "*Helicobacter pylori*"
-    ],
-    "correct_index": 1,
-    "explanation": "*Salmonella typhi* is a Gram-negative rod transmitted via contaminated food/water causing typhoid fever and intestinal perforation. (CEE 2078 BS)."
-  },
-  {
-    "id": 351,
-    "subject": "Zoology",
-    "chapter": "Animal Kingdom & Phyla",
-    "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
-    "concept_id": 78,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "exception_trap",
-    "subtopic_tag": "porifera_cnidaria_hydra_phylum_cnidaria",
-    "difficulty": 1,
-    "stem": "*Hydra* (Phylum Cnidaria) can digest proteins and fats in its gastrovascular cavity, but CANNOT digest:",
-    "options": [
-      "Proteins",
-      "Lipids",
-      "Starch",
-      "Simple sugars"
-    ],
-    "correct_index": 2,
-    "explanation": "*Hydra* lacks salivary and pancreatic amylase in its gastrodermis, so it cannot hydrolyze starch. (CEE 2078 BS)."
   },
   {
     "id": 352,
@@ -8165,29 +7038,6 @@
     "explanation": "Because the efferent arteriole is narrower than the afferent arteriole, glomerular hydrostatic pressure (~55 mmHg) exceeds opposing pressures (~10 mmHg net filtration pressure). (CEE 2079 BS)."
   },
   {
-    "id": 356,
-    "subject": "Zoology",
-    "chapter": "Human Endocrinology & Nervous System",
-    "concept": "Pituitary, Thyroid & Synaptic Transmission",
-    "concept_id": 40,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "pituitary_thyroid_hormone_raises_blood",
-    "difficulty": 1,
-    "stem": "Which hormone raises blood Ca²⁺ concentration by stimulating osteoclast bone resorption and renal Ca²⁺ reabsorption?",
-    "options": [
-      "Calcitonin",
-      "Parathyroid hormone (PTH)",
-      "Thyroxine",
-      "Aldosterone"
-    ],
-    "correct_index": 1,
-    "explanation": "Parathormone (PTH) is hypercalcemic (increases blood Ca²⁺), acting antagonistically to thyroid calcitonin. (CEE 2078 BS)."
-  },
-  {
     "id": 357,
     "subject": "Zoology",
     "chapter": "Human Physiology",
@@ -8255,52 +7105,6 @@
     ],
     "correct_index": 0,
     "explanation": "Odd positions increase by +2 (2, 4, 6, 8); even positions drop by −3, −5, −7 (15 − 3 = 12, 12 − 5 = 7, 7 − 7 = 0) ⇒ 8, 0."
-  },
-  {
-    "id": 360,
-    "subject": "Zoology",
-    "chapter": "Animal Kingdom & Phyla",
-    "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
-    "concept_id": 78,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "porifera_cnidaria_oviparous_laying_mammal",
-    "difficulty": 1,
-    "stem": "Which of the following is an oviparous (egg-laying) mammal belonging to subclass Prototheria?",
-    "options": [
-      "Kangaroo (*Macropus*)",
-      "Duck-billed platypus (*Ornithorhynchus*)",
-      "Flying fox (*Pteropus*)",
-      "Blue whale (*Balaenoptera*)"
-    ],
-    "correct_index": 1,
-    "explanation": "Monotremes — platypus (*Ornithorhynchus*) and spiny anteater (*Tachyglossus*) — are egg-laying mammals with mammary glands lacking nipples. (CEE 2078 BS)."
-  },
-  {
-    "id": 361,
-    "subject": "Zoology",
-    "chapter": "Animal Kingdom & Phyla",
-    "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
-    "concept_id": 78,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "porifera_cnidaria_fishes_such_salmon",
-    "difficulty": 1,
-    "stem": "Fishes such as salmon and *Hilsa* that live in the sea and migrate up freshwater rivers to spawn are called:",
-    "options": [
-      "Catadromous",
-      "Anadromous",
-      "Potamodromous",
-      "Amphibious"
-    ],
-    "correct_index": 1,
-    "explanation": "Anadromous fishes (e.g., Salmon, *Hilsa*) migrate from sea to fresh water to breed; catadromous fishes (e.g., *Anguilla* eel) migrate from fresh water to sea. (CEE 2078 BS)."
   },
   {
     "id": 362,
@@ -8395,52 +7199,6 @@
     "explanation": "Epistasis is inter-genic (non-allelic) suppression where an epistatic gene masks a hypostatic gene at a different locus. (IOM / TU)."
   },
   {
-    "id": 366,
-    "subject": "Zoology",
-    "chapter": "Animal Kingdom & Phyla",
-    "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
-    "concept_id": 78,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "porifera_cnidaria_relationship_between_anemone",
-    "difficulty": 1,
-    "stem": "The relationship between a sea anemone (*Adamsia*) riding on a hermit crab (*Eupagurus*) shell is a classic example of:",
-    "options": [
-      "Parasitism",
-      "Protocooperation / Mutualism",
-      "Amensalism",
-      "Competition"
-    ],
-    "correct_index": 1,
-    "explanation": "Both benefit (non-obligatory protocooperation/mutualism): the anemone gets transport and food scraps, while protecting the crab with nematocysts. (CEE 2078 BS)."
-  },
-  {
-    "id": 367,
-    "subject": "Zoology",
-    "chapter": "Human Physiology",
-    "concept": "Digestion, Respiration & Renal Excretion",
-    "concept_id": 74,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "digestion_respiration_gastric_proteolytic_enzyme",
-    "difficulty": 1,
-    "stem": "Which gastric proteolytic enzyme curdles milk protein (casein → paracasein) specifically in the stomach of human infants?",
-    "options": [
-      "Pepsin",
-      "Rennin (Chymosin)",
-      "Renin",
-      "Trypsin"
-    ],
-    "correct_index": 1,
-    "explanation": "Gastric rennin (double 'n', chymosin) curdles milk casein in presence of Ca²⁺ in infants; kidney 'renin' (single 'n') regulates blood pressure. (CEE 2078 BS)."
-  },
-  {
     "id": 368,
     "subject": "MAT",
     "chapter": "Logical & Analytical Reasoning",
@@ -8487,29 +7245,6 @@
     "explanation": "Cost price = 540 / 0.90 = NPR 600. Selling price for 15% profit = 600 × 1.15 = NPR 690."
   },
   {
-    "id": 370,
-    "subject": "Botany",
-    "chapter": "Ecology & Plant Reproduction",
-    "concept": "Ecosystems, Biodiversity & Succession",
-    "concept_id": 99,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "ecosystems_biodiversity_coined_ecological_term",
-    "difficulty": 1,
-    "stem": "Who coined the ecological term 'Ecosystem' in 1935?",
-    "options": [
-      "Ernst Haeckel",
-      "A.G. Tansley",
-      "Eugene Odum",
-      "Charles Elton"
-    ],
-    "correct_index": 1,
-    "explanation": "Sir Arthur G. Tansley coined 'Ecosystem' in 1935 (while Ernst Haeckel coined 'Ecology'). (CEE 2078 BS)."
-  },
-  {
     "id": 371,
     "subject": "MAT",
     "chapter": "Quantitative Aptitude & Word Problems",
@@ -8554,29 +7289,6 @@
     ],
     "correct_index": 2,
     "explanation": "Nephrology is the medical study of the kidney; Hepatology (from Greek *hepar*) is the study of the liver."
-  },
-  {
-    "id": 373,
-    "subject": "Zoology",
-    "chapter": "Animal Kingdom & Phyla",
-    "concept": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
-    "concept_id": 78,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "porifera_cnidaria_hirudin_potent_natural",
-    "difficulty": 1,
-    "stem": "Hirudin, a potent natural blood anticoagulant, is secreted by the salivary glands of which annelid?",
-    "options": [
-      "*Pheretima* (Earthworm)",
-      "*Nereis* (Sandworm)",
-      "*Hirudinaria* (Medicinal leech)",
-      "*Ascaris*"
-    ],
-    "correct_index": 2,
-    "explanation": "Sanguivorous leeches (*Hirudinaria*) secrete hirudin, a peptide that directly inhibits thrombin to prevent host blood clotting. (CEE 2078 BS)."
   },
   {
     "id": 374,
@@ -8648,52 +7360,6 @@
     "explanation": "A cube is a 3-dimensional solid, whereas square, triangle, and circle are 2-dimensional plane figures."
   },
   {
-    "id": 377,
-    "subject": "Zoology",
-    "chapter": "Evolution & Human Immunity",
-    "concept": "Origin of Life, Human Evolution & Diseases",
-    "concept_id": 114,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "origin_life_visceral_leishmaniasis_kala",
-    "difficulty": 1,
-    "stem": "Visceral leishmaniasis (Kala-azar), caused by the flagellate protozoan *Leishmania donovani*, is transmitted by the bite of:",
-    "options": [
-      "Tsetse fly (*Glossina*)",
-      "Sandfly (*Phlebotomus*)",
-      "Female *Culex* mosquito",
-      "Housefly"
-    ],
-    "correct_index": 1,
-    "explanation": "Female sandflies (*Phlebotomus argentipes*) transmit *Leishmania donovani* (Kala-azar); tsetse flies transmit *Trypanosoma* (sleeping sickness). (CEE 2078 BS)."
-  },
-  {
-    "id": 378,
-    "subject": "Botany",
-    "chapter": "Genetics & Molecular Biology",
-    "concept": "DNA Replication & Lac Operon",
-    "concept_id": 9,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "dna_replication_synthesis_complementary_cdna",
-    "difficulty": 1,
-    "stem": "Synthesis of complementary DNA (cDNA) on an RNA template catalyzed by reverse transcriptase is called:",
-    "options": [
-      "Transcription",
-      "Translation",
-      "Reverse transcription (Teminism)",
-      "Transduction"
-    ],
-    "correct_index": 2,
-    "explanation": "Discovered by Temin and Baltimore in retroviruses, RNA-dependent DNA polymerase synthesizes DNA from RNA (reverse transcription). (CEE 2078 BS)."
-  },
-  {
     "id": 379,
     "subject": "MAT",
     "chapter": "Coding-Decoding & Direction Sense",
@@ -8715,29 +7381,6 @@
     ],
     "correct_index": 0,
     "explanation": "Comparing '256' and '637' gives 6 = sweet; comparing '256' and '358' gives 5 = red; the remaining digit in '256' is 2 = apple."
-  },
-  {
-    "id": 380,
-    "subject": "Zoology",
-    "chapter": "Human Physiology",
-    "concept": "Digestion, Respiration & Renal Excretion",
-    "concept_id": 74,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "digestion_respiration_peyer_patches_submucosa",
-    "difficulty": 1,
-    "stem": "Peyer's patches present in the submucosa of the human ileum are lymphoid aggregates rich in:",
-    "options": [
-      "Pepsinogen-secreting chief cells",
-      "B and T lymphocytes",
-      "Goblet cells",
-      "Bile salts"
-    ],
-    "correct_index": 1,
-    "explanation": "Peyer's patches are gut-associated lymphoid tissue (GALT) in the ileum that mount mucosal immune responses via lymphocytes. (CEE 2078 BS)."
   },
   {
     "id": 381,
@@ -8809,29 +7452,6 @@
     "explanation": "Combined daily work = 1/12 + 1/24 = 3/24 = 1/8 of the audit per day, so together they finish in 8 days."
   },
   {
-    "id": 384,
-    "subject": "Zoology",
-    "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
-    "concept": "Plasmodium Lifecycle & Frog Respiration",
-    "concept_id": 28,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "plasmodium_lifecycle_motile_elongated_worm",
-    "difficulty": 1,
-    "stem": "The motile, elongated worm-like zygote (ookinete) of *Plasmodium* is formed inside the:",
-    "options": [
-      "Human RBC",
-      "Human liver hepatocyte",
-      "Midgut (stomach) lumen of female *Anopheles*",
-      "Salivary gland of mosquito"
-    ],
-    "correct_index": 2,
-    "explanation": "Fertilization of micro- and macrogametes occurs in the female *Anopheles* midgut, forming a motile ookinete that penetrates the gut wall to form an oocyst. (CEE 2078 BS)."
-  },
-  {
     "id": 385,
     "subject": "Zoology",
     "chapter": "Animal Kingdom & Phyla",
@@ -8855,29 +7475,6 @@
     "explanation": "The third-stage infective filariform larva of hookworm actively penetrates bare human foot skin from soil. (Recalled CEE 2079 BS)."
   },
   {
-    "id": 386,
-    "subject": "Botany",
-    "chapter": "Ecology & Plant Reproduction",
-    "concept": "Population Ecology & Double Fertilization",
-    "concept_id": 27,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "population_ecology_transfer_pollen_grains",
-    "difficulty": 1,
-    "stem": "Transfer of pollen grains from the anther to the stigma of another flower borne on the SAME plant is termed:",
-    "options": [
-      "Autogamy",
-      "Geitonogamy",
-      "Xenogamy",
-      "Cleistogamy"
-    ],
-    "correct_index": 1,
-    "explanation": "Geitonogamy is functionally cross-pollination (involves a pollinating agent) but genetically equivalent to self-pollination. (CEE 2078 BS)."
-  },
-  {
     "id": 387,
     "subject": "Zoology",
     "chapter": "Animal Kingdom & Phyla",
@@ -8899,121 +7496,6 @@
     ],
     "correct_index": 1,
     "explanation": "Insects and terrestrial arthropods excrete uric acid (uricotelism) via blind-ending Malpighian tubules opening at the midgut-hindgut junction."
-  },
-  {
-    "id": 388,
-    "subject": "MAT",
-    "chapter": "Number & Letter Series",
-    "concept": "Alternating & Difference-of-Differences Series",
-    "concept_id": 12,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "reasoning",
-    "subtopic_tag": "alternating_difference_missing_term_sequence",
-    "difficulty": 1,
-    "stem": "Find the missing term in the sequence: 1, 1, 2, 3, 5, 8, 13, ?",
-    "options": [
-      "18",
-      "20",
-      "21",
-      "24"
-    ],
-    "correct_index": 2,
-    "explanation": "In the Fibonacci sequence, each term is the sum of the two preceding terms: 8 + 13 = 21."
-  },
-  {
-    "id": 389,
-    "subject": "Zoology",
-    "chapter": "Human Endocrinology & Nervous System",
-    "concept": "Brain, Eye, Ear & Animal Tissues",
-    "concept_id": 113,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "brain_eye_dense_regular_fibrous",
-    "difficulty": 1,
-    "stem": "Dense regular fibrous connective tissue that connects one bone to another bone across a joint is a:",
-    "options": [
-      "Tendon",
-      "Ligament",
-      "Periosteum",
-      "Cartilage"
-    ],
-    "correct_index": 1,
-    "explanation": "Ligaments (elastic + collagen fibers) join bone to bone, whereas tendons join skeletal muscle to bone. (CEE 2078 BS)."
-  },
-  {
-    "id": 390,
-    "subject": "Zoology",
-    "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
-    "concept": "Earthworm Anatomy & Frog Organ Systems",
-    "concept_id": 101,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "earthworm_anatomy_sticky_prey_catching",
-    "difficulty": 1,
-    "stem": "The sticky prey-catching tongue of an adult frog (*Rana tigrina*) is:",
-    "options": [
-      "Entire and posteriorly fixed",
-      "Bifid (bifurcated) at tip and anteriorly attached",
-      "Bifid and posteriorly attached",
-      "Non-muscular and immovable"
-    ],
-    "correct_index": 1,
-    "explanation": "Frog's tongue is attached at the anterior floor of the lower jaw and free/bifid posteriorly so it can flip out instantaneously. (CEE 2078 BS)."
-  },
-  {
-    "id": 391,
-    "subject": "Zoology",
-    "chapter": "Evolution & Human Immunity",
-    "concept": "Origin of Life, Human Evolution & Diseases",
-    "concept_id": 114,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "origin_life_according_oparin_haldane",
-    "difficulty": 1,
-    "stem": "According to the Oparin-Haldane chemical evolution hypothesis, the primitive atmosphere of early Earth was:",
-    "options": [
-      "Strongly oxidizing with abundant free O₂",
-      "Reducing (lacking free molecular O₂)",
-      "Identical to today's atmosphere",
-      "Purely nitrogen and ozone"
-    ],
-    "correct_index": 1,
-    "explanation": "Primitive Earth had a reducing atmosphere of CH₄, NH₃, H₂, and H₂O vapor with no free O₂, verified experimentally by Miller and Urey (1953). (CEE 2078 BS)."
-  },
-  {
-    "id": 392,
-    "subject": "Zoology",
-    "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
-    "concept": "Earthworm Anatomy & Frog Organ Systems",
-    "concept_id": 101,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "earthworm_anatomy_vertebra_frog_rana",
-    "difficulty": 2,
-    "stem": "The 8th vertebra of a frog (*Rana tigrina*) is anatomically:",
-    "options": [
-      "Procoelous",
-      "Amphicoelous (biconcave)",
-      "Acoelous",
-      "Opisthocoelous"
-    ],
-    "correct_index": 1,
-    "explanation": "In frog: 1st is atlas, 2nd–7th are procoelous, 8th is amphicoelous, and 9th (sacral) is acoelous/biconvex anteriorly-posteriorly. (CEE 2078 BS)."
   },
   {
     "id": 393,
@@ -9108,52 +7590,6 @@
     "explanation": "Each term follows ×2 + 1: 3×2+1 = 7, 7×2+1 = 15, 15×2+1 = 31, 31×2+1 = 63, 63×2+1 = 127."
   },
   {
-    "id": 397,
-    "subject": "Zoology",
-    "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
-    "concept": "Earthworm Anatomy & Frog Organ Systems",
-    "concept_id": 101,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "earthworm_anatomy_during_winter_hibernation",
-    "difficulty": 1,
-    "stem": "During winter hibernation (and summer aestivation), an adult frog respires exclusively through:",
-    "options": [
-      "Lungs (pulmonary)",
-      "Moist skin (cutaneous respiration)",
-      "Buccopharyngeal cavity",
-      "External gills"
-    ],
-    "correct_index": 1,
-    "explanation": "Metabolic rate drops during hibernation in damp burrows and gas exchange occurs solely across the vascularized moist skin. (CEE 2078 & IOM)."
-  },
-  {
-    "id": 398,
-    "subject": "Zoology",
-    "chapter": "Human Endocrinology & Nervous System",
-    "concept": "Brain, Eye, Ear & Animal Tissues",
-    "concept_id": 113,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "brain_eye_inner_sensory_receptor",
-    "difficulty": 2,
-    "stem": "In the human inner ear, the sensory receptor ridge inside the ampulla of semicircular canals that detects rotational acceleration (dynamic equilibrium) is the:",
-    "options": [
-      "Organ of Corti",
-      "Macula",
-      "Crista ampullaris",
-      "Tympanum"
-    ],
-    "correct_index": 2,
-    "explanation": "Crista ampullaris in semicircular canals senses rotational (dynamic) balance; maculae in utricle/saccule sense linear/static gravity, and Organ of Corti senses hearing. (CEE 2078 BS)."
-  },
-  {
     "id": 399,
     "subject": "MAT",
     "chapter": "Logical & Analytical Reasoning",
@@ -9175,29 +7611,6 @@
     ],
     "correct_index": 1,
     "explanation": "Since Doctors ⊂ Graduates ⊂ Educated, by transitivity every doctor is necessarily educated."
-  },
-  {
-    "id": 400,
-    "subject": "Zoology",
-    "chapter": "Human Physiology",
-    "concept": "Digestion, Respiration & Renal Excretion",
-    "concept_id": 74,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "direct_fact",
-    "subtopic_tag": "digestion_respiration_organ_soluble_vitamin",
-    "difficulty": 1,
-    "stem": "In which human organ are fat-soluble Vitamin A synthesis (from β-carotene) and first-pass drug metabolism/detoxification carried out?",
-    "options": [
-      "Pancreas",
-      "Spleen",
-      "Kidney",
-      "Liver"
-    ],
-    "correct_index": 3,
-    "explanation": "Hepatocytes in the liver convert β-carotene into Vitamin A and metabolize xenobiotics/drugs via cytochrome P450 enzymes. (CEE 2078 BS)."
   },
   {
     "id": 401,
@@ -9957,29 +8370,6 @@
     ],
     "correct_index": 1,
     "explanation": "For small thermal expansions of an isotropic solid, β = 2α and γ = 3α, so α : β : γ = 1 : 2 : 3. (MOE 2075 BS)"
-  },
-  {
-    "id": 434,
-    "subject": "Physics",
-    "chapter": "Mechanics & Gravitation",
-    "concept": "Projectile Motion & Range",
-    "concept_id": 15,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "conceptual",
-    "subtopic_tag": "horizontal_projectile_aeroplane",
-    "difficulty": 1,
-    "stem": "An aeroplane flying horizontally with constant velocity at high altitude releases a food packet (neglecting air drag). Before hitting the ground, the packet remains:",
-    "options": [
-      "Directly vertically below the aeroplane",
-      "Behind the aeroplane",
-      "Ahead of the aeroplane",
-      "Stationary at the release point"
-    ],
-    "correct_index": 0,
-    "explanation": "Both the aeroplane and the released packet share the exact same constant horizontal velocity u_x, so horizontal displacement x = u_x t matches at every instant. (MEC CEE 2078 BS)"
   },
   {
     "id": 435,
@@ -11592,29 +9982,6 @@
     "explanation": "Fats are poorer in oxygen relative to carbon and hydrogen than carbohydrates, so complete β-oxidation demands more O₂ than CO₂ released (RQ ≈ 0.7). (MEC CEE 2077 BS)"
   },
   {
-    "id": 505,
-    "subject": "Chemistry",
-    "chapter": "Chemical Equilibrium & Kinetics",
-    "concept": "First-Order Half-Life & Arrhenius",
-    "concept_id": 6,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "conceptual",
-    "subtopic_tag": "surface_area_combustion_kinetics",
-    "difficulty": 1,
-    "stem": "Why does finely powdered coal dust burn explosively whereas a solid lump of coal of the same mass burns slowly?",
-    "options": [
-      "Coal dust has a lower molar enthalpy",
-      "Coal dust has a much larger exposed surface area",
-      "Coal dust has a higher ignition temperature",
-      "Coal dust changes reaction stoichiometry"
-    ],
-    "correct_index": 1,
-    "explanation": "Heterogeneous combustion rate increases dramatically with total exposed surface area per unit mass. (MEC CEE 2078 BS)"
-  },
-  {
     "id": 506,
     "subject": "Chemistry",
     "chapter": "Electrochemistry & Solutions",
@@ -12903,29 +11270,6 @@
     "explanation": "Zinc, Iron, and Mercury are all metallic elements, whereas Iodine is a lustrous non-metal (halogen). (MEC CEE 2082 BS)"
   },
   {
-    "id": 562,
-    "subject": "MAT",
-    "chapter": "Quantitative Aptitude & Word Problems",
-    "concept": "Percentages, Profit-Loss, Time & Work",
-    "concept_id": 102,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "reasoning",
-    "subtopic_tag": "successive_percentage_discounts",
-    "difficulty": 1,
-    "stem": "Two successive discounts of 20% and 10% on a medical textbook are equivalent to a single net discount of:",
-    "options": [
-      "30%",
-      "28%",
-      "25%",
-      "22%"
-    ],
-    "correct_index": 1,
-    "explanation": "Net single discount = a + b − (a × b)/100 = 20 + 10 − (20 × 10)/100 = 30 − 2 = 28%. (MEC CEE 2078 BS)"
-  },
-  {
     "id": 563,
     "subject": "Zoology",
     "chapter": "Human Physiology",
@@ -13409,29 +11753,6 @@
     "explanation": "After implantation, placental syncytiotrophoblast secretes hCG, preventing luteolysis so corpus luteum continues producing progesterone during the first trimester. (MEC CEE 2082 BS)"
   },
   {
-    "id": 584,
-    "subject": "Zoology",
-    "chapter": "Type Studies (Plasmodium, Frog, Earthworm)",
-    "concept": "Earthworm Anatomy & Frog Organ Systems",
-    "concept_id": 101,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "conceptual",
-    "subtopic_tag": "chloragogen_cells_vertebrate_liver",
-    "difficulty": 1,
-    "stem": "Chloragogen cells (yellow cells) surrounding the intestine and dorsal vessel of earthworm (*Pheretima posthuma*) are functionally analogous to which vertebrate organ?",
-    "options": [
-      "Spleen",
-      "Liver",
-      "Pancreas",
-      "Lung"
-    ],
-    "correct_index": 1,
-    "explanation": "Chloragogen cells store glycogen/fat and carry out deamination of amino acids and urea synthesis, paralleling the metabolic functions of the vertebrate liver. (MEC CEE 2078 BS)"
-  },
-  {
     "id": 585,
     "subject": "MAT",
     "chapter": "Coding-Decoding & Direction Sense",
@@ -13706,29 +12027,6 @@
     ],
     "correct_index": 1,
     "explanation": "On a standard die, opposite faces sum to 7. Since 2 is on top, the bottom face directly opposite it is 7 − 2 = 5. (MEC CEE 2077 BS)"
-  },
-  {
-    "id": 597,
-    "subject": "MAT",
-    "chapter": "Coding-Decoding & Direction Sense",
-    "concept": "Letter Shift Coding & Direction Displacement",
-    "concept_id": 30,
-    "paper_code": "MEC-CEE-2078",
-    "exam_board": "MEC_CEE",
-    "exam_year_bs": 2078,
-    "source_type": "memory_based",
-    "question_style": "reasoning",
-    "subtopic_tag": "reverse_alphabet_sum_coding",
-    "difficulty": 2,
-    "stem": "In a reverse-alphabet code where A = 26, B = 25, ..., Z = 1, what is the sum of the letter values of the word HEART?",
-    "options": [
-      "65",
-      "72",
-      "83",
-      "52"
-    ],
-    "correct_index": 2,
-    "explanation": "Forward positions: H(8), E(5), A(1), R(18), T(20) sum to 52. In reverse (27 − pos) for 5 letters: Sum = 5 × 27 − 52 = 135 − 52 = 83. (MEC CEE 2078 BS)"
   },
   {
     "id": 598,
