@@ -1,13 +1,15 @@
 {
-  "name": "CEE Prep Nepal — High-Yield Predictor & Mock Simulator",
+  "name": "CEE Prep Nepal — MEC CEE Past Papers, Mock Tests & High-Yield Predictor",
   "short_name": "CEE Prep",
-  "start_url": ".",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#F8FAFC",
   "theme_color": "#0F766E",
-  "description": "Nepal MEC CEE past-paper analytics, predicted mock tests, and Personal ROI Study Radar.",
+  "description": "Free Nepal MEC CEE exam prep with 680+ verified MCQs across 15 past papers (2077–2082 BS, IOM, BPKIHS, KU, MOE), realistic -0.25 mock simulator, and Personal ROI Study Radar.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
+  "categories": ["education", "medical"],
   "icons": [
     {
       "src": "icons/Icon-192.png",
