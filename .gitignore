@@ -24,3 +24,6 @@ venv/
 .env
 .env.local
 supabase/.temp/
+
+# Local AI agent skills (keep repo & Cloudflare Pages builds fast)
+.agents/

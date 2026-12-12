@@ -44,23 +44,39 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isDesktop = constraints.maxWidth >= 840;
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        final accent = isDark ? AppColors.primaryDark : AppColors.primary;
 
         return Scaffold(
           appBar: AppBar(
             title: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(6),
+                  width: 28,
+                  height: 28,
                   decoration: BoxDecoration(
-                    color: AppColors.primarySoft,
-                    borderRadius: BorderRadius.circular(8),
+                    color: accent,
+                    borderRadius: BorderRadius.circular(7),
                   ),
-                  child: const Icon(Icons.biotech_rounded, color: AppColors.primary, size: 20),
+                  alignment: Alignment.center,
+                  child: Text(
+                    '+',
+                    style: TextStyle(
+                      color: isDark ? AppColors.darkCanvas : Colors.white,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 17,
+                      height: 1,
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 10),
                 const Text(
                   'CEE Prep Nepal',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15.5,
+                    letterSpacing: -0.2,
+                  ),
                 ),
               ],
             ),
@@ -68,24 +84,21 @@ class _HomeShellState extends ConsumerState<HomeShell> {
               if (isDesktop)
                 TextButton.icon(
                   onPressed: () => showFeedbackDialog(context),
-                  icon: const Icon(Icons.feedback_outlined, size: 18),
+                  icon: const Icon(Icons.chat_bubble_outline_rounded, size: 16),
                   label: const Text('Feedback'),
                 )
               else
                 IconButton(
-                  tooltip: 'Send Feedback',
+                  tooltip: 'Send feedback',
                   onPressed: () => showFeedbackDialog(context),
-                  icon: const Icon(Icons.feedback_outlined),
+                  icon: const Icon(Icons.chat_bubble_outline_rounded, size: 20),
                 ),
               IconButton(
-                tooltip: ref.watch(themeModeProvider) == ThemeMode.dark
-                    ? 'Switch to Light Mode'
-                    : 'Switch to Dark Mode',
+                tooltip: isDark ? 'Switch to light mode' : 'Switch to dark mode',
                 onPressed: () => ref.read(themeModeProvider.notifier).toggle(),
                 icon: Icon(
-                  ref.watch(themeModeProvider) == ThemeMode.dark
-                      ? Icons.light_mode_outlined
-                      : Icons.dark_mode_outlined,
+                  isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+                  size: 20,
                 ),
               ),
               if (AppConfig.isSupabaseConfigured)
@@ -98,10 +111,10 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                       padding: const EdgeInsets.only(right: 12),
                       child: user != null
                           ? ActionChip(
-                              avatar: const Icon(
+                              avatar: Icon(
                                 Icons.cloud_done_outlined,
-                                size: 16,
-                                color: AppColors.primary,
+                                size: 15,
+                                color: accent,
                               ),
                               label: Text(
                                 (user.email ?? 'Account').split('@').first,
@@ -112,7 +125,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                           : TextButton.icon(
                               onPressed: () => showAuthDialog(context),
                               icon: const Icon(Icons.person_outline_rounded, size: 18),
-                              label: const Text('Sign In'),
+                              label: const Text('Sign in'),
                             ),
                     );
                   },
@@ -121,27 +134,27 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                 Padding(
                   padding: const EdgeInsets.only(right: 16),
                   child: Tooltip(
-                    message: 'Running with local sample MEC CEE data. Add Supabase keys to sync.',
+                    message: 'Local sample MEC CEE data active.',
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: AppColors.primarySoft.withValues(alpha: 0.6),
-                        borderRadius: BorderRadius.circular(20),
+                        color: isDark
+                            ? AppColors.primaryDark.withValues(alpha: 0.14)
+                            : AppColors.primarySoft,
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(
+                          color: isDark
+                              ? AppColors.primaryDark.withValues(alpha: 0.35)
+                              : AppColors.primaryBorder,
+                        ),
                       ),
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.bolt, size: 14, color: AppColors.primary),
-                          SizedBox(width: 4),
-                          Text(
-                            'Demo Mode',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        ],
+                      child: Text(
+                        'Demo',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: accent,
+                        ),
                       ),
                     ),
                   ),
@@ -154,36 +167,36 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                 NavigationRail(
                   selectedIndex: _tabIndex,
                   onDestinationSelected: _goToTab,
-                  extended: constraints.maxWidth >= 1120,
+                  extended: constraints.maxWidth >= 1140,
                   backgroundColor: Theme.of(context).colorScheme.surface,
-                  indicatorColor: Theme.of(context).brightness == Brightness.dark
-                      ? AppColors.primaryDark.withValues(alpha: 0.22)
+                  indicatorColor: isDark
+                      ? AppColors.primaryDark.withValues(alpha: 0.16)
                       : AppColors.primarySoft,
-                  destinations: const [
+                  destinations: [
                     NavigationRailDestination(
-                      icon: Icon(Icons.home_outlined),
-                      selectedIcon: Icon(Icons.home_rounded, color: AppColors.primary),
-                      label: Text('Home & Mocks'),
+                      icon: const Icon(Icons.home_outlined, size: 20),
+                      selectedIcon: Icon(Icons.home_rounded, size: 20, color: accent),
+                      label: const Text('Workspace'),
                     ),
                     NavigationRailDestination(
-                      icon: Icon(Icons.bar_chart_outlined),
-                      selectedIcon: Icon(Icons.bar_chart, color: AppColors.primary),
-                      label: Text('High-Yield Analytics'),
+                      icon: const Icon(Icons.bar_chart_outlined, size: 20),
+                      selectedIcon: Icon(Icons.bar_chart_rounded, size: 20, color: accent),
+                      label: const Text('High-Yield'),
                     ),
                     NavigationRailDestination(
-                      icon: Icon(Icons.radar_outlined),
-                      selectedIcon: Icon(Icons.radar, color: AppColors.primary),
-                      label: Text('Personal ROI Radar'),
+                      icon: const Icon(Icons.radar_outlined, size: 20),
+                      selectedIcon: Icon(Icons.radar_rounded, size: 20, color: accent),
+                      label: const Text('ROI Radar'),
                     ),
                     NavigationRailDestination(
-                      icon: Icon(Icons.history_edu_outlined),
-                      selectedIcon: Icon(Icons.history_edu, color: AppColors.primary),
-                      label: Text('Review & History'),
+                      icon: const Icon(Icons.history_edu_outlined, size: 20),
+                      selectedIcon: Icon(Icons.history_edu_rounded, size: 20, color: accent),
+                      label: const Text('Mistake Bank'),
                     ),
                     NavigationRailDestination(
-                      icon: Icon(Icons.menu_book_outlined),
-                      selectedIcon: Icon(Icons.menu_book, color: AppColors.primary),
-                      label: Text('Past Year Questions'),
+                      icon: const Icon(Icons.menu_book_outlined, size: 20),
+                      selectedIcon: Icon(Icons.menu_book_rounded, size: 20, color: accent),
+                      label: const Text('Past Papers'),
                     ),
                   ],
                 ),
@@ -192,9 +205,9 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                 child: Align(
                   alignment: Alignment.topCenter,
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1080),
+                    constraints: const BoxConstraints(maxWidth: 1020),
                     child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 200),
+                      duration: const Duration(milliseconds: 160),
                       child: KeyedSubtree(
                         key: ValueKey(_tabIndex),
                         child: pages[_tabIndex],
@@ -211,34 +224,34 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                   selectedIndex: _tabIndex,
                   onDestinationSelected: _goToTab,
                   backgroundColor: Theme.of(context).colorScheme.surface,
-                  indicatorColor: Theme.of(context).brightness == Brightness.dark
-                      ? AppColors.primaryDark.withValues(alpha: 0.22)
+                  indicatorColor: isDark
+                      ? AppColors.primaryDark.withValues(alpha: 0.16)
                       : AppColors.primarySoft,
-                  destinations: const [
+                  destinations: [
                     NavigationDestination(
-                      icon: Icon(Icons.home_outlined),
-                      selectedIcon: Icon(Icons.home_rounded, color: AppColors.primary),
+                      icon: const Icon(Icons.home_outlined),
+                      selectedIcon: Icon(Icons.home_rounded, color: accent),
                       label: 'Home',
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.bar_chart_outlined),
-                      selectedIcon: Icon(Icons.bar_chart, color: AppColors.primary),
-                      label: 'Analytics',
+                      icon: const Icon(Icons.bar_chart_outlined),
+                      selectedIcon: Icon(Icons.bar_chart_rounded, color: accent),
+                      label: 'High-Yield',
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.radar_outlined),
-                      selectedIcon: Icon(Icons.radar, color: AppColors.primary),
-                      label: 'ROI Radar',
+                      icon: const Icon(Icons.radar_outlined),
+                      selectedIcon: Icon(Icons.radar_rounded, color: accent),
+                      label: 'ROI',
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.history_edu_outlined),
-                      selectedIcon: Icon(Icons.history_edu, color: AppColors.primary),
+                      icon: const Icon(Icons.history_edu_outlined),
+                      selectedIcon: Icon(Icons.history_edu_rounded, color: accent),
                       label: 'Review',
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.menu_book_outlined),
-                      selectedIcon: Icon(Icons.menu_book, color: AppColors.primary),
-                      label: 'Past Qs',
+                      icon: const Icon(Icons.menu_book_outlined),
+                      selectedIcon: Icon(Icons.menu_book_rounded, color: accent),
+                      label: 'Papers',
                     ),
                   ],
                 ),
@@ -282,246 +295,119 @@ class _PracticeHubViewState extends ConsumerState<_PracticeHubView> {
     final totalBankCount = allQsAsync.valueOrNull?.length ?? 680;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final muted = isDark ? AppColors.darkMuted : AppColors.muted;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
+      padding: const EdgeInsets.fromLTRB(24, 28, 24, 48),
       children: [
-        // 1. Clean, Modern Hero Command Card
+        // 1. Flat Editorial Workspace Header (No heavy gradient box)
         LayoutBuilder(
           builder: (context, constraints) {
-            final wide = constraints.maxWidth >= 720;
-            return Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: isDark
-                      ? [const Color(0xFF0F766E), const Color(0xFF0D4F4A)]
-                      : [const Color(0xFF0F766E), const Color(0xFF134E4A)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+            final wide = constraints.maxWidth >= 700;
+            final headingBlock = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'MEC CEE Mock Exams & Past Papers',
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    fontSize: wide ? 28 : 23,
+                  ),
                 ),
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.primary.withValues(alpha: isDark ? 0.25 : 0.18),
-                    blurRadius: 24,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-              ),
-              padding: EdgeInsets.all(wide ? 28 : 20),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                const SizedBox(height: 6),
+                Text(
+                  '$totalBankCount verified MCQs across 15 papers (2073–2082 BS)  •  +1 / -0.25 marking',
+                  style: theme.textTheme.bodyMedium?.copyWith(color: muted),
+                ),
+              ],
+            );
+
+            final actions = Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                FilledButton.icon(
+                  onPressed: () => context.push('/exam/1'),
+                  icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                  label: const Text('Start 15-min diagnostic'),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () => showCustomMockBuilder(context),
+                  icon: const Icon(Icons.tune_rounded, size: 17),
+                  label: const Text('Build custom mock'),
+                ),
+              ],
+            );
+
+            if (wide) {
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Expanded(
-                    flex: 3,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.16),
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                          child: Text(
-                            'MEC CEE • $totalBankCount+ Verified MCQs • -0.25 Negative Marking',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 14),
-                        const Text(
-                          'Crack MEC CEE with Data, Not Guesswork',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 25,
-                            fontWeight: FontWeight.w800,
-                            height: 1.2,
-                            letterSpacing: -0.5,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Timed exam mocks, 15 past papers (2073–2082 BS), and a Personal ROI Radar that pinpoints your highest-impact weak chapters.',
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.88),
-                            fontSize: 14,
-                            height: 1.45,
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        Wrap(
-                          spacing: 10,
-                          runSpacing: 10,
-                          children: [
-                            FilledButton.icon(
-                              style: FilledButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                foregroundColor: AppColors.primary,
-                                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
-                              ),
-                              onPressed: () => context.push('/exam/1'),
-                              icon: const Icon(Icons.play_arrow_rounded, size: 20),
-                              label: const Text('Start 15-Min Diagnostic'),
-                            ),
-                            OutlinedButton.icon(
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: Colors.white,
-                                side: BorderSide(color: Colors.white.withValues(alpha: 0.45)),
-                                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
-                              ),
-                              onPressed: () => showCustomMockBuilder(context),
-                              icon: const Icon(Icons.tune_rounded, size: 18),
-                              label: const Text('Build Custom Mock'),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (wide) ...[
-                    const SizedBox(width: 24),
-                    Expanded(
-                      flex: 2,
-                      child: Container(
-                        padding: const EdgeInsets.all(18),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.11),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'MEC CEE Exam Blueprint',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 13.5,
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            const _BlueprintRow(label: 'Physics', marks: '50 Qs'),
-                            const _BlueprintRow(label: 'Chemistry', marks: '50 Qs'),
-                            const _BlueprintRow(label: 'Botany', marks: '40 Qs'),
-                            const _BlueprintRow(label: 'Zoology', marks: '40 Qs'),
-                            const _BlueprintRow(label: 'MAT (Mental Agility)', marks: '20 Qs'),
-                            Divider(color: Colors.white.withValues(alpha: 0.2), height: 18),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  '3 Hours • +1 / -0.25',
-                                  style: TextStyle(
-                                    color: Colors.white.withValues(alpha: 0.85),
-                                    fontSize: 12,
-                                  ),
-                                ),
-                                const Text(
-                                  '200 Marks',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 12.5,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
+                  Expanded(child: headingBlock),
+                  const SizedBox(width: 24),
+                  actions,
                 ],
-              ),
+              );
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                headingBlock,
+                const SizedBox(height: 16),
+                actions,
+              ],
             );
           },
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 22),
 
-        // 2. Quick Access & Progress Strip (4 tiles on desktop, 2x2 on mobile)
-        LayoutBuilder(
-          builder: (context, c) {
-            final cols = c.maxWidth >= 760 ? 4 : 2;
-            final tiles = [
-              _QuickStatTile(
-                icon: Icons.radar_rounded,
-                label: 'Questions Practiced',
-                value: '$attemptedTotal',
-                subtitle: attemptedTotal == 0 ? 'Take a drill to calibrate' : 'Open ROI Radar',
-                accent: AppColors.primary,
-                onTap: widget.onOpenRoi,
-              ),
-              _QuickStatTile(
-                icon: Icons.local_fire_department_rounded,
-                label: 'Overdue High-Yield',
-                value: '$overdueCount',
-                subtitle: 'Due in next CEE cycle',
-                accent: AppColors.warning,
-                onTap: widget.onOpenAnalytics,
-              ),
-              _QuickStatTile(
-                icon: Icons.menu_book_rounded,
-                label: 'Past Year Papers',
-                value: '15 Papers',
-                subtitle: '2073–2082 BS archive',
-                accent: const Color(0xFF0284C7),
-                onTap: widget.onOpenPastPapers,
-              ),
-              _QuickStatTile(
-                icon: Icons.history_edu_rounded,
-                label: 'Mistake Bank',
-                value: 'Review',
-                subtitle: 'Bookmarks & past scores',
-                accent: const Color(0xFF7C3AED),
-                onTap: widget.onOpenHistory,
-              ),
-            ];
-
-            return GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: tiles.length,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: cols,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                mainAxisExtent: 102,
-              ),
-              itemBuilder: (_, i) => tiles[i],
-            );
-          },
+        // 2. Inline Metric Rail (Single bordered strip with hairline dividers)
+        _InlineMetricRail(
+          items: [
+            _MetricCellData(
+              label: 'Practiced',
+              value: '$attemptedTotal / $totalBankCount',
+              actionHint: 'ROI Radar',
+              onTap: widget.onOpenRoi,
+            ),
+            _MetricCellData(
+              label: 'Overdue topics',
+              value: '$overdueCount',
+              actionHint: 'High-yield',
+              highlight: overdueCount > 0,
+              onTap: widget.onOpenAnalytics,
+            ),
+            _MetricCellData(
+              label: 'Past archive',
+              value: '15 papers',
+              actionHint: '2073–2082 BS',
+              onTap: widget.onOpenPastPapers,
+            ),
+            _MetricCellData(
+              label: 'Mistake bank',
+              value: 'Review',
+              actionHint: 'Saved & wrong',
+              onTap: widget.onOpenHistory,
+            ),
+          ],
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 32),
 
-        // 3. Practice & Mock Sets (Above the fold, filterable, 2-col on desktop)
+        // 3. Practice & Mock Sets (Clean Hairline List Table)
         Wrap(
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: 12,
-          runSpacing: 8,
+          runSpacing: 10,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Practice & Mock Sets', style: theme.textTheme.titleLarge),
-                Text(
-                  'Timed simulation with -0.25 marking or untimed Study Mode with instant solutions',
-                  style: theme.textTheme.bodySmall,
-                ),
-              ],
-            ),
+            Text('Practice & Mock Sets', style: theme.textTheme.titleLarge),
             Wrap(
               spacing: 6,
+              runSpacing: 6,
               children: [
                 for (final item in const [
                   ('all', 'All'),
-                  ('past_paper', 'Past Papers'),
-                  ('predicted_mock', 'AI-Predicted'),
+                  ('past_paper', 'Past papers'),
+                  ('predicted_mock', 'AI-predicted'),
                   ('high_yield_drill', 'Drills'),
                 ])
                   ChoiceChip(
@@ -533,7 +419,7 @@ class _PracticeHubViewState extends ConsumerState<_PracticeHubView> {
             ),
           ],
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         setsAsync.when(
           loading: () => const Padding(
             padding: EdgeInsets.all(32),
@@ -553,338 +439,333 @@ class _PracticeHubViewState extends ConsumerState<_PracticeHubView> {
               return Card(
                 child: Padding(
                   padding: const EdgeInsets.all(20),
-                  child: Text('No mock sets match this filter yet.', style: theme.textTheme.bodySmall),
+                  child: Text('No exam sets in this category yet.', style: theme.textTheme.bodySmall),
                 ),
               );
             }
-            return LayoutBuilder(
-              builder: (context, c) {
-                final twoCol = c.maxWidth >= 720;
-                if (!twoCol) {
-                  return Column(
-                    children: filtered
-                        .map((s) => Padding(
-                              padding: const EdgeInsets.only(bottom: 12),
-                              child: _ExamSetCard(examSet: s),
-                            ))
-                        .toList(),
-                  );
-                }
-                return Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: filtered
-                      .map((s) => SizedBox(
-                            width: (c.maxWidth - 12) / 2,
-                            child: _ExamSetCard(examSet: s),
-                          ))
-                      .toList(),
-                );
-              },
+            return Card(
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                children: [
+                  for (var i = 0; i < filtered.length; i++) ...[
+                    _ExamSetRow(examSet: filtered[i]),
+                    if (i < filtered.length - 1)
+                      Divider(height: 1, thickness: 1, color: theme.dividerColor),
+                  ],
+                ],
+              ),
             );
           },
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 32),
 
-        // 4. Compact Subject Mastery Grid (Topics open in a clean modal sheet!)
+        // 4. Subject Progress Matrix (Unified Monochrome Icons, Equal Edges)
         Row(
           children: [
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Master by Subject', style: theme.textTheme.titleLarge),
-                  Text(
-                    'Jump straight into a subject drill or open chapter-wise topics',
-                    style: theme.textTheme.bodySmall,
-                  ),
-                ],
-              ),
+              child: Text('Subjects & Topics', style: theme.textTheme.titleLarge),
             ),
             TextButton.icon(
               onPressed: () => showCustomMockBuilder(context),
               icon: const Icon(Icons.tune_rounded, size: 16),
-              label: const Text('Multi-Subject Mix'),
+              label: const Text('Multi-subject mix'),
             ),
           ],
         ),
         const SizedBox(height: 12),
-        const _SubjectMasteryGrid(),
-        const SizedBox(height: 28),
+        const _SubjectMatrixCard(),
+        const SizedBox(height: 32),
 
-        // 5. Community & Feedback Banner (Web3Forms)
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: LayoutBuilder(
-              builder: (context, c) {
-                final row = c.maxWidth >= 600;
-                final info = Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: AppColors.primarySoft,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Icon(
-                        Icons.chat_bubble_outline_rounded,
-                        color: AppColors.primary,
-                        size: 24,
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Help Make CEE Prep Nepal Better',
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            'Spotted a wrong answer key, missing past paper, or have a feature idea? Send feedback directly to the creator.',
-                            style: theme.textTheme.bodySmall,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                );
-                final btn = FilledButton.icon(
-                  onPressed: () => showFeedbackDialog(context),
-                  icon: const Icon(Icons.feedback_outlined, size: 18),
-                  label: const Text('Send Feedback'),
-                );
-
-                if (row) {
-                  return Row(
-                    children: [
-                      Expanded(child: info),
-                      const SizedBox(width: 16),
-                      btn,
-                    ],
-                  );
-                }
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    info,
-                    const SizedBox(height: 14),
-                    btn,
-                  ],
-                );
-              },
+        // 5. Quiet Hairline Footer Strip
+        Divider(height: 1, color: theme.dividerColor),
+        const SizedBox(height: 16),
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 16,
+          runSpacing: 10,
+          children: [
+            Text(
+              'MEC CEE 200-mark blueprint: Physics 50 · Chemistry 50 · Botany 40 · Zoology 40 · MAT 20',
+              style: theme.textTheme.bodySmall,
             ),
-          ),
+            TextButton.icon(
+              onPressed: () => showFeedbackDialog(context),
+              icon: const Icon(Icons.chat_bubble_outline_rounded, size: 15),
+              label: const Text('Send feedback'),
+            ),
+          ],
         ),
       ],
     );
   }
 }
 
-class _BlueprintRow extends StatelessWidget {
-  final String label;
-  final String marks;
-
-  const _BlueprintRow({required this.label, required this.marks});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            label,
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 12.5),
-          ),
-          Text(
-            marks,
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w700,
-              fontSize: 12.5,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _QuickStatTile extends StatelessWidget {
-  final IconData icon;
+class _MetricCellData {
   final String label;
   final String value;
-  final String subtitle;
-  final Color accent;
+  final String actionHint;
+  final bool highlight;
   final VoidCallback onTap;
 
-  const _QuickStatTile({
-    required this.icon,
+  const _MetricCellData({
     required this.label,
     required this.value,
-    required this.subtitle,
-    required this.accent,
+    required this.actionHint,
+    this.highlight = false,
     required this.onTap,
   });
+}
+
+class _InlineMetricRail extends StatelessWidget {
+  final List<_MetricCellData> items;
+
+  const _InlineMetricRail({required this.items});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+    final isDark = theme.brightness == Brightness.dark;
+    final accent = isDark ? AppColors.primaryDark : AppColors.primary;
+
+    Widget buildCell(_MetricCellData item) {
+      return InkWell(
+        onTap: item.onTap,
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: accent.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Icon(icon, color: accent, size: 17),
-                  ),
-                  const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      label,
+                      item.label,
                       style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                  Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 14,
+                    color: isDark ? AppColors.darkMuted : AppColors.muted,
+                  ),
                 ],
               ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: [
-                  Text(
-                    value,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                      color: theme.colorScheme.onSurface,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      subtitle,
-                      style: const TextStyle(fontSize: 11, color: AppColors.muted),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
+              const SizedBox(height: 6),
+              Text(
+                item.value,
+                style: AppColors.mono(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: item.highlight
+                      ? AppColors.warning
+                      : theme.colorScheme.onSurface,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                item.actionHint,
+                style: TextStyle(fontSize: 11.5, color: accent, fontWeight: FontWeight.w500),
+                overflow: TextOverflow.ellipsis,
               ),
             ],
           ),
         ),
+      );
+    }
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          if (constraints.maxWidth >= 680) {
+            return IntrinsicHeight(
+              child: Row(
+                children: [
+                  for (var i = 0; i < items.length; i++) ...[
+                    Expanded(child: buildCell(items[i])),
+                    if (i < items.length - 1)
+                      VerticalDivider(width: 1, thickness: 1, color: theme.dividerColor),
+                  ],
+                ],
+              ),
+            );
+          }
+
+          return Column(
+            children: [
+              IntrinsicHeight(
+                child: Row(
+                  children: [
+                    Expanded(child: buildCell(items[0])),
+                    VerticalDivider(width: 1, thickness: 1, color: theme.dividerColor),
+                    Expanded(child: buildCell(items[1])),
+                  ],
+                ),
+              ),
+              Divider(height: 1, thickness: 1, color: theme.dividerColor),
+              IntrinsicHeight(
+                child: Row(
+                  children: [
+                    Expanded(child: buildCell(items[2])),
+                    VerticalDivider(width: 1, thickness: 1, color: theme.dividerColor),
+                    Expanded(child: buildCell(items[3])),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 }
 
-class _ExamSetCard extends StatelessWidget {
+class _ExamSetRow extends StatelessWidget {
   final ExamSet examSet;
 
-  const _ExamSetCard({required this.examSet});
+  const _ExamSetRow({required this.examSet});
 
   @override
   Widget build(BuildContext context) {
-    final (badgeLabel, badgeBg, badgeFg) = switch (examSet.setType) {
-      'past_paper' => ('Past Paper', const Color(0xFFE0F2FE), const Color(0xFF0369A1)),
-      'predicted_mock' => ('AI-Predicted', AppColors.warningSoft, AppColors.warning),
-      _ => ('High-Yield Drill', AppColors.primarySoft, AppColors.primary),
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final tagLabel = switch (examSet.setType) {
+      'past_paper' => 'Past paper',
+      'predicted_mock' => 'AI-predicted',
+      _ => 'Drill',
     };
+    final tagBg = isDark ? AppColors.darkCanvas : AppColors.canvas;
+    final tagFg = examSet.setType == 'predicted_mock'
+        ? AppColors.warning
+        : (isDark ? AppColors.darkMuted : AppColors.inkSecondary);
 
-    return Card(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: () => context.push('/exam/${examSet.id}'),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: badgeBg,
-                      borderRadius: BorderRadius.circular(6),
+    return InkWell(
+      onTap: () => context.push('/exam/${examSet.id}'),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final compact = c.maxWidth < 600;
+            final meta = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      examSet.title,
+                      style: theme.textTheme.titleMedium?.copyWith(fontSize: 15),
                     ),
-                    child: Text(
-                      badgeLabel,
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: badgeFg),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: tagBg,
+                        borderRadius: BorderRadius.circular(5),
+                        border: Border.all(color: theme.dividerColor),
+                      ),
+                      child: Text(
+                        tagLabel,
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: tagFg),
+                      ),
                     ),
+                  ],
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  examSet.description,
+                  style: theme.textTheme.bodySmall,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            );
+
+            final controls = Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '${examSet.questionCount} Qs · ${examSet.durationMinutes}m',
+                  style: AppColors.mono(
+                    fontSize: 12,
+                    color: isDark ? AppColors.darkMuted : AppColors.muted,
                   ),
-                  const Spacer(),
-                  Text(
-                    '${examSet.questionCount} Qs • ${examSet.durationMinutes} min',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.muted,
-                    ),
+                ),
+                const SizedBox(width: 14),
+                OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  onPressed: () => context.push('/exam/${examSet.id}?mode=study'),
+                  child: const Text('Study'),
+                ),
+                const SizedBox(width: 8),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  onPressed: () => context.push('/exam/${examSet.id}'),
+                  child: const Text('Start exam'),
+                ),
+              ],
+            );
+
+            if (compact) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  meta,
+                  const SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '${examSet.questionCount} Qs · ${examSet.durationMinutes}m',
+                        style: AppColors.mono(
+                          fontSize: 12,
+                          color: isDark ? AppColors.darkMuted : AppColors.muted,
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                            onPressed: () => context.push('/exam/${examSet.id}?mode=study'),
+                            child: const Text('Study'),
+                          ),
+                          const SizedBox(width: 8),
+                          FilledButton(
+                            style: FilledButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                            onPressed: () => context.push('/exam/${examSet.id}'),
+                            child: const Text('Start exam'),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ],
-              ),
-              const SizedBox(height: 10),
-              Text(
-                examSet.title,
-                style: Theme.of(context).textTheme.titleMedium,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                examSet.description,
-                style: Theme.of(context).textTheme.bodySmall,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 14),
-              Row(
-                children: [
-                  Text(
-                    '-${examSet.negativeMark} neg',
-                    style: const TextStyle(fontSize: 11.5, color: AppColors.muted),
-                  ),
-                  const Spacer(),
-                  OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      visualDensity: VisualDensity.compact,
-                    ),
-                    onPressed: () => context.push('/exam/${examSet.id}?mode=study'),
-                    child: const Text('Study'),
-                  ),
-                  const SizedBox(width: 8),
-                  FilledButton.icon(
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                      visualDensity: VisualDensity.compact,
-                    ),
-                    onPressed: () => context.push('/exam/${examSet.id}'),
-                    icon: const Icon(Icons.play_arrow_rounded, size: 16),
-                    label: const Text('Start'),
-                  ),
-                ],
-              ),
-            ],
-          ),
+              );
+            }
+
+            return Row(
+              children: [
+                Expanded(child: meta),
+                const SizedBox(width: 16),
+                controls,
+              ],
+            );
+          },
         ),
       ),
     );
@@ -895,20 +776,19 @@ class _SubjectInfo {
   final String name;
   final int ceeMarks;
   final IconData icon;
-  final Color color;
 
-  const _SubjectInfo(this.name, this.ceeMarks, this.icon, this.color);
+  const _SubjectInfo(this.name, this.ceeMarks, this.icon);
 }
 
-class _SubjectMasteryGrid extends ConsumerWidget {
-  const _SubjectMasteryGrid();
+class _SubjectMatrixCard extends ConsumerWidget {
+  const _SubjectMatrixCard();
 
   static const _subjects = [
-    _SubjectInfo('Physics', 50, Icons.bolt_rounded, Color(0xFF0284C7)),
-    _SubjectInfo('Chemistry', 50, Icons.science_rounded, Color(0xFF7C3AED)),
-    _SubjectInfo('Botany', 40, Icons.eco_rounded, Color(0xFF059669)),
-    _SubjectInfo('Zoology', 40, Icons.favorite_outline_rounded, Color(0xFFDC2626)),
-    _SubjectInfo('MAT', 20, Icons.psychology_rounded, Color(0xFFD97706)),
+    _SubjectInfo('Physics', 50, Icons.bolt_outlined),
+    _SubjectInfo('Chemistry', 50, Icons.science_outlined),
+    _SubjectInfo('Botany', 40, Icons.eco_outlined),
+    _SubjectInfo('Zoology', 40, Icons.biotech_outlined),
+    _SubjectInfo('MAT', 20, Icons.psychology_outlined),
   ];
 
   void _launchQuestions(
@@ -994,11 +874,11 @@ class _SubjectMasteryGrid extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      Icon(subject.icon, color: subject.color, size: 22),
+                      Icon(subject.icon, size: 20),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          '${subject.name} Topics (${entries.length})',
+                          '${subject.name} topics (${entries.length})',
                           style: theme.textTheme.titleLarge,
                         ),
                       ),
@@ -1011,7 +891,7 @@ class _SubjectMasteryGrid extends ConsumerWidget {
                                   subQs,
                                   studyMode: true,
                                 ),
-                        child: const Text('Study All'),
+                        child: const Text('Study all'),
                       ),
                     ],
                   ),
@@ -1020,17 +900,12 @@ class _SubjectMasteryGrid extends ConsumerWidget {
                     child: ListView.separated(
                       controller: controller,
                       itemCount: entries.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 8),
+                      separatorBuilder: (_, __) => Divider(height: 1, color: theme.dividerColor),
                       itemBuilder: (_, idx) {
                         final entry = entries[idx];
                         final qs = entry.value;
-                        return Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                          decoration: BoxDecoration(
-                            color: theme.scaffoldBackgroundColor,
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: theme.dividerColor),
-                          ),
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Row(
                             children: [
                               Expanded(
@@ -1041,11 +916,11 @@ class _SubjectMasteryGrid extends ConsumerWidget {
                                       entry.key,
                                       style: const TextStyle(
                                         fontWeight: FontWeight.w600,
-                                        fontSize: 13.5,
+                                        fontSize: 14,
                                       ),
                                     ),
                                     Text(
-                                      '${qs.first.chapterName} • ${qs.length} Q${qs.length == 1 ? '' : 's'}',
+                                      '${qs.first.chapterName}  •  ${qs.length} Q${qs.length == 1 ? '' : 's'}',
                                       style: theme.textTheme.bodySmall,
                                     ),
                                   ],
@@ -1060,14 +935,19 @@ class _SubjectMasteryGrid extends ConsumerWidget {
                                 ),
                                 child: const Text('Study'),
                               ),
-                              FilledButton.tonal(
+                              const SizedBox(width: 4),
+                              OutlinedButton(
+                                style: OutlinedButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                  visualDensity: VisualDensity.compact,
+                                ),
                                 onPressed: () => launchFromSheet(
                                   sheetCtx,
                                   '${entry.key} (Timed Drill)',
                                   qs,
                                   studyMode: false,
                                 ),
-                                child: const Text('Drill'),
+                                child: const Text('Timed drill'),
                               ),
                             ],
                           ),
@@ -1088,6 +968,8 @@ class _SubjectMasteryGrid extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final allAsync = ref.watch(allPublishedQuestionsProvider);
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final muted = isDark ? AppColors.darkMuted : AppColors.muted;
 
     return allAsync.when(
       loading: () => const Padding(
@@ -1101,136 +983,136 @@ class _SubjectMasteryGrid extends ConsumerWidget {
         ),
       ),
       data: (all) {
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            final cols = constraints.maxWidth >= 900
-                ? 3
-                : constraints.maxWidth >= 560
-                    ? 2
-                    : 1;
-            final cardWidth = cols == 1
-                ? constraints.maxWidth
-                : (constraints.maxWidth - (12 * (cols - 1))) / cols;
+        return Card(
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            children: [
+              for (var i = 0; i < _subjects.length; i++) ...[
+                Builder(
+                  builder: (context) {
+                    final sub = _subjects[i];
+                    final subQs = all.where((q) => q.subjectName == sub.name).toList();
+                    final topicCount = subQs.map((q) => q.conceptName).toSet().length;
 
-            return Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: _subjects.map((sub) {
-                final subQs = all.where((q) => q.subjectName == sub.name).toList();
-                final topicCount = subQs.map((q) => q.conceptName).toSet().length;
-
-                return SizedBox(
-                  width: cardWidth,
-                  child: Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
+                      child: LayoutBuilder(
+                        builder: (context, c) {
+                          final compact = c.maxWidth < 600;
+                          final left = Row(
                             children: [
                               Container(
-                                padding: const EdgeInsets.all(9),
+                                width: 34,
+                                height: 34,
                                 decoration: BoxDecoration(
-                                  color: sub.color.withValues(alpha: 0.12),
-                                  borderRadius: BorderRadius.circular(10),
+                                  color: isDark ? AppColors.darkCanvas : AppColors.canvas,
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(color: theme.dividerColor),
                                 ),
-                                child: Icon(sub.icon, color: sub.color, size: 20),
+                                child: Icon(
+                                  sub.icon,
+                                  size: 18,
+                                  color: isDark ? AppColors.darkInk : AppColors.inkSecondary,
+                                ),
                               ),
-                              const SizedBox(width: 10),
+                              const SizedBox(width: 12),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(sub.name, style: theme.textTheme.titleMedium),
+                                    Row(
+                                      children: [
+                                        Text(sub.name, style: theme.textTheme.titleMedium),
+                                        const SizedBox(width: 8),
+                                        Text(
+                                          '${sub.ceeMarks} marks',
+                                          style: AppColors.mono(fontSize: 11.5, color: muted),
+                                        ),
+                                      ],
+                                    ),
                                     Text(
-                                      '${subQs.length} MCQs • $topicCount topics',
+                                      '${subQs.length} MCQs across $topicCount topics',
                                       style: theme.textTheme.bodySmall,
                                     ),
                                   ],
                                 ),
                               ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                decoration: BoxDecoration(
-                                  color: theme.scaffoldBackgroundColor,
-                                  borderRadius: BorderRadius.circular(999),
-                                  border: Border.all(color: theme.dividerColor),
-                                ),
-                                child: Text(
-                                  '${sub.ceeMarks} Qs',
-                                  style: const TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
                             ],
-                          ),
-                          const SizedBox(height: 14),
-                          Row(
+                          );
+
+                          final buttons = Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
                             children: [
-                              Expanded(
-                                child: OutlinedButton(
-                                  style: OutlinedButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(vertical: 8),
-                                    visualDensity: VisualDensity.compact,
-                                  ),
-                                  onPressed: subQs.isEmpty
-                                      ? null
-                                      : () => _openTopicSheet(context, ref, sub, subQs),
-                                  child: const Text('Topics'),
-                                ),
+                              TextButton(
+                                onPressed: subQs.isEmpty
+                                    ? null
+                                    : () => _openTopicSheet(context, ref, sub, subQs),
+                                child: const Text('Topics'),
                               ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: OutlinedButton(
-                                  style: OutlinedButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(vertical: 8),
-                                    visualDensity: VisualDensity.compact,
-                                  ),
-                                  onPressed: subQs.isEmpty
-                                      ? null
-                                      : () => _launchQuestions(
-                                            context,
-                                            ref,
-                                            '${sub.name} Untimed Study (${subQs.length} Qs)',
-                                            subQs,
-                                            studyMode: true,
-                                          ),
-                                  child: const Text('Study'),
+                              OutlinedButton(
+                                style: OutlinedButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                  visualDensity: VisualDensity.compact,
                                 ),
+                                onPressed: subQs.isEmpty
+                                    ? null
+                                    : () => _launchQuestions(
+                                          context,
+                                          ref,
+                                          '${sub.name} Untimed Study (${subQs.length} Qs)',
+                                          subQs,
+                                          studyMode: true,
+                                        ),
+                                child: const Text('Study'),
                               ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: FilledButton.tonal(
-                                  style: FilledButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(vertical: 8),
-                                    visualDensity: VisualDensity.compact,
-                                  ),
-                                  onPressed: subQs.isEmpty
-                                      ? null
-                                      : () => _launchQuestions(
-                                            context,
-                                            ref,
-                                            '${sub.name} 20-Q Timed Drill',
-                                            subQs,
-                                            studyMode: false,
-                                            maxCount: 20,
-                                          ),
-                                  child: const Text('Drill'),
+                              FilledButton.tonal(
+                                style: FilledButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                  visualDensity: VisualDensity.compact,
                                 ),
+                                onPressed: subQs.isEmpty
+                                    ? null
+                                    : () => _launchQuestions(
+                                          context,
+                                          ref,
+                                          '${sub.name} 20-Q Timed Drill',
+                                          subQs,
+                                          studyMode: false,
+                                          maxCount: 20,
+                                        ),
+                                child: const Text('20-Q drill'),
                               ),
                             ],
-                          ),
-                        ],
+                          );
+
+                          if (compact) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                left,
+                                const SizedBox(height: 10),
+                                buttons,
+                              ],
+                            );
+                          }
+                          return Row(
+                            children: [
+                              Expanded(child: left),
+                              const SizedBox(width: 12),
+                              buttons,
+                            ],
+                          );
+                        },
                       ),
-                    ),
-                  ),
-                );
-              }).toList(),
-            );
-          },
+                    );
+                  },
+                ),
+                if (i < _subjects.length - 1)
+                  Divider(height: 1, thickness: 1, color: theme.dividerColor),
+              ],
+            ],
+          ),
         );
       },
     );

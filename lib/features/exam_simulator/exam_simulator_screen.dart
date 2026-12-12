@@ -371,27 +371,49 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: Center(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: AppColors.primarySoft,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: const Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.menu_book_rounded, size: 15, color: AppColors.primary),
-                            SizedBox(width: 6),
-                            Text(
-                              'Study Mode',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 12.5,
-                                color: AppColors.primary,
+                      child: Builder(
+                        builder: (context) {
+                          final answered = _selectedAnswers.length;
+                          var right = 0;
+                          for (final item in _questions) {
+                            if (_selectedAnswers[item.id] == item.correctIndex) {
+                              right++;
+                            }
+                          }
+                          final isDark = Theme.of(context).brightness == Brightness.dark;
+                          final accent = isDark ? AppColors.primaryDark : AppColors.primary;
+                          return Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: isDark
+                                  ? AppColors.primaryDark.withValues(alpha: 0.14)
+                                  : AppColors.primarySoft,
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color: isDark
+                                    ? AppColors.primaryDark.withValues(alpha: 0.35)
+                                    : AppColors.primaryBorder,
                               ),
                             ),
-                          ],
-                        ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.menu_book_rounded, size: 14, color: accent),
+                                const SizedBox(width: 6),
+                                Text(
+                                  answered == 0
+                                      ? 'Study Mode • Untimed'
+                                      : 'Study • $right/$answered right',
+                                  style: AppColors.mono(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 12,
+                                    color: accent,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
                       ),
                     ),
                   ),
@@ -399,33 +421,42 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: Center(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: isTimeLow ? AppColors.dangerSoft : AppColors.canvas,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: isTimeLow ? AppColors.danger : AppColors.border,
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.timer_outlined,
-                              size: 16,
-                              color: isTimeLow ? AppColors.danger : AppColors.ink,
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              _formatTime(_secondsLeft),
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                color: isTimeLow ? AppColors.danger : AppColors.ink,
+                      child: Builder(
+                        builder: (context) {
+                          final isDark = Theme.of(context).brightness == Brightness.dark;
+                          final fg = isTimeLow
+                              ? AppColors.danger
+                              : (isDark ? AppColors.darkInk : AppColors.ink);
+                          return Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: isTimeLow
+                                  ? AppColors.dangerSoft
+                                  : (isDark ? AppColors.darkCanvas : AppColors.canvas),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color: isTimeLow
+                                    ? AppColors.danger
+                                    : Theme.of(context).dividerColor,
                               ),
                             ),
-                          ],
-                        ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.timer_outlined, size: 15, color: fg),
+                                const SizedBox(width: 6),
+                                Text(
+                                  _formatTime(_secondsLeft),
+                                  style: AppColors.mono(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
+                                    color: fg,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
                       ),
                     ),
                   ),
@@ -446,9 +477,9 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                 final questionPane = Align(
                   alignment: Alignment.topCenter,
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 760),
+                    constraints: const BoxConstraints(maxWidth: 680),
                     child: ListView(
-                      padding: const EdgeInsets.all(24),
+                      padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
                       children: [
                         if (_submitted && results != null)
                           _ResultSummaryCard(
@@ -528,13 +559,13 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                         // Question Stem Card
                         Card(
                           child: Padding(
-                            padding: const EdgeInsets.all(20),
+                            padding: const EdgeInsets.all(22),
                             child: LatexText(
                               q.stem,
                               style: Theme.of(context)
                                   .textTheme
                                   .titleMedium
-                                  ?.copyWith(fontSize: 16.5, height: 1.55),
+                                  ?.copyWith(fontSize: 17, height: 1.6),
                             ),
                           ),
                         ),
@@ -595,15 +626,25 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                                   child: Row(
                                     children: [
-                                      CircleAvatar(
-                                        radius: 14,
-                                        backgroundColor: badgeBg,
-                                        foregroundColor: badgeFg,
+                                      Container(
+                                        width: 28,
+                                        height: 28,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: badgeBg,
+                                          borderRadius: BorderRadius.circular(7),
+                                          border: Border.all(
+                                            color: isSelected || (showReveal && isCorrect)
+                                                ? Colors.transparent
+                                                : border,
+                                          ),
+                                        ),
                                         child: Text(
                                           letter,
-                                          style: const TextStyle(
+                                          style: AppColors.mono(
                                             fontSize: 12.5,
                                             fontWeight: FontWeight.w700,
+                                            color: badgeFg,
                                           ),
                                         ),
                                       ),
