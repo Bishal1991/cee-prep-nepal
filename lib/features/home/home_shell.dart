@@ -159,29 +159,24 @@ class HomeShell extends ConsumerWidget {
                       : AppColors.primarySoft,
                   destinations: [
                     NavigationRailDestination(
-                      icon: const Icon(Icons.home_outlined, size: 20),
-                      selectedIcon: Icon(Icons.home_rounded, size: 20, color: accent),
-                      label: const Text('Workspace'),
-                    ),
-                    NavigationRailDestination(
-                      icon: const Icon(Icons.bar_chart_outlined, size: 20),
-                      selectedIcon: Icon(Icons.bar_chart_rounded, size: 20, color: accent),
-                      label: const Text('High-Yield'),
+                      icon: const Icon(Icons.play_circle_outline_rounded, size: 20),
+                      selectedIcon: Icon(Icons.play_circle_rounded, size: 20, color: accent),
+                      label: const Text('Practice'),
                     ),
                     NavigationRailDestination(
                       icon: const Icon(Icons.radar_outlined, size: 20),
                       selectedIcon: Icon(Icons.radar_rounded, size: 20, color: accent),
-                      label: const Text('ROI Radar'),
-                    ),
-                    NavigationRailDestination(
-                      icon: const Icon(Icons.history_edu_outlined, size: 20),
-                      selectedIcon: Icon(Icons.history_edu_rounded, size: 20, color: accent),
-                      label: const Text('Mistake Bank'),
+                      label: const Text('Focus Topics'),
                     ),
                     NavigationRailDestination(
                       icon: const Icon(Icons.menu_book_outlined, size: 20),
                       selectedIcon: Icon(Icons.menu_book_rounded, size: 20, color: accent),
                       label: const Text('Past Papers'),
+                    ),
+                    NavigationRailDestination(
+                      icon: const Icon(Icons.history_edu_outlined, size: 20),
+                      selectedIcon: Icon(Icons.history_edu_rounded, size: 20, color: accent),
+                      label: const Text('Review'),
                     ),
                   ],
                 ),
@@ -208,29 +203,24 @@ class HomeShell extends ConsumerWidget {
                       : AppColors.primarySoft,
                   destinations: [
                     NavigationDestination(
-                      icon: const Icon(Icons.home_outlined),
-                      selectedIcon: Icon(Icons.home_rounded, color: accent),
-                      label: 'Home',
-                    ),
-                    NavigationDestination(
-                      icon: const Icon(Icons.bar_chart_outlined),
-                      selectedIcon: Icon(Icons.bar_chart_rounded, color: accent),
-                      label: 'High-Yield',
+                      icon: const Icon(Icons.play_circle_outline_rounded),
+                      selectedIcon: Icon(Icons.play_circle_rounded, color: accent),
+                      label: 'Practice',
                     ),
                     NavigationDestination(
                       icon: const Icon(Icons.radar_outlined),
                       selectedIcon: Icon(Icons.radar_rounded, color: accent),
-                      label: 'ROI',
-                    ),
-                    NavigationDestination(
-                      icon: const Icon(Icons.history_edu_outlined),
-                      selectedIcon: Icon(Icons.history_edu_rounded, color: accent),
-                      label: 'Review',
+                      label: 'Topics',
                     ),
                     NavigationDestination(
                       icon: const Icon(Icons.menu_book_outlined),
                       selectedIcon: Icon(Icons.menu_book_rounded, color: accent),
                       label: 'Papers',
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.history_edu_outlined),
+                      selectedIcon: Icon(Icons.history_edu_rounded, color: accent),
+                      label: 'Review',
                     ),
                   ],
                 ),
@@ -241,15 +231,13 @@ class HomeShell extends ConsumerWidget {
 }
 
 class PracticeHubView extends ConsumerStatefulWidget {
-  final VoidCallback onOpenAnalytics;
-  final VoidCallback onOpenRoi;
+  final VoidCallback onOpenTopics;
   final VoidCallback onOpenHistory;
   final VoidCallback onOpenPastPapers;
 
   const PracticeHubView({
     super.key,
-    required this.onOpenAnalytics,
-    required this.onOpenRoi,
+    required this.onOpenTopics,
     required this.onOpenHistory,
     required this.onOpenPastPapers,
   });
@@ -260,6 +248,7 @@ class PracticeHubView extends ConsumerStatefulWidget {
 
 class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
   String _setFilter = 'all';
+  bool _studyMode = false;
 
   @override
   Widget build(BuildContext context) {
@@ -267,11 +256,14 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
     final insightsAsync = ref.watch(conceptInsightsProvider);
     final roiAsync = ref.watch(roiRadarProvider);
     final allQsAsync = ref.watch(allPublishedQuestionsProvider);
+    final mistakesAsync = ref.watch(mistakeQuestionsProvider);
+    final attempts = ref.watch(attemptHistoryProvider);
 
     final overdueCount = insightsAsync.valueOrNull?.where((c) => c.isOverdue).length ?? 0;
     final attemptedTotal = roiAsync.valueOrNull
             ?.fold<int>(0, (sum, item) => sum + item.attemptedCount) ??
         0;
+    final mistakeCount = mistakesAsync.valueOrNull?.length ?? 0;
     final totalBankCount = allQsAsync.valueOrNull?.length ?? 680;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
@@ -280,7 +272,7 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 28, 24, 48),
       children: [
-        // 1. Flat Editorial Workspace Header (No heavy gradient box)
+        // 1. Focused Header
         LayoutBuilder(
           builder: (context, constraints) {
             final wide = constraints.maxWidth >= 700;
@@ -288,14 +280,14 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'MEC CEE Mock Exams & Past Papers',
+                  'Practice',
                   style: theme.textTheme.headlineMedium?.copyWith(
-                    fontSize: wide ? 28 : 23,
+                    fontSize: wide ? 28 : 24,
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '$totalBankCount verified MCQs across 15 papers (2073–2082 BS)  •  +1 / -0.25 marking',
+                  '$totalBankCount verified MEC CEE MCQs (2073–2082 BS) · +1 / -0.25 marking',
                   style: theme.textTheme.bodyMedium?.copyWith(color: muted),
                 ),
               ],
@@ -308,12 +300,12 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
                 FilledButton.icon(
                   onPressed: () => context.push('/exam/1'),
                   icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                  label: const Text('Start 15-min diagnostic'),
+                  label: Text(attempts.isEmpty ? 'Start 15-min diagnostic' : 'Quick 15-min drill'),
                 ),
                 OutlinedButton.icon(
                   onPressed: () => showCustomMockBuilder(context),
                   icon: const Icon(Icons.tune_rounded, size: 17),
-                  label: const Text('Build custom mock'),
+                  label: const Text('Custom mock'),
                 ),
               ],
             );
@@ -340,63 +332,99 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
         ),
         const SizedBox(height: 22),
 
-        // 2. Inline Metric Rail (Single bordered strip with hairline dividers)
+        // 2. Live Progress Strip (Purely real student metrics)
         _InlineMetricRail(
           items: [
             _MetricCellData(
-              label: 'Practiced',
+              label: 'Questions practiced',
               value: '$attemptedTotal / $totalBankCount',
-              actionHint: 'ROI Radar',
-              onTap: widget.onOpenRoi,
+              actionHint: 'See focus topics',
+              onTap: widget.onOpenTopics,
             ),
             _MetricCellData(
               label: 'Overdue topics',
               value: '$overdueCount',
-              actionHint: 'High-yield',
+              actionHint: overdueCount > 0 ? 'Due for review' : 'On track',
               highlight: overdueCount > 0,
-              onTap: widget.onOpenAnalytics,
+              onTap: widget.onOpenTopics,
             ),
             _MetricCellData(
-              label: 'Past archive',
-              value: '15 papers',
-              actionHint: '2073–2082 BS',
-              onTap: widget.onOpenPastPapers,
-            ),
-            _MetricCellData(
-              label: 'Mistake bank',
-              value: 'Review',
-              actionHint: 'Saved & wrong',
+              label: 'Mistakes to clear',
+              value: '$mistakeCount',
+              actionHint: mistakeCount > 0 ? 'Practice mistakes' : 'All clear',
+              highlight: mistakeCount > 0,
               onTap: widget.onOpenHistory,
+            ),
+            _MetricCellData(
+              label: 'Completed mocks',
+              value: '${attempts.length}',
+              actionHint: 'Past papers & logs',
+              onTap: attempts.isEmpty ? widget.onOpenPastPapers : widget.onOpenHistory,
             ),
           ],
         ),
         const SizedBox(height: 32),
 
-        // 3. Practice & Mock Sets (Clean Hairline List Table)
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 12,
-          runSpacing: 10,
-          children: [
-            Text('Practice & Mock Sets', style: theme.textTheme.titleLarge),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (final item in const [
-                  ('all', 'All'),
-                  ('past_paper', 'Past papers'),
-                  ('predicted_mock', 'AI-predicted'),
-                  ('high_yield_drill', 'Drills'),
-                ])
-                  ChoiceChip(
-                    label: Text(item.$2),
-                    selected: _setFilter == item.$1,
-                    onSelected: (_) => setState(() => _setFilter = item.$1),
-                  ),
+        // 3. Practice & Mock Sets with Single Mode Toggle
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final wide = constraints.maxWidth >= 660;
+            final title = Text('Mock & Past Paper Sets', style: theme.textTheme.titleLarge);
+            final modeToggle = SegmentedButton<bool>(
+              style: ButtonStyle(
+                visualDensity: VisualDensity.compact,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              segments: const [
+                ButtonSegment(
+                  value: false,
+                  icon: Icon(Icons.timer_outlined, size: 15),
+                  label: Text('Timed Exam'),
+                ),
+                ButtonSegment(
+                  value: true,
+                  icon: Icon(Icons.menu_book_rounded, size: 15),
+                  label: Text('Study Mode'),
+                ),
               ],
-            ),
+              selected: {_studyMode},
+              onSelectionChanged: (s) => setState(() => _studyMode = s.first),
+            );
+
+            if (wide) {
+              return Row(
+                children: [
+                  Expanded(child: title),
+                  modeToggle,
+                ],
+              );
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                title,
+                const SizedBox(height: 10),
+                modeToggle,
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final item in const [
+              ('all', 'All'),
+              ('past_paper', 'Past papers'),
+              ('predicted_mock', 'Predicted'),
+              ('high_yield_drill', 'Drills'),
+            ])
+              ChoiceChip(
+                label: Text(item.$2),
+                selected: _setFilter == item.$1,
+                onSelected: (_) => setState(() => _setFilter = item.$1),
+              ),
           ],
         ),
         const SizedBox(height: 12),
@@ -428,7 +456,7 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
               child: Column(
                 children: [
                   for (var i = 0; i < filtered.length; i++) ...[
-                    _ExamSetRow(examSet: filtered[i]),
+                    _ExamSetRow(examSet: filtered[i], studyMode: _studyMode),
                     if (i < filtered.length - 1)
                       Divider(height: 1, thickness: 1, color: theme.dividerColor),
                   ],
@@ -439,11 +467,11 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
         ),
         const SizedBox(height: 32),
 
-        // 4. Subject Progress Matrix (Unified Monochrome Icons, Equal Edges)
+        // 4. Subject Practice Matrix
         Row(
           children: [
             Expanded(
-              child: Text('Subjects & Topics', style: theme.textTheme.titleLarge),
+              child: Text('Practice by Subject', style: theme.textTheme.titleLarge),
             ),
             TextButton.icon(
               onPressed: () => showCustomMockBuilder(context),
@@ -453,7 +481,7 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
           ],
         ),
         const SizedBox(height: 12),
-        const _SubjectMatrixCard(),
+        _SubjectMatrixCard(studyMode: _studyMode),
         const SizedBox(height: 32),
 
         // 5. Quiet Hairline Footer Strip
@@ -604,8 +632,9 @@ class _InlineMetricRail extends StatelessWidget {
 
 class _ExamSetRow extends StatelessWidget {
   final ExamSet examSet;
+  final bool studyMode;
 
-  const _ExamSetRow({required this.examSet});
+  const _ExamSetRow({required this.examSet, required this.studyMode});
 
   @override
   Widget build(BuildContext context) {
@@ -613,16 +642,17 @@ class _ExamSetRow extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
     final tagLabel = switch (examSet.setType) {
       'past_paper' => 'Past paper',
-      'predicted_mock' => 'AI-predicted',
+      'predicted_mock' => 'Predicted',
       _ => 'Drill',
     };
     final tagBg = isDark ? AppColors.darkCanvas : AppColors.canvas;
     final tagFg = examSet.setType == 'predicted_mock'
         ? AppColors.warning
         : (isDark ? AppColors.darkMuted : AppColors.inkSecondary);
+    final route = studyMode ? '/exam/${examSet.id}?mode=study' : '/exam/${examSet.id}';
 
     return InkWell(
-      onTap: () => context.push('/exam/${examSet.id}'),
+      onTap: () => context.push(route),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
         child: LayoutBuilder(
@@ -664,34 +694,29 @@ class _ExamSetRow extends StatelessWidget {
               ],
             );
 
+            final actionButton = FilledButton.tonal(
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                visualDensity: VisualDensity.compact,
+              ),
+              onPressed: () => context.push(route),
+              child: Text(studyMode ? 'Study' : 'Start'),
+            );
+
             final controls = Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  '${examSet.questionCount} Qs · ${examSet.durationMinutes}m',
+                  studyMode
+                      ? '${examSet.questionCount} Qs · Untimed'
+                      : '${examSet.questionCount} Qs · ${examSet.durationMinutes}m',
                   style: AppColors.mono(
                     fontSize: 12,
                     color: isDark ? AppColors.darkMuted : AppColors.muted,
                   ),
                 ),
                 const SizedBox(width: 14),
-                OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    visualDensity: VisualDensity.compact,
-                  ),
-                  onPressed: () => context.push('/exam/${examSet.id}?mode=study'),
-                  child: const Text('Study'),
-                ),
-                const SizedBox(width: 8),
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                    visualDensity: VisualDensity.compact,
-                  ),
-                  onPressed: () => context.push('/exam/${examSet.id}'),
-                  child: const Text('Start exam'),
-                ),
+                actionButton,
               ],
             );
 
@@ -705,33 +730,15 @@ class _ExamSetRow extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        '${examSet.questionCount} Qs · ${examSet.durationMinutes}m',
+                        studyMode
+                            ? '${examSet.questionCount} Qs · Untimed'
+                            : '${examSet.questionCount} Qs · ${examSet.durationMinutes}m',
                         style: AppColors.mono(
                           fontSize: 12,
                           color: isDark ? AppColors.darkMuted : AppColors.muted,
                         ),
                       ),
-                      Row(
-                        children: [
-                          OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                              visualDensity: VisualDensity.compact,
-                            ),
-                            onPressed: () => context.push('/exam/${examSet.id}?mode=study'),
-                            child: const Text('Study'),
-                          ),
-                          const SizedBox(width: 8),
-                          FilledButton(
-                            style: FilledButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                              visualDensity: VisualDensity.compact,
-                            ),
-                            onPressed: () => context.push('/exam/${examSet.id}'),
-                            child: const Text('Start exam'),
-                          ),
-                        ],
-                      ),
+                      actionButton,
                     ],
                   ),
                 ],
@@ -761,7 +768,9 @@ class _SubjectInfo {
 }
 
 class _SubjectMatrixCard extends ConsumerWidget {
-  const _SubjectMatrixCard();
+  final bool studyMode;
+
+  const _SubjectMatrixCard({required this.studyMode});
 
   static const _subjects = [
     _SubjectInfo('Physics', 50, Icons.bolt_outlined),
@@ -1030,22 +1039,6 @@ class _SubjectMatrixCard extends ConsumerWidget {
                                     : () => _openTopicSheet(context, ref, sub, subQs),
                                 child: const Text('Topics'),
                               ),
-                              OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                  visualDensity: VisualDensity.compact,
-                                ),
-                                onPressed: subQs.isEmpty
-                                    ? null
-                                    : () => _launchQuestions(
-                                          context,
-                                          ref,
-                                          '${sub.name} Untimed Study (${subQs.length} Qs)',
-                                          subQs,
-                                          studyMode: true,
-                                        ),
-                                child: const Text('Study'),
-                              ),
                               FilledButton.tonal(
                                 style: FilledButton.styleFrom(
                                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -1056,12 +1049,14 @@ class _SubjectMatrixCard extends ConsumerWidget {
                                     : () => _launchQuestions(
                                           context,
                                           ref,
-                                          '${sub.name} 20-Q Timed Drill',
+                                          studyMode
+                                              ? '${sub.name} Untimed Study (${subQs.length} Qs)'
+                                              : '${sub.name} 20-Q Timed Drill',
                                           subQs,
-                                          studyMode: false,
-                                          maxCount: 20,
+                                          studyMode: studyMode,
+                                          maxCount: studyMode ? null : 20,
                                         ),
-                                child: const Text('20-Q drill'),
+                                child: Text(studyMode ? 'Study all' : '20-Q drill'),
                               ),
                             ],
                           );

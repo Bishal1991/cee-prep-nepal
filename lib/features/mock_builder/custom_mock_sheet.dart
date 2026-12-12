@@ -124,6 +124,8 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
   Widget build(BuildContext context) {
     final allAsync = ref.watch(allPublishedQuestionsProvider);
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final primary = isDark ? AppColors.primaryDark : AppColors.primary;
 
     return Center(
       child: ConstrainedBox(
@@ -133,7 +135,7 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
           decoration: BoxDecoration(
             color: theme.colorScheme.surface,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: theme.dividerColor),
           ),
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(22, 18, 22, 22),
@@ -165,10 +167,12 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: AppColors.primarySoft,
+                            color: isDark
+                                ? AppColors.primaryDark.withValues(alpha: 0.14)
+                                : AppColors.primarySoft,
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: const Icon(Icons.tune_rounded, color: AppColors.primary, size: 20),
+                          child: Icon(Icons.tune_rounded, color: primary, size: 20),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -392,129 +396,161 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                     ],
                     const SizedBox(height: 18),
 
-                    // Source Filter
-                    Text('Question Source', style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        ChoiceChip(
-                          label: const Text('All Sources'),
-                          selected: _sourceFilter == MockSourceFilter.all,
-                          onSelected: (_) => setState(() => _sourceFilter = MockSourceFilter.all),
+                    // Progressive disclosure for Source / Board / Year filters
+                    Theme(
+                      data: theme.copyWith(dividerColor: Colors.transparent),
+                      child: ExpansionTile(
+                        tilePadding: EdgeInsets.zero,
+                        childrenPadding: const EdgeInsets.only(bottom: 8),
+                        title: Text(
+                          'More Filters (Source, Board, Year)',
+                          style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
                         ),
-                        ChoiceChip(
-                          label: const Text('MEC CEE Recalled'),
-                          selected: _sourceFilter == MockSourceFilter.memoryBased,
-                          onSelected: (_) => setState(() {
-                            _sourceFilter = MockSourceFilter.memoryBased;
-                            _selectedBoards.clear();
-                          }),
-                        ),
-                        ChoiceChip(
-                          label: const Text('IOM/BPKIHS/MOE Archive'),
-                          selected: _sourceFilter == MockSourceFilter.preMec,
-                          onSelected: (_) => setState(() {
-                            _sourceFilter = MockSourceFilter.preMec;
-                            _selectedBoards.clear();
-                          }),
-                        ),
-                        ChoiceChip(
-                          label: const Text('AI-Predicted'),
-                          selected: _sourceFilter == MockSourceFilter.predicted,
-                          onSelected: (_) => setState(() {
-                            _sourceFilter = MockSourceFilter.predicted;
-                            _selectedBoards.clear();
-                            _selectedYears.clear();
-                          }),
-                        ),
-                      ],
-                    ),
-                    if (_sourceFilter != MockSourceFilter.predicted) ...[
-                      const SizedBox(height: 14),
-                      Builder(
-                        builder: (context) {
-                          final availableYears = allQuestions
-                              .where((q) =>
-                                  q.examYearBs != null &&
-                                  (_selectedBoards.isEmpty || _selectedBoards.contains(q.examBoard)))
-                              .map((q) => q.examYearBs!)
-                              .toSet()
-                              .toList()
-                            ..sort((a, b) => b.compareTo(a));
-
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Text(
-                                    'Exam Board & Year (Past Papers)',
-                                    style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
-                                  ),
-                                  const Spacer(),
-                                  if (_selectedBoards.isNotEmpty || _selectedYears.isNotEmpty)
-                                    TextButton(
-                                      onPressed: () => setState(() {
-                                        _selectedBoards.clear();
-                                        _selectedYears.clear();
-                                      }),
-                                      child: const Text('All Papers'),
-                                    ),
-                                ],
-                              ),
-                              const SizedBox(height: 6),
-                              Wrap(
-                                spacing: 6,
-                                runSpacing: 6,
-                                children: [
-                                  for (final entry in _boardLabels.entries)
-                                    FilterChip(
-                                      label: Text(entry.value),
-                                      selected: _selectedBoards.contains(entry.key),
-                                      onSelected: (sel) {
-                                        setState(() {
-                                          if (sel) {
-                                            _selectedBoards.add(entry.key);
-                                          } else {
-                                            _selectedBoards.remove(entry.key);
-                                          }
-                                          _selectedYears.clear();
-                                        });
-                                      },
-                                    ),
-                                ],
-                              ),
-                              if (availableYears.isNotEmpty) ...[
-                                const SizedBox(height: 8),
-                                Wrap(
-                                  spacing: 6,
-                                  runSpacing: 6,
-                                  children: [
-                                    for (final yr in availableYears)
-                                      FilterChip(
-                                        label: Text('$yr BS'),
-                                        selected: _selectedYears.contains(yr),
-                                        onSelected: (sel) {
-                                          setState(() {
-                                            if (sel) {
-                                              _selectedYears.add(yr);
-                                            } else {
-                                              _selectedYears.remove(yr);
-                                            }
-                                          });
-                                        },
-                                      ),
-                                  ],
+                        subtitle: (_sourceFilter != MockSourceFilter.all ||
+                                _selectedBoards.isNotEmpty ||
+                                _selectedYears.isNotEmpty)
+                            ? Text(
+                                'Active filters applied',
+                                style: TextStyle(fontSize: 11.5, color: primary),
+                              )
+                            : null,
+                        children: [
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              'Question Source',
+                              style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: [
+                                ChoiceChip(
+                                  label: const Text('All Sources'),
+                                  selected: _sourceFilter == MockSourceFilter.all,
+                                  onSelected: (_) => setState(() => _sourceFilter = MockSourceFilter.all),
+                                ),
+                                ChoiceChip(
+                                  label: const Text('MEC CEE Recalled'),
+                                  selected: _sourceFilter == MockSourceFilter.memoryBased,
+                                  onSelected: (_) => setState(() {
+                                    _sourceFilter = MockSourceFilter.memoryBased;
+                                    _selectedBoards.clear();
+                                  }),
+                                ),
+                                ChoiceChip(
+                                  label: const Text('IOM/BPKIHS/MOE Archive'),
+                                  selected: _sourceFilter == MockSourceFilter.preMec,
+                                  onSelected: (_) => setState(() {
+                                    _sourceFilter = MockSourceFilter.preMec;
+                                    _selectedBoards.clear();
+                                  }),
+                                ),
+                                ChoiceChip(
+                                  label: const Text('AI-Predicted'),
+                                  selected: _sourceFilter == MockSourceFilter.predicted,
+                                  onSelected: (_) => setState(() {
+                                    _sourceFilter = MockSourceFilter.predicted;
+                                    _selectedBoards.clear();
+                                    _selectedYears.clear();
+                                  }),
                                 ),
                               ],
-                            ],
-                          );
-                        },
+                            ),
+                          ),
+                          if (_sourceFilter != MockSourceFilter.predicted) ...[
+                            const SizedBox(height: 14),
+                            Builder(
+                              builder: (context) {
+                                final availableYears = allQuestions
+                                    .where((q) =>
+                                        q.examYearBs != null &&
+                                        (_selectedBoards.isEmpty ||
+                                            _selectedBoards.contains(q.examBoard)))
+                                    .map((q) => q.examYearBs!)
+                                    .toSet()
+                                    .toList()
+                                  ..sort((a, b) => b.compareTo(a));
+
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Text(
+                                          'Exam Board & Year (Past Papers)',
+                                          style: theme.textTheme.bodySmall
+                                              ?.copyWith(fontWeight: FontWeight.w700),
+                                        ),
+                                        const Spacer(),
+                                        if (_selectedBoards.isNotEmpty || _selectedYears.isNotEmpty)
+                                          TextButton(
+                                            onPressed: () => setState(() {
+                                              _selectedBoards.clear();
+                                              _selectedYears.clear();
+                                            }),
+                                            child: const Text('All Papers'),
+                                          ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Wrap(
+                                      spacing: 6,
+                                      runSpacing: 6,
+                                      children: [
+                                        for (final entry in _boardLabels.entries)
+                                          FilterChip(
+                                            label: Text(entry.value),
+                                            selected: _selectedBoards.contains(entry.key),
+                                            onSelected: (sel) {
+                                              setState(() {
+                                                if (sel) {
+                                                  _selectedBoards.add(entry.key);
+                                                } else {
+                                                  _selectedBoards.remove(entry.key);
+                                                }
+                                                _selectedYears.clear();
+                                              });
+                                            },
+                                          ),
+                                      ],
+                                    ),
+                                    if (availableYears.isNotEmpty) ...[
+                                      const SizedBox(height: 8),
+                                      Wrap(
+                                        spacing: 6,
+                                        runSpacing: 6,
+                                        children: [
+                                          for (final yr in availableYears)
+                                            FilterChip(
+                                              label: Text('$yr BS'),
+                                              selected: _selectedYears.contains(yr),
+                                              onSelected: (sel) {
+                                                setState(() {
+                                                  if (sel) {
+                                                    _selectedYears.add(yr);
+                                                  } else {
+                                                    _selectedYears.remove(yr);
+                                                  }
+                                                });
+                                              },
+                                            ),
+                                        ],
+                                      ),
+                                    ],
+                                  ],
+                                );
+                              },
+                            ),
+                          ],
+                        ],
                       ),
-                    ],
-                    const SizedBox(height: 18),
+                    ),
+                    const SizedBox(height: 12),
 
                     // Question Count
                     Row(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../app.dart';
 import '../../core/models.dart';
 import '../../core/repository.dart';
@@ -30,7 +31,6 @@ class _PastPapersScreenState extends ConsumerState<PastPapersScreen> {
   @override
   Widget build(BuildContext context) {
     final async = ref.watch(allPublishedQuestionsProvider);
-    final theme = Theme.of(context);
 
     return async.when(
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -50,16 +50,20 @@ class _PastPapersScreenState extends ConsumerState<PastPapersScreen> {
         final years = byYear.keys.toList()..sort((a, b) => b.compareTo(a));
         const order = {'Physics': 0, 'Chemistry': 1, 'Botany': 2, 'Zoology': 3, 'MAT': 4};
 
+        final theme = Theme.of(context);
+        final isDark = theme.brightness == Brightness.dark;
+        final muted = isDark ? AppColors.darkMuted : AppColors.muted;
+
         return ListView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 48),
           children: [
-            Text('Past Year Questions', style: theme.textTheme.titleLarge),
+            Text('Past Papers', style: theme.textTheme.headlineMedium),
             const SizedBox(height: 4),
             Text(
-              '${past.length} questions across ${years.length} exam years • read-only, newest first',
-              style: theme.textTheme.bodySmall,
+              '${past.length} past questions across ${years.length} exam years · newest first',
+              style: theme.textTheme.bodyMedium?.copyWith(color: muted),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             Wrap(
               spacing: 6,
               runSpacing: 6,
@@ -114,8 +118,40 @@ class _PastPapersScreenState extends ConsumerState<PastPapersScreen> {
                 margin: const EdgeInsets.only(bottom: 10),
                 child: ExpansionTile(
                   key: PageStorageKey('year-$year-$_board-$_subject'),
-                  title: Text('$year BS  (${year - 57} AD)',
-                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  title: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '$year BS (${year - 57} AD)',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                      TextButton.icon(
+                        style: TextButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                        ),
+                        onPressed: () {
+                          final qs = _numbered(byYear[year]!, order)
+                              .map((e) => e.$2)
+                              .toList();
+                          final config = CustomMockConfig(
+                            title: '$year BS Past Paper (${qs.length} Qs)',
+                            questionCount: qs.length,
+                            durationMinutes: (qs.length * 1.0).ceil().clamp(5, 180),
+                            negativeMark: 0.0,
+                            shuffle: false,
+                            studyMode: true,
+                            explicitQuestions: qs,
+                          );
+                          ref.read(activeCustomMockProvider.notifier).state = config;
+                          context.push('/exam/custom', extra: config);
+                        },
+                        icon: const Icon(Icons.play_arrow_rounded, size: 16),
+                        label: const Text('Practice'),
+                      ),
+                    ],
+                  ),
                   subtitle: Text(_yearSummary(byYear[year]!)),
                   childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                   expandedCrossAxisAlignment: CrossAxisAlignment.start,
@@ -164,6 +200,14 @@ class _QuestionReadTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final primary = isDark ? AppColors.primaryDark : AppColors.primary;
+    final primaryBg = isDark
+        ? AppColors.primaryDark.withValues(alpha: 0.14)
+        : AppColors.primarySoft;
+    final chipBg = isDark ? AppColors.darkCanvas : AppColors.canvas;
+    final chipFg = isDark ? AppColors.darkMuted : AppColors.muted;
+
     return Padding(
       padding: const EdgeInsets.only(top: 14),
       child: Column(
@@ -173,8 +217,8 @@ class _QuestionReadTile extends StatelessWidget {
             spacing: 6,
             runSpacing: 4,
             children: [
-              _Pill('${q.subjectName} • ${q.boardDisplayLabel}', AppColors.primarySoft, AppColors.primary),
-              _Pill(q.chapterName, AppColors.canvas, AppColors.muted),
+              _Pill('${q.subjectName} • ${q.boardDisplayLabel}', primaryBg, primary),
+              _Pill(q.chapterName, chipBg, chipFg),
             ],
           ),
           const SizedBox(height: 6),
@@ -210,7 +254,7 @@ class _QuestionReadTile extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: AppColors.primarySoft.withValues(alpha: 0.3),
+                color: primaryBg,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: LatexText(q.explanation, style: theme.textTheme.bodySmall),

@@ -9,7 +9,6 @@ import 'features/exam_simulator/exam_simulator_screen.dart';
 import 'features/history/history_screen.dart';
 import 'features/home/home_shell.dart';
 import 'features/past_papers/past_papers_screen.dart';
-import 'features/roi_radar/roi_radar_screen.dart';
 
 class ThemeModeNotifier extends StateNotifier<ThemeMode> {
   ThemeModeNotifier({ThemeMode initial = ThemeMode.light, ProgressStore? store})
@@ -44,8 +43,7 @@ final _router = GoRouter(
             GoRoute(
               path: '/',
               builder: (context, state) => PracticeHubView(
-                onOpenAnalytics: () => context.go('/analytics'),
-                onOpenRoi: () => context.go('/roi-radar'),
+                onOpenTopics: () => context.go('/topics'),
                 onOpenHistory: () => context.go('/review'),
                 onOpenPastPapers: () => context.go('/past-papers'),
               ),
@@ -55,26 +53,8 @@ final _router = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: '/analytics',
-              builder: (context, state) => const AnalyticsScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/roi-radar',
-              builder: (context, state) => RoiRadarScreen(
-                onStartDiagnostic: () => context.push('/exam/1'),
-              ),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/review',
-              builder: (context, state) => HistoryScreen(
+              path: '/topics',
+              builder: (context, state) => AnalyticsScreen(
                 onStartDiagnostic: () => context.push('/exam/1'),
               ),
             ),
@@ -88,7 +68,25 @@ final _router = GoRouter(
             ),
           ],
         ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/review',
+              builder: (context, state) => HistoryScreen(
+                onStartDiagnostic: () => context.push('/exam/1'),
+              ),
+            ),
+          ],
+        ),
       ],
+    ),
+    GoRoute(
+      path: '/analytics',
+      redirect: (_, __) => '/topics',
+    ),
+    GoRoute(
+      path: '/roi-radar',
+      redirect: (_, __) => '/topics',
     ),
     GoRoute(
       path: '/exam/custom',

@@ -53,14 +53,18 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final mistakes = mistakesAsync.valueOrNull ?? const <Question>[];
     final bookmarks = bookmarksAsync.valueOrNull ?? const <Question>[];
 
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final muted = isDark ? AppColors.darkMuted : AppColors.muted;
+
     return ListView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 48),
       children: [
-        Text('Review & Attempt History', style: Theme.of(context).textTheme.headlineSmall),
+        Text('Review', style: theme.textTheme.headlineMedium),
         const SizedBox(height: 4),
         Text(
-          'Re-practice your wrong answers, revisit bookmarked MCQs, and track your score progression.',
-          style: Theme.of(context).textTheme.bodySmall,
+          'Re-practice wrong answers, revisit bookmarks, and track your score trend.',
+          style: theme.textTheme.bodyMedium?.copyWith(color: muted),
         ),
         const SizedBox(height: 18),
 
