@@ -522,7 +522,7 @@ class _PracticeHubViewState extends ConsumerState<_PracticeHubView> {
                   ('all', 'All'),
                   ('past_paper', 'Past Papers'),
                   ('predicted_mock', 'AI-Predicted'),
-                  ('high_yield', 'Drills'),
+                  ('high_yield_drill', 'Drills'),
                 ])
                   ChoiceChip(
                     label: Text(item.$2),
@@ -913,32 +913,67 @@ class _SubjectMasteryGrid extends ConsumerWidget {
 
   void _launchQuestions(
     BuildContext context,
+    WidgetRef ref,
     String title,
     List<Question> questions, {
     required bool studyMode,
+    int? maxCount,
   }) {
     if (questions.isEmpty) return;
-    context.push(
-      '/exam/custom',
-      extra: CustomMockConfig(
-        title: title,
-        questionCount: questions.length,
-        durationMinutes: (questions.length * 1.5).ceil().clamp(5, 60),
-        negativeMark: studyMode ? 0.0 : 0.25,
-        shuffle: !studyMode,
-        studyMode: studyMode,
-        explicitQuestions: questions,
-      ),
+    final pool = List<Question>.from(questions);
+    if (!studyMode) {
+      pool.shuffle();
+    }
+    final picked = maxCount != null ? pool.take(maxCount).toList() : pool;
+    final config = CustomMockConfig(
+      title: title,
+      questionCount: picked.length,
+      durationMinutes: (picked.length * 1.0).ceil().clamp(5, 60),
+      negativeMark: studyMode ? 0.0 : 0.25,
+      shuffle: !studyMode,
+      studyMode: studyMode,
+      explicitQuestions: picked,
     );
+    ref.read(activeCustomMockProvider.notifier).state = config;
+    GoRouter.of(context).push('/exam/custom', extra: config);
   }
 
-  void _openTopicSheet(BuildContext context, _SubjectInfo subject, List<Question> subQs) {
+  void _openTopicSheet(
+    BuildContext context,
+    WidgetRef ref,
+    _SubjectInfo subject,
+    List<Question> subQs,
+  ) {
+    final router = GoRouter.of(context);
     final byConcept = <String, List<Question>>{};
     for (final q in subQs) {
       byConcept.putIfAbsent(q.conceptName, () => []).add(q);
     }
     final entries = byConcept.entries.toList()
       ..sort((a, b) => b.value.length.compareTo(a.value.length));
+
+    void launchFromSheet(
+      BuildContext sheetCtx,
+      String title,
+      List<Question> qs, {
+      required bool studyMode,
+    }) {
+      if (qs.isEmpty) return;
+      final pool = List<Question>.from(qs);
+      if (!studyMode) pool.shuffle();
+      final config = CustomMockConfig(
+        title: title,
+        questionCount: pool.length,
+        durationMinutes: (pool.length * 1.2).ceil().clamp(5, 60),
+        negativeMark: studyMode ? 0.0 : 0.25,
+        shuffle: !studyMode,
+        studyMode: studyMode,
+        explicitQuestions: pool,
+      );
+      ref.read(activeCustomMockProvider.notifier).state = config;
+      Navigator.pop(sheetCtx);
+      router.push('/exam/custom', extra: config);
+    }
 
     showModalBottomSheet<void>(
       context: context,
@@ -970,15 +1005,12 @@ class _SubjectMasteryGrid extends ConsumerWidget {
                       TextButton(
                         onPressed: subQs.isEmpty
                             ? null
-                            : () {
-                                Navigator.pop(sheetCtx);
-                                _launchQuestions(
-                                  context,
-                                  '${subject.name} Full Study (${subQs.length} Qs)',
+                            : () => launchFromSheet(
+                                  sheetCtx,
+                                  '${subject.name} Untimed Study (${subQs.length} Qs)',
                                   subQs,
                                   studyMode: true,
-                                );
-                              },
+                                ),
                         child: const Text('Study All'),
                       ),
                     ],
@@ -1020,28 +1052,22 @@ class _SubjectMasteryGrid extends ConsumerWidget {
                                 ),
                               ),
                               TextButton(
-                                onPressed: () {
-                                  Navigator.pop(sheetCtx);
-                                  _launchQuestions(
-                                    context,
-                                    '${entry.key} (Study)',
-                                    qs,
-                                    studyMode: true,
-                                  );
-                                },
+                                onPressed: () => launchFromSheet(
+                                  sheetCtx,
+                                  '${entry.key} (Study)',
+                                  qs,
+                                  studyMode: true,
+                                ),
                                 child: const Text('Study'),
                               ),
                               FilledButton.tonal(
-                                onPressed: () {
-                                  Navigator.pop(sheetCtx);
-                                  _launchQuestions(
-                                    context,
-                                    '${entry.key} (Test)',
-                                    qs,
-                                    studyMode: false,
-                                  );
-                                },
-                                child: const Text('Test'),
+                                onPressed: () => launchFromSheet(
+                                  sheetCtx,
+                                  '${entry.key} (Timed Drill)',
+                                  qs,
+                                  studyMode: false,
+                                ),
+                                child: const Text('Drill'),
                               ),
                             ],
                           ),
@@ -1152,7 +1178,7 @@ class _SubjectMasteryGrid extends ConsumerWidget {
                                   ),
                                   onPressed: subQs.isEmpty
                                       ? null
-                                      : () => _openTopicSheet(context, sub, subQs),
+                                      : () => _openTopicSheet(context, ref, sub, subQs),
                                   child: const Text('Topics'),
                                 ),
                               ),
@@ -1167,7 +1193,8 @@ class _SubjectMasteryGrid extends ConsumerWidget {
                                       ? null
                                       : () => _launchQuestions(
                                             context,
-                                            '${sub.name} Study (${subQs.length} Qs)',
+                                            ref,
+                                            '${sub.name} Untimed Study (${subQs.length} Qs)',
                                             subQs,
                                             studyMode: true,
                                           ),
@@ -1185,9 +1212,11 @@ class _SubjectMasteryGrid extends ConsumerWidget {
                                       ? null
                                       : () => _launchQuestions(
                                             context,
-                                            '${sub.name} Quick Drill',
-                                            subQs.take(20).toList(),
+                                            ref,
+                                            '${sub.name} 20-Q Timed Drill',
+                                            subQs,
                                             studyMode: false,
+                                            maxCount: 20,
                                           ),
                                   child: const Text('Drill'),
                                 ),

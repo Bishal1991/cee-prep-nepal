@@ -263,8 +263,19 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                                 } else {
                                   _selectedSubjects.remove(sub);
                                 }
-                                _selectedChapters.clear();
-                                _selectedConcepts.clear();
+                                final validChapters = allQuestions
+                                    .where((q) => _selectedSubjects.contains(q.subjectName))
+                                    .map((q) => q.chapterName)
+                                    .toSet();
+                                _selectedChapters.retainAll(validChapters);
+                                final validConcepts = allQuestions
+                                    .where((q) =>
+                                        _selectedSubjects.contains(q.subjectName) &&
+                                        (_selectedChapters.isEmpty ||
+                                            _selectedChapters.contains(q.chapterName)))
+                                    .map((q) => q.conceptName)
+                                    .toSet();
+                                _selectedConcepts.retainAll(validConcepts);
                               });
                             },
                           ),
@@ -559,9 +570,12 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                         'Study Mode (Instant Explanations)',
                         style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                       ),
-                      subtitle: const Text('Untimed with immediate answer & LaTeX solution after each question'),
+                      subtitle: const Text('Untimed with Reveal Answer & instant LaTeX explanations'),
                       value: _studyMode,
-                      onChanged: (v) => setState(() => _studyMode = v),
+                      onChanged: (v) => setState(() {
+                        _studyMode = v;
+                        if (v) _enableNegativeMark = false;
+                      }),
                     ),
                     SwitchListTile.adaptive(
                       contentPadding: EdgeInsets.zero,
@@ -594,11 +608,13 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                                   sourceFilter: _sourceFilter,
                                   mecWeighted: _mecWeighted,
                                   durationMinutes: estMinutes,
-                                  negativeMark: _enableNegativeMark ? 0.25 : 0.0,
+                                  negativeMark: _studyMode ? 0.0 : (_enableNegativeMark ? 0.25 : 0.0),
                                   studyMode: _studyMode,
                                 );
+                                final router = GoRouter.of(context);
+                                ref.read(activeCustomMockProvider.notifier).state = config;
                                 Navigator.of(context).pop();
-                                context.push('/exam/custom', extra: config);
+                                router.push('/exam/custom', extra: config);
                               },
                         icon: Icon(_studyMode ? Icons.menu_book_rounded : Icons.play_arrow_rounded),
                         label: Text(

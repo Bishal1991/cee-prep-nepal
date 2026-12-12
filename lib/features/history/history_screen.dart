@@ -30,6 +30,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       studyMode: true,
       explicitQuestions: questions,
     );
+    ref.read(activeCustomMockProvider.notifier).state = config;
     context.push('/exam/custom', extra: config);
   }
 

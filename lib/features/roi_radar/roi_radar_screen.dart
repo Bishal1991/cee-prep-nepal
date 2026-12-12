@@ -167,18 +167,17 @@ class RoiRadarScreen extends ConsumerWidget {
                                       );
                                       return;
                                     }
-                                    context.push(
-                                      '/exam/custom',
-                                      extra: CustomMockConfig(
-                                        title: '${item.concept.conceptName} Drill',
-                                        questionCount: qs.length,
-                                        durationMinutes: (qs.length * 2).clamp(5, 30),
-                                        negativeMark: 0.0,
-                                        shuffle: false,
-                                        studyMode: true,
-                                        explicitQuestions: qs,
-                                      ),
+                                    final config = CustomMockConfig(
+                                      title: '${item.concept.conceptName} Study',
+                                      questionCount: qs.length,
+                                      durationMinutes: (qs.length * 2).clamp(5, 30),
+                                      negativeMark: 0.0,
+                                      shuffle: false,
+                                      studyMode: true,
+                                      explicitQuestions: qs,
                                     );
+                                    ref.read(activeCustomMockProvider.notifier).state = config;
+                                    context.push('/exam/custom', extra: config);
                                   },
                                   icon: const Icon(Icons.play_arrow_rounded, size: 16),
                                   label: const Text('Practice Topic'),

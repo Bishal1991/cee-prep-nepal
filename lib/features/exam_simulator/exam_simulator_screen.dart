@@ -31,6 +31,7 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
   int _currentIndex = 0;
   final Map<int, int> _selectedAnswers = {};
   final Set<int> _markedForReview = {};
+  final Set<int> _revealedInStudy = {};
   bool _submitted = false;
   bool _studyMode = false;
   int _secondsLeft = 15 * 60;
@@ -213,6 +214,7 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
       studyMode: true,
       explicitQuestions: wrongQs,
     );
+    ref.read(activeCustomMockProvider.notifier).state = config;
     context.pushReplacement('/exam/custom', extra: config);
   }
 
@@ -340,9 +342,20 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
           autofocus: true,
           child: Scaffold(
             appBar: AppBar(
-              title: Text(
-                'Q${_currentIndex + 1} / ${_questions.length}  •  ${q.subjectName}',
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+              title: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Q${_currentIndex + 1} / ${_questions.length}  •  ${q.subjectName}',
+                    style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700),
+                  ),
+                  Text(
+                    _examTitle,
+                    style: const TextStyle(fontSize: 11.5, color: AppColors.muted),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
               ),
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(4),
@@ -421,7 +434,7 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                     padding: const EdgeInsets.only(right: 12),
                     child: FilledButton(
                       onPressed: _confirmSubmit,
-                      child: const Text('Submit'),
+                      child: Text(_studyMode ? 'Finish' : 'Submit'),
                     ),
                   ),
               ],
@@ -532,7 +545,9 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                           final letter = String.fromCharCode(65 + i);
                           final isSelected = selected == i;
                           final isCorrect = i == q.correctIndex;
-                          final showReveal = _submitted || (_studyMode && selected != null);
+                          final showReveal = _submitted ||
+                              (_studyMode &&
+                                  (selected != null || _revealedInStudy.contains(q.id)));
 
                           final isDark = Theme.of(context).brightness == Brightness.dark;
                           Color bg = isDark ? AppColors.darkSurface : AppColors.surface;
@@ -606,8 +621,26 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                           );
                         }),
 
+                        // Study Mode: instant "Reveal Answer" button before guessing
+                        if (!_submitted &&
+                            _studyMode &&
+                            selected == null &&
+                            !_revealedInStudy.contains(q.id)) ...[
+                          const SizedBox(height: 4),
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: OutlinedButton.icon(
+                              onPressed: () => setState(() => _revealedInStudy.add(q.id)),
+                              icon: const Icon(Icons.visibility_outlined, size: 17),
+                              label: const Text('Reveal Answer & Explanation'),
+                            ),
+                          ),
+                        ],
+
                         // High-Yield Explanation after Submit or instant reveal in Study Mode
-                        if (_submitted || (_studyMode && selected != null)) ...[
+                        if (_submitted ||
+                            (_studyMode &&
+                                (selected != null || _revealedInStudy.contains(q.id)))) ...[
                           const SizedBox(height: 12),
                           Container(
                             padding: const EdgeInsets.all(16),

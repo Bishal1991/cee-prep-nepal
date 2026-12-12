@@ -25,6 +25,8 @@ final themeModeProvider =
   return ThemeModeNotifier();
 });
 
+final activeCustomMockProvider = StateProvider<CustomMockConfig?>((ref) => null);
+
 final _router = GoRouter(
   initialLocation: '/',
   routes: [
@@ -35,9 +37,17 @@ final _router = GoRouter(
     GoRoute(
       path: '/exam/custom',
       builder: (context, state) {
-        final config = state.extra as CustomMockConfig? ??
-            const CustomMockConfig(title: 'Custom CEE Mock', questionCount: 20);
-        return ExamSimulatorScreen(customConfig: config);
+        return Consumer(
+          builder: (context, ref, _) {
+            final config = state.extra as CustomMockConfig? ??
+                ref.read(activeCustomMockProvider) ??
+                const CustomMockConfig(title: 'Custom CEE Mock', questionCount: 20);
+            return ExamSimulatorScreen(
+              key: ValueKey('${config.title}-${config.studyMode}-${config.questionCount}'),
+              customConfig: config,
+            );
+          },
+        );
       },
     ),
     GoRoute(

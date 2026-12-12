@@ -111,18 +111,17 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                               );
                               return;
                             }
-                            context.push(
-                              '/exam/custom',
-                              extra: CustomMockConfig(
-                                title: '${c.conceptName} Drill',
-                                questionCount: qs.length,
-                                durationMinutes: (qs.length * 2).clamp(5, 30),
-                                negativeMark: 0.0,
-                                shuffle: false,
-                                studyMode: true,
-                                explicitQuestions: qs,
-                              ),
+                            final config = CustomMockConfig(
+                              title: '${c.conceptName} Study',
+                              questionCount: qs.length,
+                              durationMinutes: (qs.length * 2).clamp(5, 30),
+                              negativeMark: 0.0,
+                              shuffle: false,
+                              studyMode: true,
+                              explicitQuestions: qs,
                             );
+                            ref.read(activeCustomMockProvider.notifier).state = config;
+                            context.push('/exam/custom', extra: config);
                           },
                         ),
                       ))
