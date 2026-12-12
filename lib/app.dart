@@ -4,8 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'core/local_store.dart';
 import 'core/models.dart';
+import 'features/analytics/analytics_screen.dart';
 import 'features/exam_simulator/exam_simulator_screen.dart';
+import 'features/history/history_screen.dart';
 import 'features/home/home_shell.dart';
+import 'features/past_papers/past_papers_screen.dart';
+import 'features/roi_radar/roi_radar_screen.dart';
 
 class ThemeModeNotifier extends StateNotifier<ThemeMode> {
   ThemeModeNotifier({ThemeMode initial = ThemeMode.light, ProgressStore? store})
@@ -31,9 +35,60 @@ final activeCustomMockProvider = StateProvider<CustomMockConfig?>((ref) => null)
 final _router = GoRouter(
   initialLocation: '/',
   routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const HomeShell(),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) =>
+          HomeShell(navigationShell: navigationShell),
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/',
+              builder: (context, state) => PracticeHubView(
+                onOpenAnalytics: () => context.go('/analytics'),
+                onOpenRoi: () => context.go('/roi-radar'),
+                onOpenHistory: () => context.go('/review'),
+                onOpenPastPapers: () => context.go('/past-papers'),
+              ),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/analytics',
+              builder: (context, state) => const AnalyticsScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/roi-radar',
+              builder: (context, state) => RoiRadarScreen(
+                onStartDiagnostic: () => context.push('/exam/1'),
+              ),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/review',
+              builder: (context, state) => HistoryScreen(
+                onStartDiagnostic: () => context.push('/exam/1'),
+              ),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/past-papers',
+              builder: (context, state) => const PastPapersScreen(),
+            ),
+          ],
+        ),
+      ],
     ),
     GoRoute(
       path: '/exam/custom',

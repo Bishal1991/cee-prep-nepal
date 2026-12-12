@@ -6,40 +6,25 @@ import '../../app.dart';
 import '../../core/config.dart';
 import '../../core/models.dart';
 import '../../core/repository.dart';
-import '../analytics/analytics_screen.dart';
 import '../auth/auth_dialog.dart';
 import '../feedback/feedback_dialog.dart';
-import '../history/history_screen.dart';
 import '../mock_builder/custom_mock_sheet.dart';
-import '../past_papers/past_papers_screen.dart';
-import '../roi_radar/roi_radar_screen.dart';
 
-class HomeShell extends ConsumerStatefulWidget {
-  const HomeShell({super.key});
+class HomeShell extends ConsumerWidget {
+  final StatefulNavigationShell navigationShell;
 
-  @override
-  ConsumerState<HomeShell> createState() => _HomeShellState();
-}
+  const HomeShell({super.key, required this.navigationShell});
 
-class _HomeShellState extends ConsumerState<HomeShell> {
-  int _tabIndex = 0;
-
-  void _goToTab(int idx) => setState(() => _tabIndex = idx);
+  void _goToTab(int idx) {
+    navigationShell.goBranch(
+      idx,
+      initialLocation: idx == navigationShell.currentIndex,
+    );
+  }
 
   @override
-  Widget build(BuildContext context) {
-    final pages = [
-      _PracticeHubView(
-        onOpenAnalytics: () => _goToTab(1),
-        onOpenRoi: () => _goToTab(2),
-        onOpenHistory: () => _goToTab(3),
-        onOpenPastPapers: () => _goToTab(4),
-      ),
-      const AnalyticsScreen(),
-      RoiRadarScreen(onStartDiagnostic: () => context.push('/exam/1')),
-      HistoryScreen(onStartDiagnostic: () => context.push('/exam/1')),
-      const PastPapersScreen(),
-    ];
+  Widget build(BuildContext context, WidgetRef ref) {
+    final currentIndex = navigationShell.currentIndex;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -165,7 +150,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
             children: [
               if (isDesktop)
                 NavigationRail(
-                  selectedIndex: _tabIndex,
+                  selectedIndex: currentIndex,
                   onDestinationSelected: _goToTab,
                   extended: constraints.maxWidth >= 1140,
                   backgroundColor: Theme.of(context).colorScheme.surface,
@@ -206,13 +191,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                   alignment: Alignment.topCenter,
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 1020),
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 160),
-                      child: KeyedSubtree(
-                        key: ValueKey(_tabIndex),
-                        child: pages[_tabIndex],
-                      ),
-                    ),
+                    child: navigationShell,
                   ),
                 ),
               ),
@@ -221,7 +200,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           bottomNavigationBar: isDesktop
               ? null
               : NavigationBar(
-                  selectedIndex: _tabIndex,
+                  selectedIndex: currentIndex,
                   onDestinationSelected: _goToTab,
                   backgroundColor: Theme.of(context).colorScheme.surface,
                   indicatorColor: isDark
@@ -261,13 +240,14 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   }
 }
 
-class _PracticeHubView extends ConsumerStatefulWidget {
+class PracticeHubView extends ConsumerStatefulWidget {
   final VoidCallback onOpenAnalytics;
   final VoidCallback onOpenRoi;
   final VoidCallback onOpenHistory;
   final VoidCallback onOpenPastPapers;
 
-  const _PracticeHubView({
+  const PracticeHubView({
+    super.key,
     required this.onOpenAnalytics,
     required this.onOpenRoi,
     required this.onOpenHistory,
@@ -275,10 +255,10 @@ class _PracticeHubView extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<_PracticeHubView> createState() => _PracticeHubViewState();
+  ConsumerState<PracticeHubView> createState() => _PracticeHubViewState();
 }
 
-class _PracticeHubViewState extends ConsumerState<_PracticeHubView> {
+class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
   String _setFilter = 'all';
 
   @override
