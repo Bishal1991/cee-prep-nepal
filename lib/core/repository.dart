@@ -21,10 +21,14 @@ class CeeRepository {
   final Set<int> _bookmarkedQuestionIds = {};
   final List<AttemptRecord> _attemptHistory = [];
   final List<Map<String, dynamic>> _localFlags = [];
+  StudentProfile _profile = StudentProfile.defaults;
   List<Question>? _allPublishedCache;
+
+  StudentProfile get profile => _profile;
 
   Future<void> loadSavedProgress() async {
     final saved = await _store.load();
+    _profile = await _store.loadProfile();
     _localConceptHistory
       ..clear()
       ..addAll(saved.conceptHistory);
@@ -37,6 +41,19 @@ class CeeRepository {
     _attemptHistory
       ..clear()
       ..addAll(saved.attemptHistory);
+  }
+
+  Future<void> updateProfile(StudentProfile next) async {
+    _profile = next;
+    await _store.saveProfile(next);
+  }
+
+  Future<void> resetLocalProgress() async {
+    _localConceptHistory.clear();
+    _mistakeQuestionIds.clear();
+    _bookmarkedQuestionIds.clear();
+    _attemptHistory.clear();
+    await _persistProgress();
   }
 
   Future<void> _persistProgress() {
@@ -548,6 +565,11 @@ final mistakeQuestionsProvider = FutureProvider<List<Question>>((ref) {
 final bookmarkedQuestionsProvider = FutureProvider<List<Question>>((ref) {
   ref.watch(roiRefreshTickProvider);
   return ref.watch(ceeRepositoryProvider).fetchBookmarkedQuestions();
+});
+
+final studentProfileProvider = Provider<StudentProfile>((ref) {
+  ref.watch(roiRefreshTickProvider);
+  return ref.watch(ceeRepositoryProvider).profile;
 });
 
 final authStateProvider = StreamProvider<User?>((ref) {

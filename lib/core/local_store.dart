@@ -66,11 +66,14 @@ abstract class ProgressStore {
   Future<void> save(SavedProgress progress);
   Future<bool> loadDarkMode();
   Future<void> saveDarkMode(bool isDark);
+  Future<StudentProfile> loadProfile();
+  Future<void> saveProfile(StudentProfile profile);
 }
 
 class SharedPrefsProgressStore implements ProgressStore {
   static const _progressKey = 'cee_prep_progress_v1';
   static const _darkModeKey = 'cee_prep_dark_mode_v1';
+  static const _profileKey = 'cee_prep_profile_v1';
 
   @override
   Future<SavedProgress> load() async {
@@ -112,11 +115,33 @@ class SharedPrefsProgressStore implements ProgressStore {
       await prefs.setBool(_darkModeKey, isDark);
     } catch (_) {}
   }
+
+  @override
+  Future<StudentProfile> loadProfile() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_profileKey);
+      if (raw == null || raw.isEmpty) return StudentProfile.defaults;
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      return StudentProfile.fromJson(decoded);
+    } catch (_) {
+      return StudentProfile.defaults;
+    }
+  }
+
+  @override
+  Future<void> saveProfile(StudentProfile profile) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_profileKey, jsonEncode(profile.toJson()));
+    } catch (_) {}
+  }
 }
 
 class InMemoryProgressStore implements ProgressStore {
   SavedProgress _data = SavedProgress.empty;
   bool _dark = false;
+  StudentProfile _profile = StudentProfile.defaults;
 
   @override
   Future<SavedProgress> load() async => _data;
@@ -132,5 +157,13 @@ class InMemoryProgressStore implements ProgressStore {
   @override
   Future<void> saveDarkMode(bool isDark) async {
     _dark = isDark;
+  }
+
+  @override
+  Future<StudentProfile> loadProfile() async => _profile;
+
+  @override
+  Future<void> saveProfile(StudentProfile profile) async {
+    _profile = profile;
   }
 }

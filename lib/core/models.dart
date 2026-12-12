@@ -263,3 +263,50 @@ class AttemptRecord {
     );
   }
 }
+
+class StudentProfile {
+  final String displayName;
+  final String targetProgram;
+  final int targetScore; // out of 200
+  final int dailyGoalQuestions;
+
+  const StudentProfile({
+    this.displayName = '',
+    this.targetProgram = 'MBBS (Scholarship)',
+    this.targetScore = 165,
+    this.dailyGoalQuestions = 40,
+  });
+
+  static const defaults = StudentProfile();
+
+  StudentProfile copyWith({
+    String? displayName,
+    String? targetProgram,
+    int? targetScore,
+    int? dailyGoalQuestions,
+  }) {
+    return StudentProfile(
+      displayName: displayName ?? this.displayName,
+      targetProgram: targetProgram ?? this.targetProgram,
+      targetScore: targetScore ?? this.targetScore,
+      dailyGoalQuestions: dailyGoalQuestions ?? this.dailyGoalQuestions,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'displayName': displayName,
+        'targetProgram': targetProgram,
+        'targetScore': targetScore,
+        'dailyGoalQuestions': dailyGoalQuestions,
+      };
+
+  factory StudentProfile.fromJson(Map<String, dynamic> json) {
+    return StudentProfile(
+      displayName: (json['displayName'] as String?) ?? '',
+      targetProgram: (json['targetProgram'] as String?) ?? 'MBBS (Scholarship)',
+      targetScore: ((json['targetScore'] as num?)?.toInt() ?? 165).clamp(80, 200),
+      dailyGoalQuestions:
+          ((json['dailyGoalQuestions'] as num?)?.toInt() ?? 40).clamp(10, 200),
+    );
+  }
+}

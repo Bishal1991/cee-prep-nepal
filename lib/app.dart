@@ -9,6 +9,7 @@ import 'features/exam_simulator/exam_simulator_screen.dart';
 import 'features/history/history_screen.dart';
 import 'features/home/home_shell.dart';
 import 'features/past_papers/past_papers_screen.dart';
+import 'features/profile/profile_screen.dart';
 
 class ThemeModeNotifier extends StateNotifier<ThemeMode> {
   ThemeModeNotifier({ThemeMode initial = ThemeMode.light, ProgressStore? store})
@@ -87,6 +88,10 @@ final _router = GoRouter(
     GoRoute(
       path: '/roi-radar',
       redirect: (_, __) => '/topics',
+    ),
+    GoRoute(
+      path: '/profile',
+      builder: (context, state) => const ProfileScreen(),
     ),
     GoRoute(
       path: '/exam/custom',

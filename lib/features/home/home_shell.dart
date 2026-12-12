@@ -92,6 +92,14 @@ class HomeShell extends ConsumerWidget {
                     final authAsync = ref.watch(authStateProvider);
                     final user = authAsync.valueOrNull ??
                         Supabase.instance.client.auth.currentUser;
+                    final profile = ref.watch(studentProfileProvider);
+                    final metaName =
+                        (user?.userMetadata?['full_name'] as String?)?.trim();
+                    final label = profile.displayName.isNotEmpty
+                        ? profile.displayName
+                        : (metaName != null && metaName.isNotEmpty)
+                            ? metaName.split(' ').first
+                            : (user?.email ?? 'Profile').split('@').first;
                     return Padding(
                       padding: const EdgeInsets.only(right: 12),
                       child: user != null
@@ -102,46 +110,66 @@ class HomeShell extends ConsumerWidget {
                                 color: accent,
                               ),
                               label: Text(
-                                (user.email ?? 'Account').split('@').first,
-                                style: const TextStyle(fontSize: 12),
+                                label,
+                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                               ),
-                              onPressed: () => showAuthDialog(context),
+                              onPressed: () => context.push('/profile'),
                             )
-                          : TextButton.icon(
-                              onPressed: () => showAuthDialog(context),
-                              icon: const Icon(Icons.person_outline_rounded, size: 18),
-                              label: const Text('Sign in'),
+                          : Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  tooltip: 'Profile & goals',
+                                  onPressed: () => context.push('/profile'),
+                                  icon: const Icon(Icons.account_circle_outlined, size: 21),
+                                ),
+                                TextButton(
+                                  onPressed: () => showAuthDialog(context),
+                                  child: const Text('Sign in'),
+                                ),
+                              ],
                             ),
                     );
                   },
                 ),
               if (!AppConfig.isSupabaseConfigured)
                 Padding(
-                  padding: const EdgeInsets.only(right: 16),
-                  child: Tooltip(
-                    message: 'Local sample MEC CEE data active.',
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? AppColors.primaryDark.withValues(alpha: 0.14)
-                            : AppColors.primarySoft,
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(
-                          color: isDark
-                              ? AppColors.primaryDark.withValues(alpha: 0.35)
-                              : AppColors.primaryBorder,
+                  padding: const EdgeInsets.only(right: 12),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        tooltip: 'Profile & goals',
+                        onPressed: () => context.push('/profile'),
+                        icon: const Icon(Icons.account_circle_outlined, size: 21),
+                      ),
+                      const SizedBox(width: 4),
+                      Tooltip(
+                        message: 'Local sample MEC CEE data active.',
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? AppColors.primaryDark.withValues(alpha: 0.14)
+                                : AppColors.primarySoft,
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color: isDark
+                                  ? AppColors.primaryDark.withValues(alpha: 0.35)
+                                  : AppColors.primaryBorder,
+                            ),
+                          ),
+                          child: Text(
+                            'Demo',
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w600,
+                              color: accent,
+                            ),
+                          ),
                         ),
                       ),
-                      child: Text(
-                        'Demo',
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w600,
-                          color: accent,
-                        ),
-                      ),
-                    ),
+                    ],
                   ),
                 ),
             ],
