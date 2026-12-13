@@ -45,9 +45,14 @@ class _AuthDialogState extends ConsumerState<_AuthDialog> {
     });
 
     try {
+      final webRedirect = kIsWeb
+          ? (Uri.base.path.startsWith('/app')
+              ? '${Uri.base.origin}/app/'
+              : Uri.base.origin)
+          : null;
       await Supabase.instance.client.auth.signInWithOAuth(
         OAuthProvider.google,
-        redirectTo: kIsWeb ? Uri.base.origin : null,
+        redirectTo: webRedirect,
       );
       // On web, the browser redirects to Google and back.
       if (mounted) {

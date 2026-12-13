@@ -6,6 +6,7 @@ import '../../app.dart';
 import '../../core/config.dart';
 import '../../core/models.dart';
 import '../../core/repository.dart';
+import '../../core/widgets/studio_ui.dart';
 import '../auth/auth_dialog.dart';
 import '../feedback/feedback_dialog.dart';
 import '../mock_builder/custom_mock_sheet.dart';
@@ -25,23 +26,227 @@ class HomeShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentIndex = navigationShell.currentIndex;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final accent = isDark ? AppColors.primaryDark : AppColors.primary;
+    final muted = isDark ? AppColors.darkMuted : AppColors.muted;
+
+    final authAsync = ref.watch(authStateProvider);
+    final user = AppConfig.isSupabaseConfigured
+        ? (authAsync.valueOrNull ?? Supabase.instance.client.auth.currentUser)
+        : null;
+    final profile = ref.watch(studentProfileProvider);
+    final overdueCount =
+        ref.watch(conceptInsightsProvider).valueOrNull?.where((c) => c.isOverdue).length ?? 0;
+    final mistakeCount = ref.watch(mistakeQuestionsProvider).valueOrNull?.length ?? 0;
+
+    final metaName = (user?.userMetadata?['full_name'] as String?)?.trim();
+    final displayName = profile.displayName.isNotEmpty
+        ? profile.displayName
+        : (metaName != null && metaName.isNotEmpty)
+            ? metaName
+            : (user?.email != null ? user!.email!.split('@').first : 'CEE Aspirant');
+    final initial = displayName.isNotEmpty ? displayName[0].toUpperCase() : 'C';
+
+    final navItems = <(String, String, IconData, IconData, int?)>[
+      ('Practice', 'Practice', Icons.play_circle_outline_rounded, Icons.play_circle_rounded, null),
+      (
+        'Focus Topics',
+        'Topics',
+        Icons.radar_outlined,
+        Icons.radar_rounded,
+        overdueCount > 0 ? overdueCount : null,
+      ),
+      ('Past Papers', 'Papers', Icons.menu_book_outlined, Icons.menu_book_rounded, null),
+      (
+        'Review',
+        'Review',
+        Icons.history_edu_outlined,
+        Icons.history_edu_rounded,
+        mistakeCount > 0 ? mistakeCount : null,
+      ),
+    ];
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isDesktop = constraints.maxWidth >= 840;
-        final isDark = Theme.of(context).brightness == Brightness.dark;
-        final accent = isDark ? AppColors.primaryDark : AppColors.primary;
+        final isDesktop = constraints.maxWidth >= 880;
 
+        if (isDesktop) {
+          final sidebarBg = isDark ? AppColors.darkSidebar : AppColors.sidebar;
+          return Scaffold(
+            body: Row(
+              children: [
+                // Linear-style frameless left sidebar
+                Container(
+                  width: 242,
+                  color: sidebarBg,
+                  child: SafeArea(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // Brand header
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 16, 12, 12),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 26,
+                                height: 26,
+                                decoration: BoxDecoration(
+                                  color: accent,
+                                  borderRadius: BorderRadius.circular(6.5),
+                                ),
+                                alignment: Alignment.center,
+                                child: Text(
+                                  '+',
+                                  style: TextStyle(
+                                    color: isDark ? AppColors.darkCanvas : Colors.white,
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 16,
+                                    height: 1,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 9),
+                              Expanded(
+                                child: Text(
+                                  'CEE Prep',
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: -0.3,
+                                  ),
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: isDark ? 'Light mode' : 'Dark mode',
+                                visualDensity: VisualDensity.compact,
+                                onPressed: () => ref.read(themeModeProvider.notifier).toggle(),
+                                icon: Icon(
+                                  isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+                                  size: 17,
+                                  color: muted,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // Quick Custom Mock trigger
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 0, 12, 14),
+                          child: _SidebarQuickAction(
+                            label: 'Build custom mock',
+                            icon: Icons.tune_rounded,
+                            onTap: () => showCustomMockBuilder(context),
+                          ),
+                        ),
+
+                        // Navigation items
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(18, 4, 16, 6),
+                          child: Text(
+                            'Workspace',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: muted,
+                            ),
+                          ),
+                        ),
+                        for (var i = 0; i < navItems.length; i++)
+                          _SidebarNavItem(
+                            label: navItems[i].$1,
+                            icon: currentIndex == i ? navItems[i].$4 : navItems[i].$3,
+                            active: currentIndex == i,
+                            badgeCount: navItems[i].$5,
+                            onTap: () => _goToTab(i),
+                          ),
+
+                        const Spacer(),
+
+                        // Quiet secondary actions
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: _SidebarNavItem(
+                            label: 'Send feedback',
+                            icon: Icons.chat_bubble_outline_rounded,
+                            active: false,
+                            compact: true,
+                            onTap: () => showFeedbackDialog(context),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Divider(height: 1, color: theme.dividerColor),
+
+                        // Bottom Student Profile / Sign-in Footer
+                        Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              _SidebarProfileTile(
+                                initial: initial,
+                                name: displayName,
+                                subtitle: user != null
+                                    ? 'Target ${profile.targetScore}/200 · Synced'
+                                    : 'Target ${profile.targetScore}/200 · Local',
+                                isSynced: user != null,
+                                onTap: () => context.push('/profile'),
+                              ),
+                              if (user == null && AppConfig.isSupabaseConfigured) ...[
+                                const SizedBox(height: 6),
+                                SizedBox(
+                                  height: 34,
+                                  child: OutlinedButton.icon(
+                                    style: OutlinedButton.styleFrom(
+                                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                                      textStyle: const TextStyle(
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    onPressed: () => showAuthDialog(context),
+                                    icon: const Icon(Icons.login_rounded, size: 15),
+                                    label: const Text('Sign in to sync'),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                VerticalDivider(width: 1, thickness: 1, color: theme.dividerColor),
+
+                // Pure workspace canvas
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 960),
+                      child: navigationShell,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        // Mobile layout: sleek 54px top bar + custom hairline bottom bar
         return Scaffold(
           appBar: AppBar(
+            toolbarHeight: 54,
             title: Row(
               children: [
                 Container(
-                  width: 28,
-                  height: 28,
+                  width: 26,
+                  height: 26,
                   decoration: BoxDecoration(
                     color: accent,
-                    borderRadius: BorderRadius.circular(7),
+                    borderRadius: BorderRadius.circular(6.5),
                   ),
                   alignment: Alignment.center,
                   child: Text(
@@ -49,211 +254,375 @@ class HomeShell extends ConsumerWidget {
                     style: TextStyle(
                       color: isDark ? AppColors.darkCanvas : Colors.white,
                       fontWeight: FontWeight.w800,
-                      fontSize: 17,
+                      fontSize: 16,
                       height: 1,
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 9),
                 const Text(
-                  'CEE Prep Nepal',
+                  'CEE Prep',
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
-                    fontSize: 15.5,
-                    letterSpacing: -0.2,
+                    fontSize: 15,
+                    letterSpacing: -0.25,
                   ),
                 ),
               ],
             ),
             actions: [
-              if (isDesktop)
-                TextButton.icon(
-                  onPressed: () => showFeedbackDialog(context),
-                  icon: const Icon(Icons.chat_bubble_outline_rounded, size: 16),
-                  label: const Text('Feedback'),
-                )
-              else
-                IconButton(
-                  tooltip: 'Send feedback',
-                  onPressed: () => showFeedbackDialog(context),
-                  icon: const Icon(Icons.chat_bubble_outline_rounded, size: 20),
-                ),
               IconButton(
-                tooltip: isDark ? 'Switch to light mode' : 'Switch to dark mode',
+                tooltip: isDark ? 'Light mode' : 'Dark mode',
                 onPressed: () => ref.read(themeModeProvider.notifier).toggle(),
                 icon: Icon(
                   isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-                  size: 20,
+                  size: 19,
                 ),
               ),
-              if (AppConfig.isSupabaseConfigured)
-                Builder(
-                  builder: (context) {
-                    final authAsync = ref.watch(authStateProvider);
-                    final user = authAsync.valueOrNull ??
-                        Supabase.instance.client.auth.currentUser;
-                    final profile = ref.watch(studentProfileProvider);
-                    final metaName =
-                        (user?.userMetadata?['full_name'] as String?)?.trim();
-                    final label = profile.displayName.isNotEmpty
-                        ? profile.displayName
-                        : (metaName != null && metaName.isNotEmpty)
-                            ? metaName.split(' ').first
-                            : (user?.email ?? 'Profile').split('@').first;
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 12),
-                      child: user != null
-                          ? ActionChip(
-                              avatar: Icon(
-                                Icons.cloud_done_outlined,
-                                size: 15,
-                                color: accent,
-                              ),
-                              label: Text(
-                                label,
-                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-                              ),
-                              onPressed: () => context.push('/profile'),
-                            )
-                          : Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                IconButton(
-                                  tooltip: 'Profile & goals',
-                                  onPressed: () => context.push('/profile'),
-                                  icon: const Icon(Icons.account_circle_outlined, size: 21),
-                                ),
-                                TextButton(
-                                  onPressed: () => showAuthDialog(context),
-                                  child: const Text('Sign in'),
-                                ),
-                              ],
-                            ),
-                    );
-                  },
+              if (user == null && AppConfig.isSupabaseConfigured)
+                TextButton(
+                  onPressed: () => showAuthDialog(context),
+                  child: const Text('Sign in'),
                 ),
-              if (!AppConfig.isSupabaseConfigured)
-                Padding(
-                  padding: const EdgeInsets.only(right: 12),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        tooltip: 'Profile & goals',
-                        onPressed: () => context.push('/profile'),
-                        icon: const Icon(Icons.account_circle_outlined, size: 21),
+              Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: () => context.push('/profile'),
+                  child: Container(
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? AppColors.primaryDark.withValues(alpha: 0.16)
+                          : AppColors.primarySoft,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: isDark
+                            ? AppColors.primaryDark.withValues(alpha: 0.35)
+                            : AppColors.primaryBorder,
                       ),
-                      const SizedBox(width: 4),
-                      Tooltip(
-                        message: 'Local sample MEC CEE data active.',
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: isDark
-                                ? AppColors.primaryDark.withValues(alpha: 0.14)
-                                : AppColors.primarySoft,
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(
-                              color: isDark
-                                  ? AppColors.primaryDark.withValues(alpha: 0.35)
-                                  : AppColors.primaryBorder,
-                            ),
-                          ),
-                          child: Text(
-                            'Demo',
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w600,
-                              color: accent,
-                            ),
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      initial,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: accent,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          body: navigationShell,
+          bottomNavigationBar: Container(
+            decoration: BoxDecoration(
+              color: isDark ? AppColors.darkSidebar : AppColors.surface,
+              border: Border(top: BorderSide(color: theme.dividerColor)),
+            ),
+            child: SafeArea(
+              top: false,
+              child: SizedBox(
+                height: 58,
+                child: Row(
+                  children: [
+                    for (var i = 0; i < navItems.length; i++)
+                      Expanded(
+                        child: InkWell(
+                          onTap: () => _goToTab(i),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                currentIndex == i ? navItems[i].$4 : navItems[i].$3,
+                                size: 21,
+                                color: currentIndex == i ? accent : muted,
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                navItems[i].$2,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight:
+                                      currentIndex == i ? FontWeight.w600 : FontWeight.w500,
+                                  color: currentIndex == i ? accent : muted,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-          body: Row(
-            children: [
-              if (isDesktop)
-                NavigationRail(
-                  selectedIndex: currentIndex,
-                  onDestinationSelected: _goToTab,
-                  extended: constraints.maxWidth >= 1140,
-                  backgroundColor: Theme.of(context).colorScheme.surface,
-                  indicatorColor: isDark
-                      ? AppColors.primaryDark.withValues(alpha: 0.16)
-                      : AppColors.primarySoft,
-                  destinations: [
-                    NavigationRailDestination(
-                      icon: const Icon(Icons.play_circle_outline_rounded, size: 20),
-                      selectedIcon: Icon(Icons.play_circle_rounded, size: 20, color: accent),
-                      label: const Text('Practice'),
-                    ),
-                    NavigationRailDestination(
-                      icon: const Icon(Icons.radar_outlined, size: 20),
-                      selectedIcon: Icon(Icons.radar_rounded, size: 20, color: accent),
-                      label: const Text('Focus Topics'),
-                    ),
-                    NavigationRailDestination(
-                      icon: const Icon(Icons.menu_book_outlined, size: 20),
-                      selectedIcon: Icon(Icons.menu_book_rounded, size: 20, color: accent),
-                      label: const Text('Past Papers'),
-                    ),
-                    NavigationRailDestination(
-                      icon: const Icon(Icons.history_edu_outlined, size: 20),
-                      selectedIcon: Icon(Icons.history_edu_rounded, size: 20, color: accent),
-                      label: const Text('Review'),
-                    ),
                   ],
                 ),
-              if (isDesktop) VerticalDivider(width: 1, color: Theme.of(context).dividerColor),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _SidebarQuickAction extends StatefulWidget {
+  final String label;
+  final IconData icon;
+  final VoidCallback onTap;
+
+  const _SidebarQuickAction({
+    required this.label,
+    required this.icon,
+    required this.onTap,
+  });
+
+  @override
+  State<_SidebarQuickAction> createState() => _SidebarQuickActionState();
+}
+
+class _SidebarQuickActionState extends State<_SidebarQuickAction> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final bg = _hovered
+        ? (isDark ? AppColors.darkHover : AppColors.hover)
+        : (isDark ? AppColors.darkSurface : AppColors.surface);
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 110),
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+          decoration: BoxDecoration(
+            color: bg,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: theme.dividerColor),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                widget.icon,
+                size: 15,
+                color: isDark ? AppColors.primaryDark : AppColors.primary,
+              ),
+              const SizedBox(width: 8),
               Expanded(
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1020),
-                    child: navigationShell,
+                child: Text(
+                  widget.label,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: theme.colorScheme.onSurface,
                   ),
                 ),
               ),
             ],
           ),
-          bottomNavigationBar: isDesktop
-              ? null
-              : NavigationBar(
-                  selectedIndex: currentIndex,
-                  onDestinationSelected: _goToTab,
-                  backgroundColor: Theme.of(context).colorScheme.surface,
-                  indicatorColor: isDark
+        ),
+      ),
+    );
+  }
+}
+
+class _SidebarNavItem extends StatefulWidget {
+  final String label;
+  final IconData icon;
+  final bool active;
+  final int? badgeCount;
+  final bool compact;
+  final VoidCallback onTap;
+
+  const _SidebarNavItem({
+    required this.label,
+    required this.icon,
+    required this.active,
+    this.badgeCount,
+    this.compact = false,
+    required this.onTap,
+  });
+
+  @override
+  State<_SidebarNavItem> createState() => _SidebarNavItemState();
+}
+
+class _SidebarNavItemState extends State<_SidebarNavItem> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final accent = isDark ? AppColors.primaryDark : AppColors.primary;
+    final muted = isDark ? AppColors.darkMuted : AppColors.muted;
+
+    final activeBg = isDark ? AppColors.darkSurface : AppColors.surface;
+    final hoverBg = isDark ? AppColors.darkHover : AppColors.hover;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: widget.compact ? 0 : 10, vertical: 1.5),
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 110),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: widget.active
+                  ? activeBg
+                  : (_hovered ? hoverBg : Colors.transparent),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(
+                color: widget.active ? theme.dividerColor : Colors.transparent,
+              ),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  widget.icon,
+                  size: 17,
+                  color: widget.active
+                      ? accent
+                      : (_hovered ? theme.colorScheme.onSurface : muted),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    widget.label,
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: widget.active ? FontWeight.w600 : FontWeight.w500,
+                      color: widget.active
+                          ? theme.colorScheme.onSurface
+                          : (_hovered ? theme.colorScheme.onSurface : muted),
+                    ),
+                  ),
+                ),
+                if (widget.badgeCount != null)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                    decoration: BoxDecoration(
+                      color: isDark ? AppColors.darkCanvas : AppColors.canvas,
+                      borderRadius: BorderRadius.circular(5),
+                      border: Border.all(color: theme.dividerColor),
+                    ),
+                    child: Text(
+                      '${widget.badgeCount}',
+                      style: AppColors.mono(fontSize: 10.5, color: muted),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SidebarProfileTile extends StatefulWidget {
+  final String initial;
+  final String name;
+  final String subtitle;
+  final bool isSynced;
+  final VoidCallback onTap;
+
+  const _SidebarProfileTile({
+    required this.initial,
+    required this.name,
+    required this.subtitle,
+    required this.isSynced,
+    required this.onTap,
+  });
+
+  @override
+  State<_SidebarProfileTile> createState() => _SidebarProfileTileState();
+}
+
+class _SidebarProfileTileState extends State<_SidebarProfileTile> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final accent = isDark ? AppColors.primaryDark : AppColors.primary;
+    final muted = isDark ? AppColors.darkMuted : AppColors.muted;
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 110),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+          decoration: BoxDecoration(
+            color: _hovered
+                ? (isDark ? AppColors.darkHover : AppColors.hover)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 30,
+                height: 30,
+                decoration: BoxDecoration(
+                  color: isDark
                       ? AppColors.primaryDark.withValues(alpha: 0.16)
                       : AppColors.primarySoft,
-                  destinations: [
-                    NavigationDestination(
-                      icon: const Icon(Icons.play_circle_outline_rounded),
-                      selectedIcon: Icon(Icons.play_circle_rounded, color: accent),
-                      label: 'Practice',
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: isDark
+                        ? AppColors.primaryDark.withValues(alpha: 0.35)
+                        : AppColors.primaryBorder,
+                  ),
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  widget.initial,
+                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: accent),
+                ),
+              ),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.name,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: theme.colorScheme.onSurface,
+                      ),
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    NavigationDestination(
-                      icon: const Icon(Icons.radar_outlined),
-                      selectedIcon: Icon(Icons.radar_rounded, color: accent),
-                      label: 'Topics',
-                    ),
-                    NavigationDestination(
-                      icon: const Icon(Icons.menu_book_outlined),
-                      selectedIcon: Icon(Icons.menu_book_rounded, color: accent),
-                      label: 'Papers',
-                    ),
-                    NavigationDestination(
-                      icon: const Icon(Icons.history_edu_outlined),
-                      selectedIcon: Icon(Icons.history_edu_rounded, color: accent),
-                      label: 'Review',
+                    Text(
+                      widget.subtitle,
+                      style: TextStyle(fontSize: 11, color: muted),
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
-        );
-      },
+              ),
+              Icon(Icons.chevron_right_rounded, size: 16, color: muted),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -298,22 +667,22 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
     final muted = isDark ? AppColors.darkMuted : AppColors.muted;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 28, 24, 48),
+      padding: const EdgeInsets.fromLTRB(32, 32, 32, 56),
       children: [
-        // 1. Focused Header
+        // 1. Clean Studio Header
         LayoutBuilder(
           builder: (context, constraints) {
-            final wide = constraints.maxWidth >= 700;
+            final wide = constraints.maxWidth >= 660;
             final headingBlock = Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Practice',
                   style: theme.textTheme.headlineMedium?.copyWith(
-                    fontSize: wide ? 28 : 24,
+                    fontSize: wide ? 27 : 23,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 5),
                 Text(
                   '$totalBankCount verified MEC CEE MCQs (2073–2082 BS) · +1 / -0.25 marking',
                   style: theme.textTheme.bodyMedium?.copyWith(color: muted),
@@ -327,12 +696,12 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
               children: [
                 FilledButton.icon(
                   onPressed: () => context.push('/exam/1'),
-                  icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                  icon: const Icon(Icons.play_arrow_rounded, size: 17),
                   label: Text(attempts.isEmpty ? 'Start 15-min diagnostic' : 'Quick 15-min drill'),
                 ),
                 OutlinedButton.icon(
                   onPressed: () => showCustomMockBuilder(context),
-                  icon: const Icon(Icons.tune_rounded, size: 17),
+                  icon: const Icon(Icons.tune_rounded, size: 16),
                   label: const Text('Custom mock'),
                 ),
               ],
@@ -358,15 +727,15 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
             );
           },
         ),
-        const SizedBox(height: 22),
+        const SizedBox(height: 24),
 
-        // 2. Live Progress Strip (Purely real student metrics)
+        // 2. Live Progress Strip
         _InlineMetricRail(
           items: [
             _MetricCellData(
               label: 'Questions practiced',
               value: '$attemptedTotal / $totalBankCount',
-              actionHint: 'See focus topics',
+              actionHint: 'Focus topics',
               onTap: widget.onOpenTopics,
             ),
             _MetricCellData(
@@ -386,37 +755,25 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
             _MetricCellData(
               label: 'Completed mocks',
               value: '${attempts.length}',
-              actionHint: 'Past papers & logs',
+              actionHint: attempts.isEmpty ? 'Browse papers' : 'View history',
               onTap: attempts.isEmpty ? widget.onOpenPastPapers : widget.onOpenHistory,
             ),
           ],
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 34),
 
-        // 3. Practice & Mock Sets with Single Mode Toggle
+        // 3. Practice & Mock Sets with Studio Segmented Control + Quiet Filter Pills
         LayoutBuilder(
           builder: (context, constraints) {
-            final wide = constraints.maxWidth >= 660;
+            final wide = constraints.maxWidth >= 600;
             final title = Text('Mock & Past Paper Sets', style: theme.textTheme.titleLarge);
-            final modeToggle = SegmentedButton<bool>(
-              style: ButtonStyle(
-                visualDensity: VisualDensity.compact,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
+            final modeToggle = StudioSegmentedControl<bool>(
               segments: const [
-                ButtonSegment(
-                  value: false,
-                  icon: Icon(Icons.timer_outlined, size: 15),
-                  label: Text('Timed Exam'),
-                ),
-                ButtonSegment(
-                  value: true,
-                  icon: Icon(Icons.menu_book_rounded, size: 15),
-                  label: Text('Study Mode'),
-                ),
+                StudioSegment(value: false, label: 'Timed Exam', icon: Icons.timer_outlined),
+                StudioSegment(value: true, label: 'Study Mode', icon: Icons.menu_book_rounded),
               ],
-              selected: {_studyMode},
-              onSelectionChanged: (s) => setState(() => _studyMode = s.first),
+              selected: _studyMode,
+              onChanged: (v) => setState(() => _studyMode = v),
             );
 
             if (wide) {
@@ -437,25 +794,18 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
             );
           },
         ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            for (final item in const [
-              ('all', 'All'),
-              ('past_paper', 'Past papers'),
-              ('predicted_mock', 'Predicted'),
-              ('high_yield_drill', 'Drills'),
-            ])
-              ChoiceChip(
-                label: Text(item.$2),
-                selected: _setFilter == item.$1,
-                onSelected: (_) => setState(() => _setFilter = item.$1),
-              ),
-          ],
-        ),
         const SizedBox(height: 12),
+        StudioFilterBar<String>(
+          items: const [
+            ('all', 'All sets'),
+            ('past_paper', 'Past papers'),
+            ('predicted_mock', 'Predicted'),
+            ('high_yield_drill', 'Drills'),
+          ],
+          selected: _setFilter,
+          onSelected: (v) => setState(() => _setFilter = v),
+        ),
+        const SizedBox(height: 14),
         setsAsync.when(
           loading: () => const Padding(
             padding: EdgeInsets.all(32),
@@ -493,7 +843,7 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
             );
           },
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 34),
 
         // 4. Subject Practice Matrix
         Row(
@@ -503,7 +853,7 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
             ),
             TextButton.icon(
               onPressed: () => showCustomMockBuilder(context),
-              icon: const Icon(Icons.tune_rounded, size: 16),
+              icon: const Icon(Icons.tune_rounded, size: 15),
               label: const Text('Multi-subject mix'),
             ),
           ],
@@ -514,23 +864,10 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
 
         // 5. Quiet Hairline Footer Strip
         Divider(height: 1, color: theme.dividerColor),
-        const SizedBox(height: 16),
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 16,
-          runSpacing: 10,
-          children: [
-            Text(
-              'MEC CEE 200-mark blueprint: Physics 50 · Chemistry 50 · Botany 40 · Zoology 40 · MAT 20',
-              style: theme.textTheme.bodySmall,
-            ),
-            TextButton.icon(
-              onPressed: () => showFeedbackDialog(context),
-              icon: const Icon(Icons.chat_bubble_outline_rounded, size: 15),
-              label: const Text('Send feedback'),
-            ),
-          ],
+        const SizedBox(height: 14),
+        Text(
+          'MEC CEE 200-mark blueprint · Physics 50 · Chemistry 50 · Botany 40 · Zoology 40 · MAT 20',
+          style: theme.textTheme.bodySmall,
         ),
       ],
     );
@@ -563,50 +900,43 @@ class _InlineMetricRail extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final accent = isDark ? AppColors.primaryDark : AppColors.primary;
+    final muted = isDark ? AppColors.darkMuted : AppColors.muted;
 
     Widget buildCell(_MetricCellData item) {
-      return InkWell(
+      return StudioHoverRow(
         onTap: item.onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      item.label,
-                      style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
-                      overflow: TextOverflow.ellipsis,
-                    ),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    item.label,
+                    style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  Icon(
-                    Icons.arrow_forward_rounded,
-                    size: 14,
-                    color: isDark ? AppColors.darkMuted : AppColors.muted,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              Text(
-                item.value,
-                style: AppColors.mono(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: item.highlight
-                      ? AppColors.warning
-                      : theme.colorScheme.onSurface,
                 ),
+                Icon(Icons.arrow_forward_rounded, size: 13, color: muted),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              item.value,
+              style: AppColors.mono(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: item.highlight ? AppColors.warning : theme.colorScheme.onSurface,
               ),
-              const SizedBox(height: 2),
-              Text(
-                item.actionHint,
-                style: TextStyle(fontSize: 11.5, color: accent, fontWeight: FontWeight.w500),
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              item.actionHint,
+              style: TextStyle(fontSize: 11.5, color: accent, fontWeight: FontWeight.w500),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
         ),
       );
     }
@@ -615,7 +945,7 @@ class _InlineMetricRail extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          if (constraints.maxWidth >= 680) {
+          if (constraints.maxWidth >= 660) {
             return IntrinsicHeight(
               child: Row(
                 children: [
@@ -673,115 +1003,97 @@ class _ExamSetRow extends StatelessWidget {
       'predicted_mock' => 'Predicted',
       _ => 'Drill',
     };
-    final tagBg = isDark ? AppColors.darkCanvas : AppColors.canvas;
+    final tagBg = isDark ? AppColors.darkSidebar : AppColors.sidebar;
     final tagFg = examSet.setType == 'predicted_mock'
         ? AppColors.warning
         : (isDark ? AppColors.darkMuted : AppColors.inkSecondary);
     final route = studyMode ? '/exam/${examSet.id}?mode=study' : '/exam/${examSet.id}';
 
-    return InkWell(
+    return StudioHoverRow(
       onTap: () => context.push(route),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-        child: LayoutBuilder(
-          builder: (context, c) {
-            final compact = c.maxWidth < 600;
-            final meta = Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(
-                      examSet.title,
-                      style: theme.textTheme.titleMedium?.copyWith(fontSize: 15),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: tagBg,
-                        borderRadius: BorderRadius.circular(5),
-                        border: Border.all(color: theme.dividerColor),
-                      ),
-                      child: Text(
-                        tagLabel,
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: tagFg),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  examSet.description,
-                  style: theme.textTheme.bodySmall,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            );
-
-            final actionButton = FilledButton.tonal(
-              style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                visualDensity: VisualDensity.compact,
-              ),
-              onPressed: () => context.push(route),
-              child: Text(studyMode ? 'Study' : 'Start'),
-            );
-
-            final controls = Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  studyMode
-                      ? '${examSet.questionCount} Qs · Untimed'
-                      : '${examSet.questionCount} Qs · ${examSet.durationMinutes}m',
-                  style: AppColors.mono(
-                    fontSize: 12,
-                    color: isDark ? AppColors.darkMuted : AppColors.muted,
-                  ),
-                ),
-                const SizedBox(width: 14),
-                actionButton,
-              ],
-            );
-
-            if (compact) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final compact = c.maxWidth < 580;
+          final meta = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  meta,
-                  const SizedBox(height: 10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        studyMode
-                            ? '${examSet.questionCount} Qs · Untimed'
-                            : '${examSet.questionCount} Qs · ${examSet.durationMinutes}m',
-                        style: AppColors.mono(
-                          fontSize: 12,
-                          color: isDark ? AppColors.darkMuted : AppColors.muted,
-                        ),
-                      ),
-                      actionButton,
-                    ],
+                  Text(
+                    examSet.title,
+                    style: theme.textTheme.titleMedium?.copyWith(fontSize: 14.5),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: tagBg,
+                      borderRadius: BorderRadius.circular(5),
+                      border: Border.all(color: theme.dividerColor),
+                    ),
+                    child: Text(
+                      tagLabel,
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: tagFg),
+                    ),
                   ),
                 ],
-              );
-            }
+              ),
+              const SizedBox(height: 2),
+              Text(
+                examSet.description,
+                style: theme.textTheme.bodySmall,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          );
 
-            return Row(
+          final actionButton = OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
+              visualDensity: VisualDensity.compact,
+            ),
+            onPressed: () => context.push(route),
+            child: Text(studyMode ? 'Study' : 'Start'),
+          );
+
+          final countText = Text(
+            studyMode
+                ? '${examSet.questionCount} Qs · Untimed'
+                : '${examSet.questionCount} Qs · ${examSet.durationMinutes}m',
+            style: AppColors.mono(
+              fontSize: 12,
+              color: isDark ? AppColors.darkMuted : AppColors.muted,
+            ),
+          );
+
+          if (compact) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(child: meta),
-                const SizedBox(width: 16),
-                controls,
+                meta,
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [countText, actionButton],
+                ),
               ],
             );
-          },
-        ),
+          }
+
+          return Row(
+            children: [
+              Expanded(child: meta),
+              const SizedBox(width: 16),
+              countText,
+              const SizedBox(width: 14),
+              actionButton,
+            ],
+          );
+        },
       ),
     );
   }
@@ -937,7 +1249,7 @@ class _SubjectMatrixCard extends ConsumerWidget {
                                       ),
                                     ),
                                     Text(
-                                      '${qs.first.chapterName}  •  ${qs.length} Q${qs.length == 1 ? '' : 's'}',
+                                      '${qs.first.chapterName} · ${qs.length} Q${qs.length == 1 ? '' : 's'}',
                                       style: theme.textTheme.bodySmall,
                                     ),
                                   ],
@@ -955,7 +1267,7 @@ class _SubjectMatrixCard extends ConsumerWidget {
                               const SizedBox(width: 4),
                               OutlinedButton(
                                 style: OutlinedButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                                   visualDensity: VisualDensity.compact,
                                 ),
                                 onPressed: () => launchFromSheet(
@@ -964,7 +1276,7 @@ class _SubjectMatrixCard extends ConsumerWidget {
                                   qs,
                                   studyMode: false,
                                 ),
-                                child: const Text('Timed drill'),
+                                child: const Text('Drill'),
                               ),
                             ],
                           ),
@@ -1011,24 +1323,36 @@ class _SubjectMatrixCard extends ConsumerWidget {
                     final subQs = all.where((q) => q.subjectName == sub.name).toList();
                     final topicCount = subQs.map((q) => q.conceptName).toSet().length;
 
-                    return Padding(
+                    return StudioHoverRow(
+                      onTap: subQs.isEmpty
+                          ? null
+                          : () => _launchQuestions(
+                                context,
+                                ref,
+                                studyMode
+                                    ? '${sub.name} Untimed Study (${subQs.length} Qs)'
+                                    : '${sub.name} 20-Q Timed Drill',
+                                subQs,
+                                studyMode: studyMode,
+                                maxCount: studyMode ? null : 20,
+                              ),
                       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
                       child: LayoutBuilder(
                         builder: (context, c) {
-                          final compact = c.maxWidth < 600;
+                          final compact = c.maxWidth < 580;
                           final left = Row(
                             children: [
                               Container(
-                                width: 34,
-                                height: 34,
+                                width: 32,
+                                height: 32,
                                 decoration: BoxDecoration(
-                                  color: isDark ? AppColors.darkCanvas : AppColors.canvas,
-                                  borderRadius: BorderRadius.circular(8),
+                                  color: isDark ? AppColors.darkSidebar : AppColors.sidebar,
+                                  borderRadius: BorderRadius.circular(7.5),
                                   border: Border.all(color: theme.dividerColor),
                                 ),
                                 child: Icon(
                                   sub.icon,
-                                  size: 18,
+                                  size: 16,
                                   color: isDark ? AppColors.darkInk : AppColors.inkSecondary,
                                 ),
                               ),
@@ -1058,7 +1382,7 @@ class _SubjectMatrixCard extends ConsumerWidget {
                           );
 
                           final buttons = Wrap(
-                            spacing: 8,
+                            spacing: 6,
                             runSpacing: 6,
                             children: [
                               TextButton(
@@ -1067,9 +1391,9 @@ class _SubjectMatrixCard extends ConsumerWidget {
                                     : () => _openTopicSheet(context, ref, sub, subQs),
                                 child: const Text('Topics'),
                               ),
-                              FilledButton.tonal(
-                                style: FilledButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              OutlinedButton(
+                                style: OutlinedButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                                   visualDensity: VisualDensity.compact,
                                 ),
                                 onPressed: subQs.isEmpty

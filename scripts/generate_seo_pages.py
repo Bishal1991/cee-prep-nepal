@@ -453,7 +453,7 @@ def render_page(
       <nav class="nav-links" aria-label="Primary">
         <a href="/papers/"{papers_cls}>Past Papers</a>
         <a href="/subjects/"{subjects_cls}>Subjects</a>
-        <a class="btn-primary" href="/">Launch Mock Simulator &rarr;</a>
+        <a class="btn-primary" href="/app/">Launch Mock Simulator &rarr;</a>
       </nav>
     </div>
   </header>
@@ -468,7 +468,7 @@ def render_page(
         <strong>CEE Prep Nepal</strong> &mdash; Free MEC CEE Past Paper Analyzer, Mock Simulator (-0.25) &amp; Personal ROI Study Radar.
       </div>
       <div class="nav-links">
-        <a href="/">Exam Simulator</a>
+        <a href="/app/">Exam Simulator</a>
         <a href="/papers/">All Past Papers</a>
         <a href="/subjects/physics/">Physics</a>
         <a href="/subjects/chemistry/">Chemistry</a>
@@ -604,7 +604,7 @@ def main() -> None:
       <h1>{esc(paper_title)}</h1>
       <p>Review every recalled question with detailed explanations below, or launch the timed MEC CEE simulator with -0.25 negative marking and Personal ROI Radar tracking.</p>
       <div class="hero-actions">
-        <a class="btn-white" href="/">Take Timed Mock in App &rarr;</a>
+        <a class="btn-white" href="/app/">Take Timed Mock in App &rarr;</a>
         <a class="btn-outline" href="/papers/">Browse All 15 Past Papers</a>
       </div>
     </section>
@@ -687,7 +687,7 @@ def main() -> None:
       <h1>Nepal MEC CEE, IOM, BPKIHS, KU &amp; MOE Past Papers</h1>
       <p>Browse solved memory-based medical entrance past papers from 2073 BS to 2082 BS with instant answer explanations, or practice under real -0.25 negative marking in the interactive simulator.</p>
       <div class="hero-actions">
-        <a class="btn-white" href="/">Open Interactive Exam Simulator &rarr;</a>
+        <a class="btn-white" href="/app/">Open Interactive Exam Simulator &rarr;</a>
         <a class="btn-outline" href="/subjects/">Browse by Subject</a>
       </div>
     </section>
@@ -775,7 +775,7 @@ def main() -> None:
       <h1>MEC CEE {esc(sub_name)} Past Questions &amp; High-Yield Topics</h1>
       <p>{esc(meta["summary"])} Review the most frequently tested concepts and latest memory-based MCQs below, or drill all {total_sub} {esc(sub_name)} questions in our interactive simulator.</p>
       <div class="hero-actions">
-        <a class="btn-white" href="/">Practice All {total_sub} {esc(sub_name)} MCQs &rarr;</a>
+        <a class="btn-white" href="/app/">Practice All {total_sub} {esc(sub_name)} MCQs &rarr;</a>
         <a class="btn-outline" href="/papers/">Browse Past Papers</a>
       </div>
     </section>
@@ -791,7 +791,7 @@ def main() -> None:
     <section class="card" style="margin-top:24px;text-align:center;align-items:center;padding:24px;">
       <h3>Want to drill all {total_sub} {esc(sub_name)} MCQs with ROI Radar tracking?</h3>
       <p>Use Custom Mock Builder or Topic-Wise Study Mode in the free CEE Prep Nepal web app.</p>
-      <a class="btn-primary" href="/" style="margin-top:8px;">Open {esc(sub_name)} Study Mode &rarr;</a>
+      <a class="btn-primary" href="/app/" style="margin-top:8px;">Open {esc(sub_name)} Study Mode &rarr;</a>
     </section>
 
     <h2 class="section-title">Other MEC CEE Subjects</h2>
@@ -831,7 +831,7 @@ def main() -> None:
       <h1>MEC CEE Syllabus &amp; Subject-Wise Past Paper MCQs</h1>
       <p>Master Physics (50), Chemistry (50), Botany (40), Zoology (40), and MAT (20) with high-yield topic frequency analysis and {total_questions} verified past paper questions.</p>
       <div class="hero-actions">
-        <a class="btn-white" href="/">Build Custom Subject Mock &rarr;</a>
+        <a class="btn-white" href="/app/">Build Custom Subject Mock &rarr;</a>
         <a class="btn-outline" href="/papers/">View Past Papers by Year</a>
       </div>
     </section>

@@ -43,9 +43,8 @@ python scripts/compute_predictions.py scripts/sample_bank.json
 ---
 
 ## 4. Deploy Free as a PWA (Cloudflare Pages)
+Run the combined site build script, which places the native landing page at `/` and the compiled Flutter Web app at `/app/`:
 ```powershell
-flutter build web --release `
-  --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co `
-  --dart-define=SUPABASE_ANON_KEY=YOUR_ANON_KEY
+.\scripts\build_site.ps1 -SupabaseUrl "https://YOUR_PROJECT.supabase.co" -SupabaseAnonKey "YOUR_ANON_KEY"
 ```
-Upload the `build/web` directory to **Cloudflare Pages** (or connect your GitHub repo). Students on Android/iOS can tap **"Add to Home Screen"** to install it like a native app.
+Upload the **`build/dist`** directory to **Cloudflare Pages** (or set build command `bash scripts/build_site.sh` and output directory `build/dist`). Students on Android/iOS can tap **"Add to Home Screen"** to install it like a native app.

@@ -6,6 +6,7 @@ import '../../app.dart';
 import '../../core/demo_data.dart';
 import '../../core/models.dart';
 import '../../core/repository.dart';
+import '../../core/widgets/studio_ui.dart';
 
 enum _TopicSortMode { priority, frequency }
 
@@ -60,16 +61,16 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
     final subjects = ['All', ...DemoData.subjects.map((s) => s.name)];
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 48),
+      padding: const EdgeInsets.fromLTRB(32, 32, 32, 56),
       children: [
         LayoutBuilder(
           builder: (context, constraints) {
-            final wide = constraints.maxWidth >= 680;
+            final wide = constraints.maxWidth >= 660;
             final header = Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Focus Topics', style: theme.textTheme.headlineMedium),
-                const SizedBox(height: 4),
+                const SizedBox(height: 5),
                 Text(
                   'Topics most likely to appear in CEE, ordered by what will raise your score fastest.',
                   style: theme.textTheme.bodyMedium?.copyWith(color: muted),
@@ -77,21 +78,21 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
               ],
             );
 
-            final switcher = SegmentedButton<_TopicSortMode>(
+            final switcher = StudioSegmentedControl<_TopicSortMode>(
               segments: const [
-                ButtonSegment(
+                StudioSegment(
                   value: _TopicSortMode.priority,
-                  icon: Icon(Icons.radar_rounded, size: 16),
-                  label: Text('My Priority'),
+                  icon: Icons.radar_rounded,
+                  label: 'My Priority',
                 ),
-                ButtonSegment(
+                StudioSegment(
                   value: _TopicSortMode.frequency,
-                  icon: Icon(Icons.bar_chart_rounded, size: 16),
-                  label: Text('Exam Trend'),
+                  icon: Icons.bar_chart_rounded,
+                  label: 'Exam Trend',
                 ),
               ],
-              selected: {_sortMode},
-              onSelectionChanged: (s) => setState(() => _sortMode = s.first),
+              selected: _sortMode,
+              onChanged: (v) => setState(() => _sortMode = v),
             );
 
             if (wide) {
@@ -114,29 +115,19 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
             );
           },
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 20),
 
         // Subject & Overdue Filters
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            for (final sub in subjects)
-              ChoiceChip(
-                label: Text(sub),
-                selected: _selectedSubject == sub,
-                onSelected: (_) => setState(() => _selectedSubject = sub),
-              ),
-            FilterChip(
-              label: const Text('Overdue only'),
-              selected: _overdueOnly,
-              selectedColor: isDark
-                  ? AppColors.warning.withValues(alpha: 0.22)
-                  : AppColors.warningSoft,
-              onSelected: (v) => setState(() => _overdueOnly = v),
-            ),
-          ],
+        StudioFilterBar<String>(
+          items: [for (final sub in subjects) (sub, sub)],
+          selected: _selectedSubject,
+          onSelected: (sub) => setState(() => _selectedSubject = sub),
+          trailing: StudioTogglePill(
+            label: 'Overdue only',
+            selected: _overdueOnly,
+            activeColor: AppColors.warning,
+            onChanged: (v) => setState(() => _overdueOnly = v),
+          ),
         ),
         const SizedBox(height: 16),
 

@@ -1,7 +1,7 @@
-import 'dart:ui' show FontFeature;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'core/local_store.dart';
 import 'core/models.dart';
 import 'features/analytics/analytics_screen.dart';
@@ -121,27 +121,31 @@ final _router = GoRouter(
 );
 
 class AppColors {
-  // Taste Skill Clinical Precision Palette (zero violet, restrained single accent)
+  // Linear / Notion Clean Studio Palette (Clinical Precision, zero violet)
   static const primary = Color(0xFF0F766E); // Medical Teal
   static const primaryHover = Color(0xFF115E59);
   static const primaryDark = Color(0xFF14B8A6);
   static const primarySoft = Color(0xFFF0FDFA);
   static const primaryBorder = Color(0xFF99F6E4);
 
-  // Light Mode: Warm neutral paper + crisp hairlines
-  static const canvas = Color(0xFFF8F9F8);
+  // Light Mode: Crisp pure white workspace + subtle warm-grey sidebar
+  static const sidebar = Color(0xFFF6F7F6);
+  static const canvas = Color(0xFFF9FAFA);
   static const surface = Color(0xFFFFFFFF);
-  static const border = Color(0xFFE5E7EB);
-  static const ink = Color(0xFF0F172A);
+  static const hover = Color(0xFFF3F4F5);
+  static const border = Color(0xFFEAECEF);
+  static const ink = Color(0xFF0B1220);
   static const inkSecondary = Color(0xFF475569);
   static const muted = Color(0xFF64748B);
 
-  // Dark Mode: Deep clinical slate
-  static const darkCanvas = Color(0xFF0B0F14);
-  static const darkSurface = Color(0xFF111820);
-  static const darkBorder = Color(0xFF1E293B);
+  // Dark Mode: Deep Linear charcoal studio
+  static const darkSidebar = Color(0xFF0E1319);
+  static const darkCanvas = Color(0xFF090D12);
+  static const darkSurface = Color(0xFF111720);
+  static const darkHover = Color(0xFF17202B);
+  static const darkBorder = Color(0xFF1E2733);
   static const darkInk = Color(0xFFF1F5F9);
-  static const darkMuted = Color(0xFF94A3B8);
+  static const darkMuted = Color(0xFF8B99AC);
 
   // Semantic accents only
   static const warning = Color(0xFFD97706);
@@ -159,8 +163,7 @@ class AppColors {
     FontWeight fontWeight = FontWeight.w600,
     Color? color,
   }) {
-    return TextStyle(
-      fontFamily: monoFont,
+    return GoogleFonts.jetBrainsMono(
       fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
@@ -180,12 +183,54 @@ class CeePrepApp extends ConsumerWidget {
       primary: AppColors.primary,
     );
 
+    final baseText = GoogleFonts.plusJakartaSansTextTheme(
+      const TextTheme(
+        headlineMedium: TextStyle(
+          fontSize: 27,
+          fontWeight: FontWeight.w700,
+          color: AppColors.ink,
+          letterSpacing: -0.75,
+          height: 1.18,
+        ),
+        headlineSmall: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: AppColors.ink,
+          letterSpacing: -0.45,
+        ),
+        titleLarge: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: AppColors.ink,
+          letterSpacing: -0.25,
+        ),
+        titleMedium: TextStyle(
+          fontSize: 14.5,
+          fontWeight: FontWeight.w600,
+          color: AppColors.ink,
+          height: 1.45,
+        ),
+        bodyMedium: TextStyle(
+          fontSize: 14,
+          color: AppColors.ink,
+          height: 1.55,
+        ),
+        bodySmall: TextStyle(
+          fontSize: 12.5,
+          color: AppColors.muted,
+          height: 1.45,
+        ),
+      ),
+    );
+
     return ThemeData(
       useMaterial3: true,
-      fontFamily: AppColors.sansFont,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.canvas,
+      scaffoldBackgroundColor: AppColors.surface,
       dividerColor: AppColors.border,
+      splashFactory: NoSplash.splashFactory,
+      hoverColor: AppColors.hover,
+      highlightColor: AppColors.hover,
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.surface,
         foregroundColor: AppColors.ink,
@@ -194,49 +239,7 @@ class CeePrepApp extends ConsumerWidget {
         surfaceTintColor: Colors.transparent,
         shape: Border(bottom: BorderSide(color: AppColors.border)),
       ),
-      textTheme: const TextTheme(
-        headlineMedium: TextStyle(
-          fontFamily: AppColors.sansFont,
-          fontSize: 28,
-          fontWeight: FontWeight.w800,
-          color: AppColors.ink,
-          letterSpacing: -0.7,
-          height: 1.18,
-        ),
-        headlineSmall: TextStyle(
-          fontFamily: AppColors.sansFont,
-          fontSize: 21,
-          fontWeight: FontWeight.w700,
-          color: AppColors.ink,
-          letterSpacing: -0.4,
-        ),
-        titleLarge: TextStyle(
-          fontFamily: AppColors.sansFont,
-          fontSize: 17,
-          fontWeight: FontWeight.w700,
-          color: AppColors.ink,
-          letterSpacing: -0.2,
-        ),
-        titleMedium: TextStyle(
-          fontFamily: AppColors.sansFont,
-          fontSize: 15.5,
-          fontWeight: FontWeight.w600,
-          color: AppColors.ink,
-          height: 1.45,
-        ),
-        bodyMedium: TextStyle(
-          fontFamily: AppColors.sansFont,
-          fontSize: 14,
-          color: AppColors.ink,
-          height: 1.55,
-        ),
-        bodySmall: TextStyle(
-          fontFamily: AppColors.sansFont,
-          fontSize: 12.5,
-          color: AppColors.muted,
-          height: 1.45,
-        ),
-      ),
+      textTheme: baseText,
       cardTheme: CardThemeData(
         elevation: 0,
         color: AppColors.surface,
@@ -251,8 +254,7 @@ class CeePrepApp extends ConsumerWidget {
         selectedColor: AppColors.primarySoft,
         side: const BorderSide(color: AppColors.border),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        labelStyle: const TextStyle(
-          fontFamily: AppColors.sansFont,
+        labelStyle: GoogleFonts.plusJakartaSans(
           fontSize: 12,
           fontWeight: FontWeight.w600,
         ),
@@ -263,10 +265,9 @@ class CeePrepApp extends ConsumerWidget {
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: const TextStyle(
-            fontFamily: AppColors.sansFont,
+          textStyle: GoogleFonts.plusJakartaSans(
             fontWeight: FontWeight.w600,
             fontSize: 13.5,
           ),
@@ -277,10 +278,9 @@ class CeePrepApp extends ConsumerWidget {
           foregroundColor: AppColors.ink,
           backgroundColor: AppColors.surface,
           side: const BorderSide(color: AppColors.border),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: const TextStyle(
-            fontFamily: AppColors.sansFont,
+          textStyle: GoogleFonts.plusJakartaSans(
             fontWeight: FontWeight.w600,
             fontSize: 13.5,
           ),
@@ -297,63 +297,63 @@ class CeePrepApp extends ConsumerWidget {
       primary: AppColors.primaryDark,
     );
 
+    final baseText = GoogleFonts.plusJakartaSansTextTheme(
+      const TextTheme(
+        headlineMedium: TextStyle(
+          fontSize: 27,
+          fontWeight: FontWeight.w700,
+          color: AppColors.darkInk,
+          letterSpacing: -0.75,
+          height: 1.18,
+        ),
+        headlineSmall: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: AppColors.darkInk,
+          letterSpacing: -0.45,
+        ),
+        titleLarge: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: AppColors.darkInk,
+          letterSpacing: -0.25,
+        ),
+        titleMedium: TextStyle(
+          fontSize: 14.5,
+          fontWeight: FontWeight.w600,
+          color: AppColors.darkInk,
+          height: 1.45,
+        ),
+        bodyMedium: TextStyle(
+          fontSize: 14,
+          color: AppColors.darkInk,
+          height: 1.55,
+        ),
+        bodySmall: TextStyle(
+          fontSize: 12.5,
+          color: AppColors.darkMuted,
+          height: 1.45,
+        ),
+      ),
+    );
+
     return ThemeData(
       useMaterial3: true,
-      fontFamily: AppColors.sansFont,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.darkCanvas,
       dividerColor: AppColors.darkBorder,
+      splashFactory: NoSplash.splashFactory,
+      hoverColor: AppColors.darkHover,
+      highlightColor: AppColors.darkHover,
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.darkSurface,
+        backgroundColor: AppColors.darkCanvas,
         foregroundColor: AppColors.darkInk,
         elevation: 0,
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
         shape: Border(bottom: BorderSide(color: AppColors.darkBorder)),
       ),
-      textTheme: const TextTheme(
-        headlineMedium: TextStyle(
-          fontFamily: AppColors.sansFont,
-          fontSize: 28,
-          fontWeight: FontWeight.w800,
-          color: AppColors.darkInk,
-          letterSpacing: -0.7,
-          height: 1.18,
-        ),
-        headlineSmall: TextStyle(
-          fontFamily: AppColors.sansFont,
-          fontSize: 21,
-          fontWeight: FontWeight.w700,
-          color: AppColors.darkInk,
-          letterSpacing: -0.4,
-        ),
-        titleLarge: TextStyle(
-          fontFamily: AppColors.sansFont,
-          fontSize: 17,
-          fontWeight: FontWeight.w700,
-          color: AppColors.darkInk,
-          letterSpacing: -0.2,
-        ),
-        titleMedium: TextStyle(
-          fontFamily: AppColors.sansFont,
-          fontSize: 15.5,
-          fontWeight: FontWeight.w600,
-          color: AppColors.darkInk,
-          height: 1.45,
-        ),
-        bodyMedium: TextStyle(
-          fontFamily: AppColors.sansFont,
-          fontSize: 14,
-          color: AppColors.darkInk,
-          height: 1.55,
-        ),
-        bodySmall: TextStyle(
-          fontFamily: AppColors.sansFont,
-          fontSize: 12.5,
-          color: AppColors.darkMuted,
-          height: 1.45,
-        ),
-      ),
+      textTheme: baseText,
       cardTheme: CardThemeData(
         elevation: 0,
         color: AppColors.darkSurface,
@@ -368,8 +368,7 @@ class CeePrepApp extends ConsumerWidget {
         selectedColor: AppColors.primaryDark.withValues(alpha: 0.18),
         side: const BorderSide(color: AppColors.darkBorder),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        labelStyle: const TextStyle(
-          fontFamily: AppColors.sansFont,
+        labelStyle: GoogleFonts.plusJakartaSans(
           fontSize: 12,
           fontWeight: FontWeight.w600,
         ),
@@ -380,10 +379,9 @@ class CeePrepApp extends ConsumerWidget {
           backgroundColor: AppColors.primaryDark,
           foregroundColor: AppColors.darkCanvas,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: const TextStyle(
-            fontFamily: AppColors.sansFont,
+          textStyle: GoogleFonts.plusJakartaSans(
             fontWeight: FontWeight.w700,
             fontSize: 13.5,
           ),
@@ -394,10 +392,9 @@ class CeePrepApp extends ConsumerWidget {
           foregroundColor: AppColors.darkInk,
           backgroundColor: AppColors.darkSurface,
           side: const BorderSide(color: AppColors.darkBorder),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: const TextStyle(
-            fontFamily: AppColors.sansFont,
+          textStyle: GoogleFonts.plusJakartaSans(
             fontWeight: FontWeight.w600,
             fontSize: 13.5,
           ),

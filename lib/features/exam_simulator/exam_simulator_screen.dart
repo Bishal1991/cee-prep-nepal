@@ -358,12 +358,14 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                 ],
               ),
               bottom: PreferredSize(
-                preferredSize: const Size.fromHeight(4),
+                preferredSize: const Size.fromHeight(2.5),
                 child: LinearProgressIndicator(
                   value: progress,
-                  minHeight: 4,
-                  backgroundColor: AppColors.border,
-                  color: AppColors.primary,
+                  minHeight: 2.5,
+                  backgroundColor: Theme.of(context).dividerColor,
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? AppColors.primaryDark
+                      : AppColors.primary,
                 ),
               ),
               actions: [
@@ -683,33 +685,46 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                             (_studyMode &&
                                 (selected != null || _revealedInStudy.contains(q.id)))) ...[
                           const SizedBox(height: 12),
-                          Container(
-                            padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: AppColors.primarySoft.withValues(alpha: 0.35),
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Row(
+                          Builder(
+                            builder: (context) {
+                              final isDark = Theme.of(context).brightness == Brightness.dark;
+                              final accent = isDark ? AppColors.primaryDark : AppColors.primary;
+                              return Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: isDark
+                                      ? AppColors.primaryDark.withValues(alpha: 0.12)
+                                      : AppColors.primarySoft.withValues(alpha: 0.55),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: isDark
+                                        ? AppColors.primaryDark.withValues(alpha: 0.32)
+                                        : AppColors.primaryBorder,
+                                  ),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Icon(Icons.lightbulb_outline, size: 18, color: AppColors.primary),
-                                    SizedBox(width: 6),
-                                    Text(
-                                      'High-Yield Explanation',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.primary,
-                                      ),
+                                    Row(
+                                      children: [
+                                        Icon(Icons.lightbulb_outline, size: 17, color: accent),
+                                        const SizedBox(width: 6),
+                                        Text(
+                                          'Explanation',
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 13.5,
+                                            color: accent,
+                                          ),
+                                        ),
+                                      ],
                                     ),
+                                    const SizedBox(height: 8),
+                                    LatexText(q.explanation),
                                   ],
                                 ),
-                                const SizedBox(height: 8),
-                                LatexText(q.explanation),
-                              ],
-                            ),
+                              );
+                            },
                           ),
                         ],
                         const SizedBox(height: 20),
@@ -761,6 +776,20 @@ class _ExamSimulatorScreenState extends ConsumerState<ExamSimulatorScreen> {
                               ),
                           ],
                         ),
+                        if (isWide) ...[
+                          const SizedBox(height: 18),
+                          Text(
+                            'Shortcuts · A–D or 1–4 select · ← → navigate · M mark · S bookmark',
+                            textAlign: TextAlign.center,
+                            style: AppColors.mono(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w500,
+                              color: Theme.of(context).brightness == Brightness.dark
+                                  ? AppColors.darkMuted
+                                  : AppColors.muted,
+                            ),
+                          ),
+                        ],
                         if (isWide && !_submitted) ...[
                           const SizedBox(height: 14),
                           const Center(

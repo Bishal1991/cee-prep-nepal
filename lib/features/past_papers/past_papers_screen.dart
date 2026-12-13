@@ -5,6 +5,7 @@ import '../../app.dart';
 import '../../core/models.dart';
 import '../../core/repository.dart';
 import '../../core/widgets/latex_text.dart';
+import '../../core/widgets/studio_ui.dart';
 
 /// Read-only browser of past-year questions grouped by BS exam year (newest first).
 class PastPapersScreen extends ConsumerStatefulWidget {
@@ -55,49 +56,31 @@ class _PastPapersScreenState extends ConsumerState<PastPapersScreen> {
         final muted = isDark ? AppColors.darkMuted : AppColors.muted;
 
         return ListView(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 48),
+          padding: const EdgeInsets.fromLTRB(32, 32, 32, 56),
           children: [
             Text('Past Papers', style: theme.textTheme.headlineMedium),
-            const SizedBox(height: 4),
+            const SizedBox(height: 5),
             Text(
               '${past.length} past questions across ${years.length} exam years · newest first',
               style: theme.textTheme.bodyMedium?.copyWith(color: muted),
             ),
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                ChoiceChip(
-                  label: const Text('All Boards'),
-                  selected: _board == null,
-                  onSelected: (_) => setState(() => _board = null),
-                ),
-                for (final e in _boards.entries)
-                  ChoiceChip(
-                    label: Text(e.value),
-                    selected: _board == e.key,
-                    onSelected: (_) => setState(() => _board = e.key),
-                  ),
+            const SizedBox(height: 18),
+            StudioFilterBar<String?>(
+              items: [
+                (null, 'All Boards'),
+                for (final e in _boards.entries) (e.key, e.value),
               ],
+              selected: _board,
+              onSelected: (v) => setState(() => _board = v),
             ),
             const SizedBox(height: 8),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                ChoiceChip(
-                  label: const Text('All Subjects'),
-                  selected: _subject == null,
-                  onSelected: (_) => setState(() => _subject = null),
-                ),
-                for (final s in _subjects)
-                  ChoiceChip(
-                    label: Text(s),
-                    selected: _subject == s,
-                    onSelected: (_) => setState(() => _subject = s),
-                  ),
+            StudioFilterBar<String?>(
+              items: [
+                (null, 'All Subjects'),
+                for (final s in _subjects) (s, s),
               ],
+              selected: _subject,
+              onSelected: (v) => setState(() => _subject = v),
             ),
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,

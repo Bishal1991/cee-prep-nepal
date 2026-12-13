@@ -6,6 +6,7 @@ import '../../app.dart';
 import '../../core/models.dart';
 import '../../core/repository.dart';
 import '../../core/widgets/latex_text.dart';
+import '../../core/widgets/studio_ui.dart';
 
 class HistoryScreen extends ConsumerStatefulWidget {
   final VoidCallback? onStartDiagnostic;
@@ -58,15 +59,15 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final muted = isDark ? AppColors.darkMuted : AppColors.muted;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 48),
+      padding: const EdgeInsets.fromLTRB(32, 32, 32, 56),
       children: [
         Text('Review', style: theme.textTheme.headlineMedium),
-        const SizedBox(height: 4),
+        const SizedBox(height: 5),
         Text(
           'Re-practice wrong answers, revisit bookmarks, and track your score trend.',
           style: theme.textTheme.bodyMedium?.copyWith(color: muted),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 20),
 
         // Action Cards: Mistake Bank & Saved Bookmarks
         LayoutBuilder(
@@ -130,27 +131,30 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           const SizedBox(height: 20),
         ],
 
-        // Segmented section switcher
-        SegmentedButton<int>(
-          segments: [
-            ButtonSegment(
-              value: 0,
-              icon: const Icon(Icons.history_rounded, size: 18),
-              label: Text('Attempts (${attempts.length})'),
-            ),
-            ButtonSegment(
-              value: 1,
-              icon: const Icon(Icons.error_outline_rounded, size: 18),
-              label: Text('Mistakes (${mistakes.length})'),
-            ),
-            ButtonSegment(
-              value: 2,
-              icon: const Icon(Icons.bookmark_outline_rounded, size: 18),
-              label: Text('Bookmarks (${bookmarks.length})'),
-            ),
-          ],
-          selected: {_sectionIndex},
-          onSelectionChanged: (s) => setState(() => _sectionIndex = s.first),
+        // Studio section switcher
+        Align(
+          alignment: Alignment.centerLeft,
+          child: StudioSegmentedControl<int>(
+            segments: [
+              StudioSegment(
+                value: 0,
+                icon: Icons.history_rounded,
+                label: 'Attempts (${attempts.length})',
+              ),
+              StudioSegment(
+                value: 1,
+                icon: Icons.error_outline_rounded,
+                label: 'Mistakes (${mistakes.length})',
+              ),
+              StudioSegment(
+                value: 2,
+                icon: Icons.bookmark_outline_rounded,
+                label: 'Bookmarks (${bookmarks.length})',
+              ),
+            ],
+            selected: _sectionIndex,
+            onChanged: (v) => setState(() => _sectionIndex = v),
+          ),
         ),
         const SizedBox(height: 16),
 
