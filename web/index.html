@@ -41,9 +41,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="CEE Prep">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/Icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -53,9 +57,25 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
+        "@type": "Organization",
+        "@id": "https://cee-prep-nepal.pages.dev/#organization",
         "name": "CEE Prep Nepal",
+        "alternateName": "CEE Prep",
         "url": "https://cee-prep-nepal.pages.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cee-prep-nepal.pages.dev/icons/Icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cee-prep-nepal.pages.dev/#website",
+        "name": "CEE Prep Nepal",
+        "alternateName": ["CEE Prep", "CEE Prep Nepal Past Papers"],
+        "url": "https://cee-prep-nepal.pages.dev/",
+        "publisher": { "@id": "https://cee-prep-nepal.pages.dev/#organization" },
         "description": "Free Nepal MEC Common Entrance Examination (CEE) past paper analyzer, mock test simulator, and high-yield topic predictor for MBBS, BDS, BSc Nursing, and BPH aspirants.",
         "inLanguage": "en"
       },

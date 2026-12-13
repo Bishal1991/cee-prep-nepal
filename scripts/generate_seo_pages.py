@@ -121,14 +121,16 @@ a:hover { text-decoration: underline; }
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  background: var(--primary);
-  color: #fff;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 17px;
-  line-height: 1;
+  flex-shrink: 0;
+}
+.brand-badge img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 .nav-links {
   display: flex;
@@ -434,7 +436,13 @@ def render_page(
   <meta name="twitter:description" content="{esc(description)}">
   <meta name="twitter:image" content="{BASE_URL}/og-image.png">
 
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/Icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -447,7 +455,7 @@ def render_page(
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/">
-        <span class="brand-badge">+</span>
+        <span class="brand-badge" aria-hidden="true"><img src="/favicon.svg" alt="" width="28" height="28"></span>
         <span>CEE Prep Nepal</span>
       </a>
       <nav class="nav-links" aria-label="Primary">

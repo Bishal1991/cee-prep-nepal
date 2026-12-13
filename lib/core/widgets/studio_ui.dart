@@ -357,3 +357,133 @@ class _StudioTogglePillState extends State<StudioTogglePill> {
     );
   }
 }
+
+/// Crisp vector merged Himalayan peaks + ECG heartbeat pulse + medical cross emblem.
+class CeeBrandMark extends StatelessWidget {
+  const CeeBrandMark({super.key, this.size = 28});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: size,
+      height: size,
+      child: CustomPaint(painter: _CeeBrandMarkPainter()),
+    );
+  }
+}
+
+class _CeeBrandMarkPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.width / 64.0;
+    final rect = Rect.fromLTWH(0, 0, size.width, size.height);
+    final bgRRect = RRect.fromRectAndRadius(rect, Radius.circular(14.5 * s));
+
+    // Background teal gradient
+    final bgPaint = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xFF118A7E), Color(0xFF094A45)],
+      ).createShader(rect);
+    canvas.drawRRect(bgRRect, bgPaint);
+
+    // Subtle luminous inner edge
+    final borderPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.1 * s
+      ..color = const Color(0x2E99F6E4);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(1.0 * s, 1.0 * s, 62.0 * s, 62.0 * s),
+        Radius.circular(13.6 * s),
+      ),
+      borderPaint,
+    );
+
+    // Soft Himalayan mountain gradient fill under the merged ECG peaks
+    final mtnPaint = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0xA05EEAD4), Color(0x0014B8A6)],
+      ).createShader(Rect.fromLTWH(0, 14.0 * s, size.width, 30.0 * s));
+
+    final leftFill = Path()
+      ..moveTo(11.5 * s, 43.0 * s)
+      ..lineTo(18.5 * s, 29.0 * s)
+      ..lineTo(24.0 * s, 43.0 * s)
+      ..close();
+    canvas.drawPath(leftFill, mtnPaint);
+
+    final mainFill = Path()
+      ..moveTo(24.5 * s, 43.0 * s)
+      ..lineTo(32.0 * s, 14.0 * s)
+      ..lineTo(39.5 * s, 43.0 * s)
+      ..close();
+    canvas.drawPath(mainFill, mtnPaint);
+
+    final rightFill = Path()
+      ..moveTo(41.5 * s, 43.0 * s)
+      ..lineTo(46.5 * s, 30.5 * s)
+      ..lineTo(52.2 * s, 43.0 * s)
+      ..close();
+    canvas.drawPath(rightFill, mtnPaint);
+
+    // Faceted snow-cap highlight on the main Everest peak
+    final snowLeft = Path()
+      ..moveTo(32.0 * s, 14.0 * s)
+      ..lineTo(28.0 * s, 29.5 * s)
+      ..lineTo(32.0 * s, 26.5 * s)
+      ..close();
+    canvas.drawPath(snowLeft, Paint()..color = const Color(0x91FFFFFF));
+
+    final snowRight = Path()
+      ..moveTo(32.0 * s, 14.0 * s)
+      ..lineTo(32.0 * s, 26.5 * s)
+      ..lineTo(36.0 * s, 29.5 * s)
+      ..close();
+    canvas.drawPath(snowRight, Paint()..color = const Color(0x4B99F6E4));
+
+    // Unified continuous Himalayan peaks + ECG heartbeat waveform
+    final pulsePath = Path()
+      ..moveTo(7.0 * s, 43.0 * s)
+      ..lineTo(11.5 * s, 43.0 * s)
+      ..lineTo(18.5 * s, 29.0 * s)
+      ..lineTo(24.0 * s, 46.8 * s)
+      ..lineTo(32.0 * s, 14.0 * s)
+      ..lineTo(40.0 * s, 51.0 * s)
+      ..lineTo(46.5 * s, 30.5 * s)
+      ..lineTo(52.2 * s, 43.0 * s)
+      ..lineTo(57.0 * s, 43.0 * s);
+    final pulsePaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.9 * s
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = Colors.white;
+    canvas.drawPath(pulsePath, pulsePaint);
+
+    // Crisp mint medical cross (+) badge in upper-right sky
+    final crossPaint = Paint()..color = const Color(0xFF5EEAD4);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(48.0 * s, 11.2 * s, 3.4 * s, 11.2 * s),
+        Radius.circular(1.1 * s),
+      ),
+      crossPaint,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(44.1 * s, 15.1 * s, 11.2 * s, 3.4 * s),
+        Radius.circular(1.1 * s),
+      ),
+      crossPaint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}

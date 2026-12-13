@@ -89,24 +89,7 @@ class HomeShell extends ConsumerWidget {
                           padding: const EdgeInsets.fromLTRB(16, 16, 12, 12),
                           child: Row(
                             children: [
-                              Container(
-                                width: 26,
-                                height: 26,
-                                decoration: BoxDecoration(
-                                  color: accent,
-                                  borderRadius: BorderRadius.circular(6.5),
-                                ),
-                                alignment: Alignment.center,
-                                child: Text(
-                                  '+',
-                                  style: TextStyle(
-                                    color: isDark ? AppColors.darkCanvas : Colors.white,
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 16,
-                                    height: 1,
-                                  ),
-                                ),
-                              ),
+                              const CeeBrandMark(size: 28),
                               const SizedBox(width: 9),
                               Expanded(
                                 child: Text(
@@ -241,24 +224,7 @@ class HomeShell extends ConsumerWidget {
             toolbarHeight: 54,
             title: Row(
               children: [
-                Container(
-                  width: 26,
-                  height: 26,
-                  decoration: BoxDecoration(
-                    color: accent,
-                    borderRadius: BorderRadius.circular(6.5),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    '+',
-                    style: TextStyle(
-                      color: isDark ? AppColors.darkCanvas : Colors.white,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 16,
-                      height: 1,
-                    ),
-                  ),
-                ),
+                const CeeBrandMark(size: 28),
                 const SizedBox(width: 9),
                 const Text(
                   'CEE Prep',

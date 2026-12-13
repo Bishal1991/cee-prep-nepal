@@ -38,7 +38,7 @@ foreach ($folder in @("papers", "subjects", "icons")) {
     Copy-Item -Recurse -Force "web\$folder" "$dist\$folder"
   }
 }
-foreach ($file in @("favicon.png", "og-image.png", "robots.txt", "sitemap.xml", "_headers", "_redirects")) {
+foreach ($file in @("favicon.ico", "favicon.svg", "favicon.png", "manifest.json", "og-image.png", "robots.txt", "sitemap.xml", "_headers", "_redirects")) {
   if (Test-Path "web\$file") {
     Copy-Item -Force "web\$file" "$dist\$file"
   }

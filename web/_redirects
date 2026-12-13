@@ -1,5 +1,10 @@
-/app /app/index.html 200
-/app/* /app/index.html 200
+/app/topics /app/ 200
+/app/past-papers /app/ 200
+/app/review /app/ 200
+/app/profile /app/ 200
+/app/analytics /app/ 200
+/app/roi-radar /app/ 200
+/app/exam/* /app/ 200
 /topics /app/topics 301
 /past-papers /app/past-papers 301
 /review /app/review 301

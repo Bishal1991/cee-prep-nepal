@@ -29,7 +29,7 @@ for dir in papers subjects icons; do
   fi
 done
 
-for file in favicon.png og-image.png robots.txt sitemap.xml _headers _redirects; do
+for file in favicon.ico favicon.svg favicon.png manifest.json og-image.png robots.txt sitemap.xml _headers _redirects; do
   if [[ -f "web/${file}" ]]; then
     cp "web/${file}" "${DIST}/${file}"
   fi

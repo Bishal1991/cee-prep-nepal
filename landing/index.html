@@ -30,7 +30,13 @@
     content="680+ verified MCQs across 15 Nepal medical entrance past papers, custom mocks, and personal topic priority.">
   <meta name="twitter:image" content="https://cee-prep-nepal.pages.dev/og-image.png">
 
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/Icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -43,9 +49,25 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
+        "@type": "Organization",
+        "@id": "https://cee-prep-nepal.pages.dev/#organization",
         "name": "CEE Prep Nepal",
+        "alternateName": "CEE Prep",
         "url": "https://cee-prep-nepal.pages.dev/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cee-prep-nepal.pages.dev/icons/Icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cee-prep-nepal.pages.dev/#website",
+        "name": "CEE Prep Nepal",
+        "alternateName": ["CEE Prep", "CEE Prep Nepal Past Papers"],
+        "url": "https://cee-prep-nepal.pages.dev/",
+        "publisher": { "@id": "https://cee-prep-nepal.pages.dev/#organization" },
         "description": "Free Nepal MEC Common Entrance Examination (CEE) past paper analyzer, mock test simulator, and high-yield topic predictor for MBBS, BDS, BSc Nursing, and BPH aspirants.",
         "inLanguage": "en"
       },
@@ -106,7 +128,7 @@
     <div class="wrap nav__inner">
       <a class="skip-link" href="#top">Skip to content</a>
       <a class="brand" href="#top">
-        <span class="brand__mark" aria-hidden="true">+</span>
+        <span class="brand__mark" aria-hidden="true"><img src="/favicon.svg" alt="" width="28" height="28"></span>
         <span>CEE Prep Nepal</span>
       </a>
       <nav class="nav__links" aria-label="Primary">
@@ -204,7 +226,7 @@
         <div class="app-frame">
           <aside class="app-frame__side" aria-label="Workspace preview tabs">
             <div class="app-frame__brand">
-              <span class="brand__mark" style="width:22px;height:22px;font-size:14px">+</span>
+              <span class="brand__mark" style="width:22px;height:22px" aria-hidden="true"><img src="/favicon.svg" alt="" width="22" height="22"></span>
               <span>CEE Prep</span>
             </div>
             <button type="button" class="app-frame__tab is-active" data-app-tab="sim">
@@ -554,7 +576,7 @@
       <div class="footer-cols">
         <div class="footer-col">
           <a class="brand" href="#top" style="color:var(--ink-inv);margin-bottom:10px">
-            <span class="brand__mark" aria-hidden="true">+</span>
+            <span class="brand__mark" aria-hidden="true"><img src="/favicon.svg" alt="" width="28" height="28"></span>
             <span>CEE Prep Nepal</span>
           </a>
           <p style="margin:8px 0 0;font-size:13.5px;color:var(--muted-inv);max-width:30ch">

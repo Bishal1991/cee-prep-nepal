@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CEE Prep Nepal logo">
+  <defs>
+    <linearGradient id="cee-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#118A7E"/>
+      <stop offset="100%" stop-color="#094A45"/>
+    </linearGradient>
+    <linearGradient id="cee-mtn" x1="0" y1="0.22" x2="0" y2="0.69">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14.5" fill="url(#cee-bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="13.6" fill="none" stroke="#99F6E4" stroke-opacity="0.18" stroke-width="1.1"/>
+  <polygon points="11.5,43 18.5,29 24,43" fill="url(#cee-mtn)"/>
+  <polygon points="24.5,43 32,14 39.5,43" fill="url(#cee-mtn)"/>
+  <polygon points="41.5,43 46.5,30.5 52.2,43" fill="url(#cee-mtn)"/>
+  <polygon points="32,14 28,29.5 32,26.5" fill="#FFFFFF" fill-opacity="0.56"/>
+  <polygon points="32,14 32,26.5 36,29.5" fill="#99F6E4" fill-opacity="0.30"/>
+  <polyline points="7,43 11.5,43 18.5,29 24,46.8 32,14 40,51 46.5,30.5 52.2,43 57,43"
+    fill="none" stroke="#FFFFFF" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="48" y="11.2" width="3.4" height="11.2" rx="1.1" fill="#5EEAD4"/>
+  <rect x="44.1" y="15.1" width="11.2" height="3.4" rx="1.1" fill="#5EEAD4"/>
+</svg>
