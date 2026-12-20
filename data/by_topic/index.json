@@ -1,0 +1,818 @@
+{
+  "total_questions": 1028,
+  "past_year_questions": 707,
+  "regular_questions": 321,
+  "subjects": [
+    {
+      "subject": "Physics",
+      "file": "physics.json",
+      "total_questions": 240,
+      "past_year_count": 192,
+      "regular_count": 48,
+      "topics": [
+        {
+          "topic": "Electricity & Magnetism",
+          "total_count": 49,
+          "past_year_count": 37,
+          "regular_count": 12,
+          "subtopics": [
+            {
+              "subtopic": "Electrostatics, Coulomb Law & Dipoles",
+              "concept_id": 55,
+              "total_count": 8,
+              "past_year_count": 6,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "Kirchhoff Laws & Wheatstone Bridge",
+              "concept_id": 3,
+              "total_count": 8,
+              "past_year_count": 6,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "Magnetic Effects, Lorentz Force & AC Circuits",
+              "concept_id": 53,
+              "total_count": 19,
+              "past_year_count": 14,
+              "regular_count": 5
+            },
+            {
+              "subtopic": "Resistance Stretching & Galvanometer Shunt",
+              "concept_id": 17,
+              "total_count": 7,
+              "past_year_count": 6,
+              "regular_count": 1
+            },
+            {
+              "subtopic": "Transformers & Capacitors",
+              "concept_id": 16,
+              "total_count": 7,
+              "past_year_count": 5,
+              "regular_count": 2
+            }
+          ]
+        },
+        {
+          "topic": "Heat & Thermodynamics",
+          "total_count": 28,
+          "past_year_count": 22,
+          "regular_count": 6,
+          "subtopics": [
+            {
+              "subtopic": "Gas Laws & Kinetic Theory",
+              "concept_id": 22,
+              "total_count": 7,
+              "past_year_count": 5,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "Thermal Expansion & Heat Transfer",
+              "concept_id": 86,
+              "total_count": 8,
+              "past_year_count": 6,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "Thermodynamics, Carnot Engine & Calorimetry",
+              "concept_id": 85,
+              "total_count": 13,
+              "past_year_count": 11,
+              "regular_count": 2
+            }
+          ]
+        },
+        {
+          "topic": "Mechanics & Gravitation",
+          "total_count": 64,
+          "past_year_count": 54,
+          "regular_count": 10,
+          "subtopics": [
+            {
+              "subtopic": "Elasticity, Surface Tension & Fluids",
+              "concept_id": 47,
+              "total_count": 18,
+              "past_year_count": 15,
+              "regular_count": 3
+            },
+            {
+              "subtopic": "Escape Velocity & Orbital Speed",
+              "concept_id": 1,
+              "total_count": 8,
+              "past_year_count": 7,
+              "regular_count": 1
+            },
+            {
+              "subtopic": "Projectile Motion & Range",
+              "concept_id": 15,
+              "total_count": 6,
+              "past_year_count": 5,
+              "regular_count": 1
+            },
+            {
+              "subtopic": "Rotational Dynamics & Moment of Inertia",
+              "concept_id": 44,
+              "total_count": 8,
+              "past_year_count": 6,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "Units, Dimensions & Kinematics",
+              "concept_id": 43,
+              "total_count": 13,
+              "past_year_count": 12,
+              "regular_count": 1
+            },
+            {
+              "subtopic": "Work, Energy & Spring PE",
+              "concept_id": 14,
+              "total_count": 11,
+              "past_year_count": 9,
+              "regular_count": 2
+            }
+          ]
+        },
+        {
+          "topic": "Modern Physics & Semiconductors",
+          "total_count": 36,
+          "past_year_count": 28,
+          "regular_count": 8,
+          "subtopics": [
+            {
+              "subtopic": "Photoelectric Effect & de Broglie",
+              "concept_id": 4,
+              "total_count": 10,
+              "past_year_count": 6,
+              "regular_count": 4
+            },
+            {
+              "subtopic": "Semiconductors, Diodes, Transistors & Logic Gates",
+              "concept_id": 57,
+              "total_count": 15,
+              "past_year_count": 13,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "X-Rays, Quarks & Hubble Law",
+              "concept_id": 56,
+              "total_count": 11,
+              "past_year_count": 9,
+              "regular_count": 2
+            }
+          ]
+        },
+        {
+          "topic": "Nuclear & Atomic Physics",
+          "total_count": 13,
+          "past_year_count": 10,
+          "regular_count": 3,
+          "subtopics": [
+            {
+              "subtopic": "Radioactive Decay & Bohr Model",
+              "concept_id": 37,
+              "total_count": 13,
+              "past_year_count": 10,
+              "regular_count": 3
+            }
+          ]
+        },
+        {
+          "topic": "Optics & Wave Optics",
+          "total_count": 28,
+          "past_year_count": 23,
+          "regular_count": 5,
+          "subtopics": [
+            {
+              "subtopic": "Lens Maker Formula & Power",
+              "concept_id": 2,
+              "total_count": 7,
+              "past_year_count": 5,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "Refraction, Prisms & Optical Instruments",
+              "concept_id": 49,
+              "total_count": 12,
+              "past_year_count": 11,
+              "regular_count": 1
+            },
+            {
+              "subtopic": "Young Double Slit & Total Internal Reflection",
+              "concept_id": 31,
+              "total_count": 9,
+              "past_year_count": 7,
+              "regular_count": 2
+            }
+          ]
+        },
+        {
+          "topic": "Waves, Sound & SHM",
+          "total_count": 22,
+          "past_year_count": 18,
+          "regular_count": 4,
+          "subtopics": [
+            {
+              "subtopic": "Simple Pendulum & Doppler Effect",
+              "concept_id": 36,
+              "total_count": 9,
+              "past_year_count": 7,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "Wave Motion, Organ Pipes & Acoustics",
+              "concept_id": 105,
+              "total_count": 13,
+              "past_year_count": 11,
+              "regular_count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "Chemistry",
+      "file": "chemistry.json",
+      "total_questions": 243,
+      "past_year_count": 194,
+      "regular_count": 49,
+      "topics": [
+        {
+          "topic": "Biomolecules & Polymers",
+          "total_count": 19,
+          "past_year_count": 14,
+          "regular_count": 5,
+          "subtopics": [
+            {
+              "subtopic": "Carbohydrates, Amino Acids & Polymers",
+              "concept_id": 33,
+              "total_count": 12,
+              "past_year_count": 8,
+              "regular_count": 4
+            },
+            {
+              "subtopic": "Drugs, Dyes & Everyday Chemistry",
+              "concept_id": 64,
+              "total_count": 7,
+              "past_year_count": 6,
+              "regular_count": 1
+            }
+          ]
+        },
+        {
+          "topic": "Chemical Equilibrium & Kinetics",
+          "total_count": 19,
+          "past_year_count": 14,
+          "regular_count": 5,
+          "subtopics": [
+            {
+              "subtopic": "First-Order Half-Life & Arrhenius",
+              "concept_id": 6,
+              "total_count": 12,
+              "past_year_count": 9,
+              "regular_count": 3
+            },
+            {
+              "subtopic": "Le Chatelier Principle, Kp & Kc",
+              "concept_id": 61,
+              "total_count": 7,
+              "past_year_count": 5,
+              "regular_count": 2
+            }
+          ]
+        },
+        {
+          "topic": "Coordination Compounds & d-Block",
+          "total_count": 10,
+          "past_year_count": 7,
+          "regular_count": 3,
+          "subtopics": [
+            {
+              "subtopic": "Crystal Field Splitting & Hybridization",
+              "concept_id": 7,
+              "total_count": 10,
+              "past_year_count": 7,
+              "regular_count": 3
+            }
+          ]
+        },
+        {
+          "topic": "Electrochemistry & Solutions",
+          "total_count": 31,
+          "past_year_count": 25,
+          "regular_count": 6,
+          "subtopics": [
+            {
+              "subtopic": "Atomic Structure, Quantum Numbers & Gaseous State",
+              "concept_id": 109,
+              "total_count": 18,
+              "past_year_count": 16,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "Nernst Equation & Colligative Properties",
+              "concept_id": 38,
+              "total_count": 13,
+              "past_year_count": 9,
+              "regular_count": 4
+            }
+          ]
+        },
+        {
+          "topic": "Hydrocarbons & Carbonyl Compounds",
+          "total_count": 40,
+          "past_year_count": 32,
+          "regular_count": 8,
+          "subtopics": [
+            {
+              "subtopic": "Alcohols, Phenols, Carboxylic Acids & Amines",
+              "concept_id": 95,
+              "total_count": 17,
+              "past_year_count": 15,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "Name Reactions & Functional Group Tests",
+              "concept_id": 25,
+              "total_count": 23,
+              "past_year_count": 17,
+              "regular_count": 6
+            }
+          ]
+        },
+        {
+          "topic": "Organic Reaction Mechanisms",
+          "total_count": 22,
+          "past_year_count": 18,
+          "regular_count": 4,
+          "subtopics": [
+            {
+              "subtopic": "Aromatic Electrophilic Substitution & Isomerism",
+              "concept_id": 32,
+              "total_count": 13,
+              "past_year_count": 11,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "SN1 vs SN2 & Carbocation Stability",
+              "concept_id": 5,
+              "total_count": 9,
+              "past_year_count": 7,
+              "regular_count": 2
+            }
+          ]
+        },
+        {
+          "topic": "Periodic Trends & Inorganic Chemistry",
+          "total_count": 70,
+          "past_year_count": 58,
+          "regular_count": 12,
+          "subtopics": [
+            {
+              "subtopic": "Chemical Bonding, VSEPR & Hybridization",
+              "concept_id": 93,
+              "total_count": 11,
+              "past_year_count": 9,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "Halogen Acids & Periodic Anomalies",
+              "concept_id": 24,
+              "total_count": 13,
+              "past_year_count": 11,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "Metallurgy, Ores & Extraction",
+              "concept_id": 91,
+              "total_count": 12,
+              "past_year_count": 10,
+              "regular_count": 2
+            },
+            {
+              "subtopic": "s-Block & p-Block Compounds",
+              "concept_id": 90,
+              "total_count": 34,
+              "past_year_count": 28,
+              "regular_count": 6
+            }
+          ]
+        },
+        {
+          "topic": "Stoichiometry & Ionic Equilibrium",
+          "total_count": 32,
+          "past_year_count": 26,
+          "regular_count": 6,
+          "subtopics": [
+            {
+              "subtopic": "Mole Concept & pH Calculations",
+              "concept_id": 23,
+              "total_count": 15,
+              "past_year_count": 12,
+              "regular_count": 3
+            },
+            {
+              "subtopic": "Volumetric Analysis, Normality & Solubility Product",
+              "concept_id": 88,
+              "total_count": 17,
+              "past_year_count": 14,
+              "regular_count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "Botany",
+      "file": "botany.json",
+      "total_questions": 199,
+      "past_year_count": 130,
+      "regular_count": 69,
+      "topics": [
+        {
+          "topic": "Cell Division & Cytology",
+          "total_count": 23,
+          "past_year_count": 17,
+          "regular_count": 6,
+          "subtopics": [
+            {
+              "subtopic": "Cell Organelles, Membranes & Biomolecules",
+              "concept_id": 97,
+              "total_count": 15,
+              "past_year_count": 12,
+              "regular_count": 3
+            },
+            {
+              "subtopic": "Meiosis Prophase I & Crossing Over",
+              "concept_id": 26,
+              "total_count": 8,
+              "past_year_count": 5,
+              "regular_count": 3
+            }
+          ]
+        },
+        {
+          "topic": "Ecology & Plant Reproduction",
+          "total_count": 29,
+          "past_year_count": 19,
+          "regular_count": 10,
+          "subtopics": [
+            {
+              "subtopic": "Ecosystems, Biodiversity & Succession",
+              "concept_id": 99,
+              "total_count": 15,
+              "past_year_count": 10,
+              "regular_count": 5
+            },
+            {
+              "subtopic": "Population Ecology & Double Fertilization",
+              "concept_id": 27,
+              "total_count": 14,
+              "past_year_count": 9,
+              "regular_count": 5
+            }
+          ]
+        },
+        {
+          "topic": "Genetics & Molecular Biology",
+          "total_count": 41,
+          "past_year_count": 28,
+          "regular_count": 13,
+          "subtopics": [
+            {
+              "subtopic": "DNA Replication & Lac Operon",
+              "concept_id": 9,
+              "total_count": 9,
+              "past_year_count": 3,
+              "regular_count": 6
+            },
+            {
+              "subtopic": "Mendelian Ratios & Genetic Code",
+              "concept_id": 34,
+              "total_count": 15,
+              "past_year_count": 12,
+              "regular_count": 3
+            },
+            {
+              "subtopic": "Mutations, Aneuploidy & Plant Biotechnology",
+              "concept_id": 69,
+              "total_count": 17,
+              "past_year_count": 13,
+              "regular_count": 4
+            }
+          ]
+        },
+        {
+          "topic": "Microbiology, Fungi & Bryophytes",
+          "total_count": 29,
+          "past_year_count": 19,
+          "regular_count": 10,
+          "subtopics": [
+            {
+              "subtopic": "Algae, Lichens, Pteridophytes & Gymnosperms",
+              "concept_id": 111,
+              "total_count": 17,
+              "past_year_count": 11,
+              "regular_count": 6
+            },
+            {
+              "subtopic": "Virus Structure, Fungi & Alternation of Generations",
+              "concept_id": 39,
+              "total_count": 12,
+              "past_year_count": 8,
+              "regular_count": 4
+            }
+          ]
+        },
+        {
+          "topic": "Plant Anatomy & Taxonomy",
+          "total_count": 36,
+          "past_year_count": 23,
+          "regular_count": 13,
+          "subtopics": [
+            {
+              "subtopic": "Morphology, Inflorescence & Angiosperm Families",
+              "concept_id": 73,
+              "total_count": 24,
+              "past_year_count": 15,
+              "regular_count": 9
+            },
+            {
+              "subtopic": "Root Endodermis & Casparian Strips",
+              "concept_id": 19,
+              "total_count": 12,
+              "past_year_count": 8,
+              "regular_count": 4
+            }
+          ]
+        },
+        {
+          "topic": "Plant Physiology",
+          "total_count": 41,
+          "past_year_count": 24,
+          "regular_count": 17,
+          "subtopics": [
+            {
+              "subtopic": "C3 vs C4 Photosynthesis Pathways",
+              "concept_id": 8,
+              "total_count": 9,
+              "past_year_count": 5,
+              "regular_count": 4
+            },
+            {
+              "subtopic": "Plant Hormones & Photosynthetic Pigments",
+              "concept_id": 18,
+              "total_count": 13,
+              "past_year_count": 7,
+              "regular_count": 6
+            },
+            {
+              "subtopic": "Water Relations, Transpiration & Respiration",
+              "concept_id": 66,
+              "total_count": 19,
+              "past_year_count": 12,
+              "regular_count": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "Zoology",
+      "file": "zoology.json",
+      "total_questions": 206,
+      "past_year_count": 117,
+      "regular_count": 89,
+      "topics": [
+        {
+          "topic": "Animal Kingdom & Phyla",
+          "total_count": 41,
+          "past_year_count": 25,
+          "regular_count": 16,
+          "subtopics": [
+            {
+              "subtopic": "Coelom & Symmetry Classification",
+              "concept_id": 11,
+              "total_count": 10,
+              "past_year_count": 7,
+              "regular_count": 3
+            },
+            {
+              "subtopic": "Porifera, Cnidaria, Annelida, Arthropoda & Chordata",
+              "concept_id": 78,
+              "total_count": 21,
+              "past_year_count": 11,
+              "regular_count": 10
+            },
+            {
+              "subtopic": "Protozoa, Mollusca & Echinodermata Traits",
+              "concept_id": 21,
+              "total_count": 10,
+              "past_year_count": 7,
+              "regular_count": 3
+            }
+          ]
+        },
+        {
+          "topic": "Evolution & Human Immunity",
+          "total_count": 30,
+          "past_year_count": 15,
+          "regular_count": 15,
+          "subtopics": [
+            {
+              "subtopic": "Hardy-Weinberg Equilibrium & Immunoglobulins",
+              "concept_id": 41,
+              "total_count": 10,
+              "past_year_count": 3,
+              "regular_count": 7
+            },
+            {
+              "subtopic": "Origin of Life, Human Evolution & Diseases",
+              "concept_id": 114,
+              "total_count": 20,
+              "past_year_count": 12,
+              "regular_count": 8
+            }
+          ]
+        },
+        {
+          "topic": "Human Endocrinology & Nervous System",
+          "total_count": 30,
+          "past_year_count": 15,
+          "regular_count": 15,
+          "subtopics": [
+            {
+              "subtopic": "Brain, Eye, Ear & Animal Tissues",
+              "concept_id": 113,
+              "total_count": 16,
+              "past_year_count": 8,
+              "regular_count": 8
+            },
+            {
+              "subtopic": "Pituitary, Thyroid & Synaptic Transmission",
+              "concept_id": 40,
+              "total_count": 14,
+              "past_year_count": 7,
+              "regular_count": 7
+            }
+          ]
+        },
+        {
+          "topic": "Human Physiology",
+          "total_count": 52,
+          "past_year_count": 31,
+          "regular_count": 21,
+          "subtopics": [
+            {
+              "subtopic": "Cardiac Conduction & Musculoskeletal System",
+              "concept_id": 20,
+              "total_count": 12,
+              "past_year_count": 7,
+              "regular_count": 5
+            },
+            {
+              "subtopic": "Cardiac Cycle & ECG Waves",
+              "concept_id": 10,
+              "total_count": 11,
+              "past_year_count": 6,
+              "regular_count": 5
+            },
+            {
+              "subtopic": "Digestion, Respiration & Renal Excretion",
+              "concept_id": 74,
+              "total_count": 29,
+              "past_year_count": 18,
+              "regular_count": 11
+            }
+          ]
+        },
+        {
+          "topic": "Human Reproduction & Embryology",
+          "total_count": 17,
+          "past_year_count": 7,
+          "regular_count": 10,
+          "subtopics": [
+            {
+              "subtopic": "Gametogenesis, Fertilization & Embryonic Development",
+              "concept_id": 80,
+              "total_count": 17,
+              "past_year_count": 7,
+              "regular_count": 10
+            }
+          ]
+        },
+        {
+          "topic": "Type Studies (Plasmodium, Frog, Earthworm)",
+          "total_count": 36,
+          "past_year_count": 24,
+          "regular_count": 12,
+          "subtopics": [
+            {
+              "subtopic": "Earthworm Anatomy & Frog Organ Systems",
+              "concept_id": 101,
+              "total_count": 20,
+              "past_year_count": 14,
+              "regular_count": 6
+            },
+            {
+              "subtopic": "Plasmodium Lifecycle & Frog Respiration",
+              "concept_id": 28,
+              "total_count": 16,
+              "past_year_count": 10,
+              "regular_count": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "MAT",
+      "file": "mat.json",
+      "total_questions": 140,
+      "past_year_count": 74,
+      "regular_count": 66,
+      "topics": [
+        {
+          "topic": "Coding-Decoding & Direction Sense",
+          "total_count": 24,
+          "past_year_count": 12,
+          "regular_count": 12,
+          "subtopics": [
+            {
+              "subtopic": "Letter Shift Coding & Direction Displacement",
+              "concept_id": 30,
+              "total_count": 24,
+              "past_year_count": 12,
+              "regular_count": 12
+            }
+          ]
+        },
+        {
+          "topic": "Logical & Analytical Reasoning",
+          "total_count": 49,
+          "past_year_count": 29,
+          "regular_count": 20,
+          "subtopics": [
+            {
+              "subtopic": "Analogies, Odd-One-Out & Spatial Reasoning",
+              "concept_id": 84,
+              "total_count": 20,
+              "past_year_count": 12,
+              "regular_count": 8
+            },
+            {
+              "subtopic": "Syllogisms & Blood Relations",
+              "concept_id": 13,
+              "total_count": 15,
+              "past_year_count": 8,
+              "regular_count": 7
+            },
+            {
+              "subtopic": "Venn Diagrams, Clocks & Calendars",
+              "concept_id": 35,
+              "total_count": 14,
+              "past_year_count": 9,
+              "regular_count": 5
+            }
+          ]
+        },
+        {
+          "topic": "Number & Letter Series",
+          "total_count": 29,
+          "past_year_count": 15,
+          "regular_count": 14,
+          "subtopics": [
+            {
+              "subtopic": "Alternating & Difference-of-Differences Series",
+              "concept_id": 12,
+              "total_count": 29,
+              "past_year_count": 15,
+              "regular_count": 14
+            }
+          ]
+        },
+        {
+          "topic": "Quantitative Aptitude & Word Problems",
+          "total_count": 38,
+          "past_year_count": 18,
+          "regular_count": 20,
+          "subtopics": [
+            {
+              "subtopic": "Age Ratios & Train Speed-Distance",
+              "concept_id": 29,
+              "total_count": 13,
+              "past_year_count": 7,
+              "regular_count": 6
+            },
+            {
+              "subtopic": "Percentages, Profit-Loss, Time & Work",
+              "concept_id": 102,
+              "total_count": 25,
+              "past_year_count": 11,
+              "regular_count": 14
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

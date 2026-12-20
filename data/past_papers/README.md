@@ -17,7 +17,7 @@ Structured, clean-Unicode past-paper dataset and multi-signal pattern prediction
 | `MEC-CEE-2081` | `MEC_CEE` | 2081 BS | 72 |
 | `MEC-CEE-2080` | `MEC_CEE` | 2080 BS | 89 |
 | `MEC-CEE-2079` | `MEC_CEE` | 2079 BS | 105 |
-| `MEC-CEE-2078` | `MEC_CEE` | 2078 BS | 154 |
+| `MEC-CEE-2078` | `MEC_CEE` | 2078 BS | 200 |
 | `MEC-CEE-2077` | `MEC_CEE` | 2077 BS | 26 |
 | `IOM-2076` | `IOM` | 2076 BS | 27 |
 | `BPKIHS-2075` | `BPKIHS` | 2075 BS | 14 |
@@ -36,18 +36,18 @@ Structured, clean-Unicode past-paper dataset and multi-signal pattern prediction
 | **Physics** | Magnetic Effects, Lorentz Force & AC Circuits | `0.940` | 14 | 2080 BS | `conceptual` | Yes |
 | **Physics** | Elasticity, Surface Tension & Fluids | `0.850` | 15 | 2082 BS | `conceptual` | No |
 | **Physics** | Radioactive Decay & Bohr Model | `0.766` | 10 | 2081 BS | `numerical` | Yes |
-| **Chemistry** | s-Block & p-Block Compounds | `0.850` | 27 | 2082 BS | `direct_fact` | No |
-| **Chemistry** | Volumetric Analysis, Normality & Solubility Product | `0.613` | 13 | 2081 BS | `numerical` | Yes |
-| **Chemistry** | Name Reactions & Functional Group Tests | `0.568` | 16 | 2082 BS | `reaction_mechanism` | No |
+| **Chemistry** | s-Block & p-Block Compounds | `0.850` | 28 | 2082 BS | `direct_fact` | No |
+| **Chemistry** | Volumetric Analysis, Normality & Solubility Product | `0.627` | 14 | 2081 BS | `numerical` | Yes |
+| **Chemistry** | Name Reactions & Functional Group Tests | `0.578` | 17 | 2082 BS | `reaction_mechanism` | No |
 | **Botany** | Morphology, Inflorescence & Angiosperm Families | `0.981` | 15 | 2081 BS | `direct_fact` | Yes |
-| **Botany** | Water Relations, Transpiration & Respiration | `0.792` | 11 | 2080 BS | `direct_fact` | Yes |
+| **Botany** | Water Relations, Transpiration & Respiration | `0.841` | 12 | 2080 BS | `direct_fact` | Yes |
 | **Botany** | Algae, Lichens, Pteridophytes & Gymnosperms | `0.736` | 11 | 2078 BS | `direct_fact` | Yes |
-| **Zoology** | Digestion, Respiration & Renal Excretion | `0.850` | 17 | 2082 BS | `direct_fact` | No |
-| **Zoology** | Porifera, Cnidaria, Annelida, Arthropoda & Chordata | `0.651` | 10 | 2081 BS | `direct_fact` | Yes |
-| **Zoology** | Earthworm Anatomy & Frog Organ Systems | `0.630` | 13 | 2082 BS | `direct_fact` | No |
-| **MAT** | Letter Shift Coding & Direction Displacement | `0.778` | 11 | 2081 BS | `reasoning` | Yes |
-| **MAT** | Alternating & Difference-of-Differences Series | `0.770` | 13 | 2082 BS | `reasoning` | No |
-| **MAT** | Percentages, Profit-Loss, Time & Work | `0.590` | 10 | 2082 BS | `reasoning` | No |
+| **Zoology** | Digestion, Respiration & Renal Excretion | `0.850` | 18 | 2082 BS | `direct_fact` | No |
+| **Zoology** | Origin of Life, Human Evolution & Diseases | `0.678` | 12 | 2081 BS | `direct_fact` | Yes |
+| **Zoology** | Porifera, Cnidaria, Annelida, Arthropoda & Chordata | `0.669` | 11 | 2081 BS | `direct_fact` | Yes |
+| **MAT** | Alternating & Difference-of-Differences Series | `0.770` | 15 | 2082 BS | `reasoning` | No |
+| **MAT** | Letter Shift Coding & Direction Displacement | `0.751` | 12 | 2081 BS | `reasoning` | Yes |
+| **MAT** | Analogies, Odd-One-Out & Spatial Reasoning | `0.601` | 12 | 2082 BS | `reasoning` | No |
 
 ## Running Pattern Analysis & Prediction Locally
 

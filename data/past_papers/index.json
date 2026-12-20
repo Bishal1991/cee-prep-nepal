@@ -1,12 +1,12 @@
 {
-  "total_questions": 680,
+  "total_questions": 1028,
   "dated_past_papers_count": 15,
   "subject_totals": {
-    "Physics": 190,
-    "Chemistry": 188,
-    "Botany": 126,
-    "Zoology": 108,
-    "MAT": 68
+    "Physics": 240,
+    "Chemistry": 243,
+    "Botany": 199,
+    "Zoology": 206,
+    "MAT": 140
   },
   "papers": [
     {
@@ -26,9 +26,9 @@
       },
       "style_breakdown": {
         "conceptual": 9,
+        "numerical": 6,
         "direct_fact": 13,
         "exception_trap": 4,
-        "numerical": 6,
         "reaction_mechanism": 1,
         "reasoning": 6
       }
@@ -50,11 +50,11 @@
       },
       "style_breakdown": {
         "conceptual": 18,
-        "direct_fact": 18,
-        "exception_trap": 1,
-        "numerical": 13,
         "reaction_mechanism": 2,
-        "reasoning": 20
+        "direct_fact": 18,
+        "reasoning": 20,
+        "numerical": 13,
+        "exception_trap": 1
       }
     },
     {
@@ -73,12 +73,12 @@
         "MAT": 16
       },
       "style_breakdown": {
-        "conceptual": 29,
-        "direct_fact": 22,
-        "exception_trap": 1,
         "numerical": 17,
+        "direct_fact": 22,
+        "conceptual": 29,
         "reaction_mechanism": 4,
-        "reasoning": 16
+        "reasoning": 16,
+        "exception_trap": 1
       }
     },
     {
@@ -97,12 +97,12 @@
         "MAT": 8
       },
       "style_breakdown": {
-        "conceptual": 41,
-        "direct_fact": 36,
-        "exception_trap": 1,
-        "numerical": 10,
         "reaction_mechanism": 9,
-        "reasoning": 8
+        "direct_fact": 36,
+        "conceptual": 41,
+        "numerical": 10,
+        "reasoning": 8,
+        "exception_trap": 1
       }
     },
     {
@@ -111,22 +111,22 @@
       "exam_board": "MEC_CEE",
       "exam_year_bs": 2078,
       "exam_year_ad": 2021,
-      "question_count": 154,
+      "question_count": 200,
       "file": "by_paper/MEC-CEE-2078.json",
       "subject_breakdown": {
-        "Physics": 43,
-        "Chemistry": 40,
-        "Botany": 32,
-        "Zoology": 27,
-        "MAT": 12
+        "Physics": 50,
+        "Chemistry": 50,
+        "Botany": 40,
+        "Zoology": 40,
+        "MAT": 20
       },
       "style_breakdown": {
-        "conceptual": 24,
-        "direct_fact": 66,
-        "exception_trap": 12,
-        "numerical": 33,
-        "reaction_mechanism": 7,
-        "reasoning": 12
+        "direct_fact": 92,
+        "conceptual": 28,
+        "numerical": 39,
+        "exception_trap": 13,
+        "reaction_mechanism": 8,
+        "reasoning": 20
       }
     },
     {
@@ -146,9 +146,9 @@
       },
       "style_breakdown": {
         "conceptual": 4,
+        "numerical": 6,
         "direct_fact": 11,
         "exception_trap": 1,
-        "numerical": 6,
         "reasoning": 4
       }
     },
@@ -169,9 +169,9 @@
       },
       "style_breakdown": {
         "conceptual": 7,
-        "direct_fact": 6,
-        "exception_trap": 7,
         "numerical": 6,
+        "exception_trap": 7,
+        "direct_fact": 6,
         "reaction_mechanism": 1
       }
     },
@@ -192,8 +192,8 @@
       },
       "style_breakdown": {
         "conceptual": 7,
-        "direct_fact": 4,
-        "numerical": 3
+        "numerical": 3,
+        "direct_fact": 4
       }
     },
     {
@@ -212,10 +212,10 @@
         "MAT": 0
       },
       "style_breakdown": {
+        "numerical": 4,
         "conceptual": 10,
         "direct_fact": 10,
         "exception_trap": 1,
-        "numerical": 4,
         "reaction_mechanism": 1
       }
     },
@@ -236,8 +236,8 @@
       },
       "style_breakdown": {
         "conceptual": 5,
-        "direct_fact": 7,
         "exception_trap": 2,
+        "direct_fact": 7,
         "reaction_mechanism": 1
       }
     },
@@ -258,8 +258,8 @@
       },
       "style_breakdown": {
         "conceptual": 9,
-        "direct_fact": 3,
         "numerical": 3,
+        "direct_fact": 3,
         "reaction_mechanism": 1
       }
     },
@@ -281,9 +281,9 @@
       "style_breakdown": {
         "conceptual": 6,
         "direct_fact": 6,
-        "exception_trap": 1,
         "numerical": 2,
-        "reaction_mechanism": 1
+        "reaction_mechanism": 1,
+        "exception_trap": 1
       }
     },
     {
@@ -302,11 +302,11 @@
         "MAT": 0
       },
       "style_breakdown": {
+        "numerical": 3,
         "conceptual": 8,
         "direct_fact": 10,
-        "exception_trap": 1,
-        "numerical": 3,
-        "reaction_mechanism": 2
+        "reaction_mechanism": 2,
+        "exception_trap": 1
       }
     },
     {
@@ -326,8 +326,8 @@
       },
       "style_breakdown": {
         "conceptual": 7,
-        "direct_fact": 6,
-        "numerical": 4
+        "numerical": 4,
+        "direct_fact": 6
       }
     },
     {
@@ -346,11 +346,11 @@
         "MAT": 0
       },
       "style_breakdown": {
-        "conceptual": 8,
-        "direct_fact": 7,
-        "exception_trap": 2,
         "numerical": 3,
-        "reaction_mechanism": 1
+        "conceptual": 8,
+        "exception_trap": 2,
+        "reaction_mechanism": 1,
+        "direct_fact": 7
       }
     },
     {
@@ -359,23 +359,25 @@
       "exam_board": "AI_PREDICTED",
       "exam_year_bs": null,
       "exam_year_ad": null,
-      "question_count": 19,
-      "file": "by_paper/AI-PREDICTED.json",
+      "question_count": 321,
+      "file": "../regular_questions/AI-PREDICTED.json",
       "subject_breakdown": {
-        "Physics": 5,
-        "Chemistry": 4,
-        "Botany": 4,
-        "Zoology": 4,
-        "MAT": 2
+        "Physics": 48,
+        "Chemistry": 49,
+        "Botany": 69,
+        "Zoology": 89,
+        "MAT": 66
       },
       "style_breakdown": {
-        "conceptual": 7,
-        "direct_fact": 6,
-        "exception_trap": 1,
-        "numerical": 1,
-        "reaction_mechanism": 2,
-        "reasoning": 2
+        "conceptual": 35,
+        "direct_fact": 159,
+        "numerical": 49,
+        "reaction_mechanism": 6,
+        "exception_trap": 6,
+        "reasoning": 66
       }
     }
-  ]
+  ],
+  "past_year_questions": 707,
+  "regular_questions": 321
 }
