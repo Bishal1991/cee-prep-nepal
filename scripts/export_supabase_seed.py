@@ -216,7 +216,7 @@ def main() -> None:
         "select",
         "  'MECEE-BL 2083 AI-Predicted Full Mock (200 MCQs)',",
         "  'Full 200-MCQ AI-predicted high-yield mock (50 Phy, 50 Chem, 40 Bot, 40 Zoo, 20 MAT) targeting overdue & recurring MEC CEE concepts.',",
-        "  'predicted', 180, 0.25, true",
+        "  'predicted_mock', 180, 0.25, true",
         "where not exists (",
         "  select 1 from public.exam_sets where title = 'MECEE-BL 2083 AI-Predicted Full Mock (200 MCQs)'",
         ");",
