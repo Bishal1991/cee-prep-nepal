@@ -4,10 +4,10 @@ import 'package:go_router/go_router.dart';
 import '../../app.dart';
 import '../../core/models.dart';
 import '../../core/repository.dart';
-import '../../core/widgets/latex_text.dart';
 import '../../core/widgets/studio_ui.dart';
 
-/// Read-only browser of past-year questions grouped by BS exam year (newest first).
+/// Practice-only launcher for past-year papers grouped by BS exam year (newest first).
+/// Questions are never listed all at once — selecting a paper opens the one-by-one simulator.
 class PastPapersScreen extends ConsumerStatefulWidget {
   const PastPapersScreen({super.key});
 
@@ -27,7 +27,32 @@ class _PastPapersScreenState extends ConsumerState<PastPapersScreen> {
 
   String? _subject;
   String? _board;
-  bool _showAnswers = true;
+
+  void _launchPractice(
+    int year,
+    List<Question> yearQuestions, {
+    required bool studyMode,
+  }) {
+    const order = {'Physics': 0, 'Chemistry': 1, 'Botany': 2, 'Zoology': 3, 'MAT': 4};
+    final sorted = [...yearQuestions]
+      ..sort((a, b) {
+        final c = (order[a.subjectName] ?? 9).compareTo(order[b.subjectName] ?? 9);
+        return c != 0 ? c : a.id.compareTo(b.id);
+      });
+
+    final label = _subject != null ? ' · $_subject' : '';
+    final config = CustomMockConfig(
+      title: '$year BS Past Paper$label (${sorted.length} Qs)',
+      questionCount: sorted.length,
+      durationMinutes: (sorted.length * 0.9).ceil().clamp(5, 180),
+      negativeMark: studyMode ? 0.0 : 0.25,
+      shuffle: false,
+      studyMode: studyMode,
+      explicitQuestions: sorted,
+    );
+    ref.read(activeCustomMockProvider.notifier).state = config;
+    context.push('/exam/custom', extra: config);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,11 +74,15 @@ class _PastPapersScreenState extends ConsumerState<PastPapersScreen> {
           byYear.putIfAbsent(q.examYearBs!, () => []).add(q);
         }
         final years = byYear.keys.toList()..sort((a, b) => b.compareTo(a));
-        const order = {'Physics': 0, 'Chemistry': 1, 'Botany': 2, 'Zoology': 3, 'MAT': 4};
 
         final theme = Theme.of(context);
         final isDark = theme.brightness == Brightness.dark;
         final muted = isDark ? AppColors.darkMuted : AppColors.muted;
+        final primary = isDark ? AppColors.primaryDark : AppColors.primary;
+        final primaryBg = isDark
+            ? AppColors.primaryDark.withValues(alpha: 0.14)
+            : AppColors.primarySoft;
+        final chipBg = isDark ? AppColors.darkCanvas : AppColors.canvas;
 
         return ListView(
           padding: const EdgeInsets.fromLTRB(32, 32, 32, 56),
@@ -61,7 +90,7 @@ class _PastPapersScreenState extends ConsumerState<PastPapersScreen> {
             Text('Past Papers', style: theme.textTheme.headlineMedium),
             const SizedBox(height: 5),
             Text(
-              '${past.length} past questions across ${years.length} exam years · newest first',
+              '${past.length} past questions across ${years.length} exam years · practice one question at a time',
               style: theme.textTheme.bodyMedium?.copyWith(color: muted),
             ),
             const SizedBox(height: 18),
@@ -82,169 +111,122 @@ class _PastPapersScreenState extends ConsumerState<PastPapersScreen> {
               selected: _subject,
               onSelected: (v) => setState(() => _subject = v),
             ),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              dense: true,
-              title: const Text('Show answers & explanations',
-                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
-              value: _showAnswers,
-              onChanged: (v) => setState(() => _showAnswers = v),
-            ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 16),
             if (years.isEmpty)
               const Padding(
                 padding: EdgeInsets.all(32),
                 child: Center(child: Text('No past questions match these filters.')),
               ),
             for (final year in years)
-              Card(
-                margin: const EdgeInsets.only(bottom: 10),
-                child: ExpansionTile(
-                  key: PageStorageKey('year-$year-$_board-$_subject'),
-                  title: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          '$year BS (${year - 57} AD)',
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                      ),
-                      TextButton.icon(
-                        style: TextButton.styleFrom(
-                          visualDensity: VisualDensity.compact,
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                        ),
-                        onPressed: () {
-                          final qs = _numbered(byYear[year]!, order)
-                              .map((e) => e.$2)
-                              .toList();
-                          final config = CustomMockConfig(
-                            title: '$year BS Past Paper (${qs.length} Qs)',
-                            questionCount: qs.length,
-                            durationMinutes: (qs.length * 1.0).ceil().clamp(5, 180),
-                            negativeMark: 0.0,
-                            shuffle: false,
-                            studyMode: true,
-                            explicitQuestions: qs,
-                          );
-                          ref.read(activeCustomMockProvider.notifier).state = config;
-                          context.push('/exam/custom', extra: config);
-                        },
-                        icon: const Icon(Icons.play_arrow_rounded, size: 16),
-                        label: const Text('Practice'),
-                      ),
-                    ],
-                  ),
-                  subtitle: Text(_yearSummary(byYear[year]!)),
-                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                  expandedCrossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final entry in _numbered(byYear[year]!, order))
-                      _QuestionReadTile(
-                        number: entry.$1,
-                        q: entry.$2,
-                        showAnswer: _showAnswers,
-                      ),
-                  ],
-                ),
+              _PastPaperPracticeCard(
+                year: year,
+                questions: byYear[year]!,
+                primary: primary,
+                primaryBg: primaryBg,
+                chipBg: chipBg,
+                muted: muted,
+                onPracticeStudy: () => _launchPractice(year, byYear[year]!, studyMode: true),
+                onPracticeTimed: () => _launchPractice(year, byYear[year]!, studyMode: false),
               ),
           ],
         );
       },
     );
   }
-
-  String _yearSummary(List<Question> qs) {
-    final boards = qs.map((q) => q.boardDisplayLabel).toSet().join(', ');
-    return '${qs.length} questions • $boards';
-  }
-
-  List<(int, Question)> _numbered(List<Question> qs, Map<String, int> order) {
-    final sorted = [...qs]
-      ..sort((a, b) {
-        final c = (order[a.subjectName] ?? 9).compareTo(order[b.subjectName] ?? 9);
-        return c != 0 ? c : a.id.compareTo(b.id);
-      });
-    return [for (var i = 0; i < sorted.length; i++) (i + 1, sorted[i])];
-  }
 }
 
-class _QuestionReadTile extends StatelessWidget {
-  final int number;
-  final Question q;
-  final bool showAnswer;
+class _PastPaperPracticeCard extends StatelessWidget {
+  final int year;
+  final List<Question> questions;
+  final Color primary;
+  final Color primaryBg;
+  final Color chipBg;
+  final Color muted;
+  final VoidCallback onPracticeStudy;
+  final VoidCallback onPracticeTimed;
 
-  const _QuestionReadTile({
-    required this.number,
-    required this.q,
-    required this.showAnswer,
+  const _PastPaperPracticeCard({
+    required this.year,
+    required this.questions,
+    required this.primary,
+    required this.primaryBg,
+    required this.chipBg,
+    required this.muted,
+    required this.onPracticeStudy,
+    required this.onPracticeTimed,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final primary = isDark ? AppColors.primaryDark : AppColors.primary;
-    final primaryBg = isDark
-        ? AppColors.primaryDark.withValues(alpha: 0.14)
-        : AppColors.primarySoft;
-    final chipBg = isDark ? AppColors.darkCanvas : AppColors.canvas;
-    final chipFg = isDark ? AppColors.darkMuted : AppColors.muted;
+    final boards = questions.map((q) => q.boardDisplayLabel).toSet().join(', ');
+    final subCounts = <String, int>{};
+    for (final q in questions) {
+      subCounts[q.subjectName] = (subCounts[q.subjectName] ?? 0) + 1;
+    }
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Wrap(
-            spacing: 6,
-            runSpacing: 4,
-            children: [
-              _Pill('${q.subjectName} • ${q.boardDisplayLabel}', primaryBg, primary),
-              _Pill(q.chapterName, chipBg, chipFg),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Row(
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: onPracticeStudy,
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Q$number. ', style: const TextStyle(fontWeight: FontWeight.w700)),
-              Expanded(child: LatexText(q.stem, style: theme.textTheme.bodyLarge)),
-            ],
-          ),
-          const SizedBox(height: 6),
-          for (var i = 0; i < q.options.length; i++)
-            Padding(
-              padding: const EdgeInsets.only(left: 4, top: 3),
-              child: Row(
+              Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    '${String.fromCharCode(65 + i)}.  ',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      color: showAnswer && i == q.correctIndex ? AppColors.success : null,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '$year BS (${year - 57} AD)',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          '${questions.length} questions • $boards',
+                          style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                        ),
+                      ],
                     ),
                   ),
-                  Expanded(child: LatexText(q.options[i])),
-                  if (showAnswer && i == q.correctIndex)
-                    const Icon(Icons.check_circle, size: 16, color: AppColors.success),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: onPracticeTimed,
+                        icon: const Icon(Icons.timer_outlined, size: 16),
+                        label: const Text('Timed (-0.25)'),
+                      ),
+                      FilledButton.icon(
+                        onPressed: onPracticeStudy,
+                        icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                        label: const Text('Practice'),
+                      ),
+                    ],
+                  ),
                 ],
               ),
-            ),
-          if (showAnswer) ...[
-            const SizedBox(height: 6),
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: primaryBg,
-                borderRadius: BorderRadius.circular(8),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final s in const ['Physics', 'Chemistry', 'Botany', 'Zoology', 'MAT'])
+                    if ((subCounts[s] ?? 0) > 0)
+                      _Pill('$s: ${subCounts[s]}', chipBg, muted),
+                ],
               ),
-              child: LatexText(q.explanation, style: theme.textTheme.bodySmall),
-            ),
-          ],
-          const Divider(height: 24),
-        ],
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -258,8 +240,8 @@ class _Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
         decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(6)),
-        child: Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: fg)),
+        child: Text(label, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: fg)),
       );
 }
