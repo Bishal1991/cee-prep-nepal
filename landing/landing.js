@@ -45,6 +45,29 @@
       explain:
         'In C₄ photosynthesis, PEP carboxylase fixes atmospheric CO₂ onto 3-carbon PEP inside mesophyll cells to form 4-carbon oxaloacetic acid (OAA).',
     },
+    {
+      tag: 'MEC CEE 2081 BS · Zoology',
+      chapter: 'Human Physiology',
+      stem: 'In a standard human electrocardiogram (ECG), the QRS complex directly represents:',
+      options: [
+        'Atrial depolarization',
+        'Ventricular depolarization',
+        'Ventricular repolarization',
+        'Atrial repolarization',
+      ],
+      correct: 1,
+      explain:
+        'P wave marks atrial depolarization, the QRS complex marks rapid ventricular depolarization, and the T wave marks ventricular repolarization.',
+    },
+    {
+      tag: 'MEC CEE 2082 BS · MAT',
+      chapter: 'Number Series',
+      stem: 'Find the missing term in the series: 2, 6, 12, 20, 30, ?',
+      options: ['38', '40', '42', '44'],
+      correct: 2,
+      explain:
+        'Consecutive differences increase by +2 (+4, +6, +8, +10, +12), matching n(n + 1). So 30 + 12 = 42.',
+    },
   ];
 
   let activeIdx = 0;
@@ -95,7 +118,9 @@
     }
 
     switchBtns.forEach((b) => {
-      b.classList.toggle('is-active', Number(b.dataset.demoQ) === activeIdx);
+      const active = Number(b.dataset.demoQ) === activeIdx;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
     });
   }
 
@@ -107,6 +132,19 @@
     });
   });
 
+  // Allow keyboard A–D selection when focus is inside the hero demo card
+  const heroDemoEl = document.querySelector('.hero-demo');
+  if (heroDemoEl) {
+    heroDemoEl.addEventListener('keydown', (e) => {
+      if (pickedOpt !== null) return;
+      const idx = ['a', 'b', 'c', 'd'].indexOf(e.key.toLowerCase());
+      if (idx !== -1) {
+        pickedOpt = idx;
+        renderHeroDemo();
+      }
+    });
+  }
+
   renderHeroDemo();
 
   // 3. Dark-Band Product Showcase Tabs
@@ -115,7 +153,11 @@
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.appTab;
-      tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
       panes.forEach((p) => p.classList.toggle('is-active', p.dataset.appPane === target));
     });
   });

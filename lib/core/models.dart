@@ -166,6 +166,7 @@ class CustomMockConfig {
   final double negativeMark;
   final bool shuffle;
   final bool studyMode;
+  final String? paperKey;
   final List<Question>? explicitQuestions; // optional pre-selected questions (e.g. drills/reviews)
 
   const CustomMockConfig({
@@ -182,7 +183,135 @@ class CustomMockConfig {
     this.negativeMark = 0.25,
     this.shuffle = true,
     this.studyMode = false,
+    this.paperKey,
     this.explicitQuestions,
+  });
+}
+
+class ExamDraft {
+  final String key;
+  final String examTitle;
+  final int? examSetId;
+  final String? paperKey;
+  final bool studyMode;
+  final double negativeMark;
+  final int secondsLeft;
+  final int elapsedSeconds;
+  final int currentIndex;
+  final List<int> questionIds;
+  final Map<int, int> selectedAnswers;
+  final Set<int> markedForReview;
+  final Map<int, Set<int>> eliminatedOptions;
+  final Map<int, int> timeSpentByQuestionId;
+  final DateTime updatedAt;
+
+  const ExamDraft({
+    required this.key,
+    required this.examTitle,
+    this.examSetId,
+    this.paperKey,
+    required this.studyMode,
+    required this.negativeMark,
+    required this.secondsLeft,
+    required this.elapsedSeconds,
+    required this.currentIndex,
+    required this.questionIds,
+    required this.selectedAnswers,
+    required this.markedForReview,
+    required this.eliminatedOptions,
+    required this.timeSpentByQuestionId,
+    required this.updatedAt,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'key': key,
+        'examTitle': examTitle,
+        'examSetId': examSetId,
+        'paperKey': paperKey,
+        'studyMode': studyMode,
+        'negativeMark': negativeMark,
+        'secondsLeft': secondsLeft,
+        'elapsedSeconds': elapsedSeconds,
+        'currentIndex': currentIndex,
+        'questionIds': questionIds,
+        'selectedAnswers': selectedAnswers.map((k, v) => MapEntry(k.toString(), v)),
+        'markedForReview': markedForReview.toList(),
+        'eliminatedOptions':
+            eliminatedOptions.map((k, v) => MapEntry(k.toString(), v.toList())),
+        'timeSpentByQuestionId':
+            timeSpentByQuestionId.map((k, v) => MapEntry(k.toString(), v)),
+        'updatedAt': updatedAt.toIso8601String(),
+      };
+
+  factory ExamDraft.fromJson(Map<String, dynamic> json) {
+    final rawSelected = (json['selectedAnswers'] as Map<String, dynamic>?) ?? {};
+    final selectedMap = <int, int>{};
+    for (final e in rawSelected.entries) {
+      final qId = int.tryParse(e.key);
+      if (qId != null && e.value is num) {
+        selectedMap[qId] = (e.value as num).toInt();
+      }
+    }
+
+    final rawElim = (json['eliminatedOptions'] as Map<String, dynamic>?) ?? {};
+    final elimMap = <int, Set<int>>{};
+    for (final e in rawElim.entries) {
+      final qId = int.tryParse(e.key);
+      if (qId != null && e.value is List) {
+        elimMap[qId] = (e.value as List).whereType<num>().map((n) => n.toInt()).toSet();
+      }
+    }
+
+    final rawTime = (json['timeSpentByQuestionId'] as Map<String, dynamic>?) ?? {};
+    final timeMap = <int, int>{};
+    for (final e in rawTime.entries) {
+      final qId = int.tryParse(e.key);
+      if (qId != null && e.value is num) {
+        timeMap[qId] = (e.value as num).toInt();
+      }
+    }
+
+    return ExamDraft(
+      key: (json['key'] as String?) ?? 'custom',
+      examTitle: (json['examTitle'] as String?) ?? 'Saved CEE Session',
+      examSetId: (json['examSetId'] as num?)?.toInt(),
+      paperKey: json['paperKey'] as String?,
+      studyMode: (json['studyMode'] as bool?) ?? false,
+      negativeMark: (json['negativeMark'] as num?)?.toDouble() ?? 0.25,
+      secondsLeft: (json['secondsLeft'] as num?)?.toInt() ?? 900,
+      elapsedSeconds: (json['elapsedSeconds'] as num?)?.toInt() ?? 0,
+      currentIndex: (json['currentIndex'] as num?)?.toInt() ?? 0,
+      questionIds: ((json['questionIds'] as List?) ?? const [])
+          .whereType<num>()
+          .map((n) => n.toInt())
+          .toList(),
+      selectedAnswers: selectedMap,
+      markedForReview: ((json['markedForReview'] as List?) ?? const [])
+          .whereType<num>()
+          .map((n) => n.toInt())
+          .toSet(),
+      eliminatedOptions: elimMap,
+      timeSpentByQuestionId: timeMap,
+      updatedAt: DateTime.tryParse((json['updatedAt'] as String?) ?? '') ?? DateTime.now(),
+    );
+  }
+}
+
+class PaperAttemptSummary {
+  final String paperKey;
+  final int attemptCount;
+  final double bestScore;
+  final double bestAccuracyPercent;
+  final int lastTotalQuestions;
+  final DateTime lastAttemptedAt;
+
+  const PaperAttemptSummary({
+    required this.paperKey,
+    required this.attemptCount,
+    required this.bestScore,
+    required this.bestAccuracyPercent,
+    required this.lastTotalQuestions,
+    required this.lastAttemptedAt,
   });
 }
 
@@ -204,6 +333,7 @@ class AttemptRecord {
   final String id;
   final String examTitle;
   final int? examSetId;
+  final String? paperKey;
   final DateTime completedAt;
   final int totalQuestions;
   final int correct;
@@ -211,12 +341,16 @@ class AttemptRecord {
   final int skipped;
   final double score;
   final double negativeMark;
+  final int durationSeconds;
   final Map<String, SubjectScore> subjectScores;
+  final Map<int, int> selectedAnswers;
+  final Map<int, int> timeSpentByQuestionId;
 
   const AttemptRecord({
     required this.id,
     required this.examTitle,
     this.examSetId,
+    this.paperKey,
     required this.completedAt,
     required this.totalQuestions,
     required this.correct,
@@ -224,16 +358,22 @@ class AttemptRecord {
     required this.skipped,
     required this.score,
     required this.negativeMark,
+    this.durationSeconds = 0,
     required this.subjectScores,
+    this.selectedAnswers = const {},
+    this.timeSpentByQuestionId = const {},
   });
 
   double get accuracyPercent =>
       totalQuestions == 0 ? 0.0 : (correct / totalQuestions) * 100.0;
 
+  double get negativeMarksDeducted => wrong * negativeMark;
+
   Map<String, dynamic> toJson() => {
         'id': id,
         'examTitle': examTitle,
         'examSetId': examSetId,
+        'paperKey': paperKey,
         'completedAt': completedAt.toIso8601String(),
         'totalQuestions': totalQuestions,
         'correct': correct,
@@ -241,15 +381,35 @@ class AttemptRecord {
         'skipped': skipped,
         'score': score,
         'negativeMark': negativeMark,
+        'durationSeconds': durationSeconds,
         'subjectScores': subjectScores.map((k, v) => MapEntry(k, v.toJson())),
+        if (selectedAnswers.isNotEmpty)
+          'selectedAnswers': selectedAnswers.map((k, v) => MapEntry(k.toString(), v)),
+        if (timeSpentByQuestionId.isNotEmpty)
+          'timeSpentByQuestionId':
+              timeSpentByQuestionId.map((k, v) => MapEntry(k.toString(), v)),
       };
 
   factory AttemptRecord.fromJson(Map<String, dynamic> json) {
     final rawSubs = (json['subjectScores'] as Map<String, dynamic>?) ?? {};
+    final rawSel = (json['selectedAnswers'] as Map<String, dynamic>?) ?? {};
+    final selMap = <int, int>{};
+    for (final e in rawSel.entries) {
+      final qId = int.tryParse(e.key);
+      if (qId != null && e.value is num) selMap[qId] = (e.value as num).toInt();
+    }
+    final rawTime = (json['timeSpentByQuestionId'] as Map<String, dynamic>?) ?? {};
+    final timeMap = <int, int>{};
+    for (final e in rawTime.entries) {
+      final qId = int.tryParse(e.key);
+      if (qId != null && e.value is num) timeMap[qId] = (e.value as num).toInt();
+    }
+
     return AttemptRecord(
       id: json['id'] as String,
       examTitle: json['examTitle'] as String,
-      examSetId: json['examSetId'] as int?,
+      examSetId: (json['examSetId'] as num?)?.toInt(),
+      paperKey: json['paperKey'] as String?,
       completedAt: DateTime.parse(json['completedAt'] as String),
       totalQuestions: (json['totalQuestions'] as num).toInt(),
       correct: (json['correct'] as num).toInt(),
@@ -257,9 +417,12 @@ class AttemptRecord {
       skipped: (json['skipped'] as num).toInt(),
       score: (json['score'] as num).toDouble(),
       negativeMark: (json['negativeMark'] as num?)?.toDouble() ?? 0.25,
+      durationSeconds: (json['durationSeconds'] as num?)?.toInt() ?? 0,
       subjectScores: rawSubs.map(
         (k, v) => MapEntry(k, SubjectScore.fromJson(v as Map<String, dynamic>)),
       ),
+      selectedAnswers: selMap,
+      timeSpentByQuestionId: timeMap,
     );
   }
 }

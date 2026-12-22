@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../app.dart';
 import '../../core/models.dart';
 import '../../core/repository.dart';
+import '../../core/widgets/studio_ui.dart';
 
 Future<void> showCustomMockBuilder(BuildContext context) {
   return showModalBottomSheet<void>(
@@ -196,40 +197,77 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                     const SizedBox(height: 16),
 
                     // Quick Presets
-                    Text('Quick Presets', style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700)),
+                    Text(
+                      'Quick Presets',
+                      style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
+                    ),
                     const SizedBox(height: 8),
                     Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
+                      spacing: 6,
+                      runSpacing: 6,
                       children: [
-                        ActionChip(
-                          avatar: const Icon(Icons.bolt, size: 16, color: AppColors.primary),
-                          label: const Text('15-Q Sprint'),
-                          onPressed: () => _applyPreset(count: 15, weighted: false),
+                        _PresetButton(
+                          icon: Icons.bolt,
+                          color: primary,
+                          label: '15-Q Sprint',
+                          onTap: () => _applyPreset(count: 15, weighted: false),
                         ),
-                        ActionChip(
-                          avatar: const Icon(Icons.balance, size: 16, color: AppColors.primary),
-                          label: const Text('50-Q MEC Weighted'),
-                          onPressed: () => _applyPreset(count: 50, weighted: true),
+                        _PresetButton(
+                          icon: Icons.balance,
+                          color: primary,
+                          label: '50-Q MEC Weighted',
+                          onTap: () => _applyPreset(count: 50, weighted: true),
                         ),
-                        ActionChip(
-                          avatar: const Icon(Icons.workspace_premium, size: 16, color: AppColors.warning),
-                          label: const Text('100-Q Half-Mock'),
-                          onPressed: () => _applyPreset(count: 100, weighted: true),
+                        _PresetButton(
+                          icon: Icons.workspace_premium,
+                          color: AppColors.warning,
+                          label: '100-Q Half-Mock',
+                          onTap: () => _applyPreset(count: 100, weighted: true),
                         ),
-                        ActionChip(
-                          avatar: const Icon(Icons.emoji_events_rounded, size: 16, color: AppColors.danger),
-                          label: const Text('200-Q Full CEE (3 hr)'),
-                          onPressed: () => _applyPreset(count: 200, weighted: true),
+                        _PresetButton(
+                          icon: Icons.emoji_events_rounded,
+                          color: AppColors.danger,
+                          label: '200-Q Full CEE (3 hr)',
+                          onTap: () => _applyPreset(count: 200, weighted: true),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 18),
+
+                    // Mode Segmented Control
+                    Text(
+                      'Practice Mode',
+                      style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 8),
+                    StudioSegmentedControl<bool>(
+                      segments: const [
+                        StudioSegment(
+                          value: false,
+                          label: 'Timed Exam',
+                          icon: Icons.timer_outlined,
+                        ),
+                        StudioSegment(
+                          value: true,
+                          label: 'Study Mode',
+                          icon: Icons.menu_book_rounded,
+                        ),
+                      ],
+                      selected: _studyMode,
+                      onChanged: (v) => setState(() {
+                        _studyMode = v;
+                        if (v) _enableNegativeMark = false;
+                      }),
                     ),
                     const SizedBox(height: 18),
 
                     // Subject Selection
                     Row(
                       children: [
-                        Text('Subjects', style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700)),
+                        Text(
+                          'Subjects',
+                          style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
+                        ),
                         const Spacer(),
                         if (_selectedSubjects.isNotEmpty)
                           TextButton(
@@ -243,47 +281,41 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                       ],
                     ),
                     const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        FilterChip(
-                          label: const Text('All 5 (CEE Mix)'),
-                          selected: _selectedSubjects.isEmpty,
-                          onSelected: (_) => setState(() {
-                            _selectedSubjects.clear();
-                            _selectedChapters.clear();
-                            _selectedConcepts.clear();
-                          }),
-                        ),
-                        for (final sub in _allSubjects)
-                          FilterChip(
-                            label: Text(sub),
-                            selected: _selectedSubjects.contains(sub),
-                            onSelected: (selected) {
-                              setState(() {
-                                if (selected) {
-                                  _selectedSubjects.add(sub);
-                                } else {
-                                  _selectedSubjects.remove(sub);
-                                }
-                                final validChapters = allQuestions
-                                    .where((q) => _selectedSubjects.contains(q.subjectName))
-                                    .map((q) => q.chapterName)
-                                    .toSet();
-                                _selectedChapters.retainAll(validChapters);
-                                final validConcepts = allQuestions
-                                    .where((q) =>
-                                        _selectedSubjects.contains(q.subjectName) &&
-                                        (_selectedChapters.isEmpty ||
-                                            _selectedChapters.contains(q.chapterName)))
-                                    .map((q) => q.conceptName)
-                                    .toSet();
-                                _selectedConcepts.retainAll(validConcepts);
-                              });
-                            },
-                          ),
-                      ],
+                    StudioMultiFilterBar<String>(
+                      leading: StudioTogglePill(
+                        label: 'All 5 (CEE Mix)',
+                        selected: _selectedSubjects.isEmpty,
+                        activeColor: primary,
+                        onChanged: (_) => setState(() {
+                          _selectedSubjects.clear();
+                          _selectedChapters.clear();
+                          _selectedConcepts.clear();
+                        }),
+                      ),
+                      items: [for (final sub in _allSubjects) (sub, sub)],
+                      selectedValues: _selectedSubjects,
+                      onToggle: (sub) {
+                        setState(() {
+                          if (_selectedSubjects.contains(sub)) {
+                            _selectedSubjects.remove(sub);
+                          } else {
+                            _selectedSubjects.add(sub);
+                          }
+                          final validChapters = allQuestions
+                              .where((q) => _selectedSubjects.contains(q.subjectName))
+                              .map((q) => q.chapterName)
+                              .toSet();
+                          _selectedChapters.retainAll(validChapters);
+                          final validConcepts = allQuestions
+                              .where((q) =>
+                                  _selectedSubjects.contains(q.subjectName) &&
+                                  (_selectedChapters.isEmpty ||
+                                      _selectedChapters.contains(q.chapterName)))
+                              .map((q) => q.conceptName)
+                              .toSet();
+                          _selectedConcepts.retainAll(validConcepts);
+                        });
+                      },
                     ),
 
                     // Chapter & Topic Focus (shown when 1+ subject is picked)
@@ -332,26 +364,21 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                                 ],
                               ),
                               const SizedBox(height: 6),
-                              Wrap(
-                                spacing: 6,
-                                runSpacing: 6,
-                                children: [
-                                  for (final ch in chapterNames)
-                                    FilterChip(
-                                      label: Text('$ch (${chapterCounts[ch]})'),
-                                      selected: _selectedChapters.contains(ch),
-                                      onSelected: (sel) {
-                                        setState(() {
-                                          if (sel) {
-                                            _selectedChapters.add(ch);
-                                          } else {
-                                            _selectedChapters.remove(ch);
-                                          }
-                                          _selectedConcepts.clear();
-                                        });
-                                      },
-                                    ),
+                              StudioMultiFilterBar<String>(
+                                items: [
+                                  for (final ch in chapterNames) (ch, '$ch (${chapterCounts[ch]})'),
                                 ],
+                                selectedValues: _selectedChapters,
+                                onToggle: (ch) {
+                                  setState(() {
+                                    if (_selectedChapters.contains(ch)) {
+                                      _selectedChapters.remove(ch);
+                                    } else {
+                                      _selectedChapters.add(ch);
+                                    }
+                                    _selectedConcepts.clear();
+                                  });
+                                },
                               ),
                               const SizedBox(height: 14),
                               Row(
@@ -369,25 +396,20 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                                 ],
                               ),
                               const SizedBox(height: 6),
-                              Wrap(
-                                spacing: 6,
-                                runSpacing: 6,
-                                children: [
-                                  for (final co in conceptNames)
-                                    FilterChip(
-                                      label: Text('$co (${conceptCounts[co]})'),
-                                      selected: _selectedConcepts.contains(co),
-                                      onSelected: (sel) {
-                                        setState(() {
-                                          if (sel) {
-                                            _selectedConcepts.add(co);
-                                          } else {
-                                            _selectedConcepts.remove(co);
-                                          }
-                                        });
-                                      },
-                                    ),
+                              StudioMultiFilterBar<String>(
+                                items: [
+                                  for (final co in conceptNames) (co, '$co (${conceptCounts[co]})'),
                                 ],
+                                selectedValues: _selectedConcepts,
+                                onToggle: (co) {
+                                  setState(() {
+                                    if (_selectedConcepts.contains(co)) {
+                                      _selectedConcepts.remove(co);
+                                    } else {
+                                      _selectedConcepts.add(co);
+                                    }
+                                  });
+                                },
                               ),
                             ],
                           );
@@ -425,41 +447,23 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                           const SizedBox(height: 8),
                           Align(
                             alignment: Alignment.centerLeft,
-                            child: Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: [
-                                ChoiceChip(
-                                  label: const Text('All Sources'),
-                                  selected: _sourceFilter == MockSourceFilter.all,
-                                  onSelected: (_) => setState(() => _sourceFilter = MockSourceFilter.all),
-                                ),
-                                ChoiceChip(
-                                  label: const Text('MEC CEE Recalled'),
-                                  selected: _sourceFilter == MockSourceFilter.memoryBased,
-                                  onSelected: (_) => setState(() {
-                                    _sourceFilter = MockSourceFilter.memoryBased;
-                                    _selectedBoards.clear();
-                                  }),
-                                ),
-                                ChoiceChip(
-                                  label: const Text('IOM/BPKIHS/MOE Archive'),
-                                  selected: _sourceFilter == MockSourceFilter.preMec,
-                                  onSelected: (_) => setState(() {
-                                    _sourceFilter = MockSourceFilter.preMec;
-                                    _selectedBoards.clear();
-                                  }),
-                                ),
-                                ChoiceChip(
-                                  label: const Text('AI-Predicted'),
-                                  selected: _sourceFilter == MockSourceFilter.predicted,
-                                  onSelected: (_) => setState(() {
-                                    _sourceFilter = MockSourceFilter.predicted;
-                                    _selectedBoards.clear();
-                                    _selectedYears.clear();
-                                  }),
-                                ),
+                            child: StudioFilterBar<MockSourceFilter>(
+                              items: const [
+                                (MockSourceFilter.all, 'All Sources'),
+                                (MockSourceFilter.memoryBased, 'MEC CEE Recalled'),
+                                (MockSourceFilter.preMec, 'IOM/BPKIHS/MOE Archive'),
+                                (MockSourceFilter.predicted, 'AI-Predicted'),
                               ],
+                              selected: _sourceFilter,
+                              onSelected: (val) => setState(() {
+                                _sourceFilter = val;
+                                if (val != MockSourceFilter.all) {
+                                  _selectedBoards.clear();
+                                }
+                                if (val == MockSourceFilter.predicted) {
+                                  _selectedYears.clear();
+                                }
+                              }),
                             ),
                           ),
                           if (_sourceFilter != MockSourceFilter.predicted) ...[
@@ -498,48 +502,37 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                                       ],
                                     ),
                                     const SizedBox(height: 6),
-                                    Wrap(
-                                      spacing: 6,
-                                      runSpacing: 6,
-                                      children: [
+                                    StudioMultiFilterBar<String>(
+                                      items: [
                                         for (final entry in _boardLabels.entries)
-                                          FilterChip(
-                                            label: Text(entry.value),
-                                            selected: _selectedBoards.contains(entry.key),
-                                            onSelected: (sel) {
-                                              setState(() {
-                                                if (sel) {
-                                                  _selectedBoards.add(entry.key);
-                                                } else {
-                                                  _selectedBoards.remove(entry.key);
-                                                }
-                                                _selectedYears.clear();
-                                              });
-                                            },
-                                          ),
+                                          (entry.key, entry.value),
                                       ],
+                                      selectedValues: _selectedBoards,
+                                      onToggle: (key) {
+                                        setState(() {
+                                          if (_selectedBoards.contains(key)) {
+                                            _selectedBoards.remove(key);
+                                          } else {
+                                            _selectedBoards.add(key);
+                                          }
+                                          _selectedYears.clear();
+                                        });
+                                      },
                                     ),
                                     if (availableYears.isNotEmpty) ...[
                                       const SizedBox(height: 8),
-                                      Wrap(
-                                        spacing: 6,
-                                        runSpacing: 6,
-                                        children: [
-                                          for (final yr in availableYears)
-                                            FilterChip(
-                                              label: Text('$yr BS'),
-                                              selected: _selectedYears.contains(yr),
-                                              onSelected: (sel) {
-                                                setState(() {
-                                                  if (sel) {
-                                                    _selectedYears.add(yr);
-                                                  } else {
-                                                    _selectedYears.remove(yr);
-                                                  }
-                                                });
-                                              },
-                                            ),
-                                        ],
+                                      StudioMultiFilterBar<int>(
+                                        items: [for (final yr in availableYears) (yr, '$yr BS')],
+                                        selectedValues: _selectedYears,
+                                        onToggle: (yr) {
+                                          setState(() {
+                                            if (_selectedYears.contains(yr)) {
+                                              _selectedYears.remove(yr);
+                                            } else {
+                                              _selectedYears.add(yr);
+                                            }
+                                          });
+                                        },
                                       ),
                                     ],
                                   ],
@@ -559,28 +552,21 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                         const Spacer(),
                         Text(
                           '$maxAvail matching in bank',
-                          style: TextStyle(
+                          style: AppColors.mono(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: maxAvail == 0 ? AppColors.danger : AppColors.primary,
+                            color: maxAvail == 0 ? AppColors.danger : primary,
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final count in countChoices)
-                          ChoiceChip(
-                            label: Text('$count Qs'),
-                            selected: _questionCount == count,
-                            onSelected: maxAvail == 0
-                                ? null
-                                : (_) => setState(() => _questionCount = count),
-                          ),
-                      ],
+                    StudioFilterBar<int>(
+                      items: [for (final count in countChoices) (count, '$count Qs')],
+                      selected: _questionCount,
+                      onSelected: (count) {
+                        if (maxAvail > 0) setState(() => _questionCount = count);
+                      },
                     ),
                     const SizedBox(height: 14),
 
@@ -599,31 +585,18 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                         value: _mecWeighted,
                         onChanged: (v) => setState(() => _mecWeighted = v),
                       ),
-                    SwitchListTile.adaptive(
-                      contentPadding: EdgeInsets.zero,
-                      dense: true,
-                      title: const Text(
-                        'Study Mode (Instant Explanations)',
-                        style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+                    if (!_studyMode)
+                      SwitchListTile.adaptive(
+                        contentPadding: EdgeInsets.zero,
+                        dense: true,
+                        title: const Text(
+                          'MEC Negative Marking (−0.25)',
+                          style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+                        ),
+                        subtitle: const Text('Turn off for stress-free timed practice'),
+                        value: _enableNegativeMark,
+                        onChanged: (v) => setState(() => _enableNegativeMark = v),
                       ),
-                      subtitle: const Text('Untimed with Reveal Answer & instant LaTeX explanations'),
-                      value: _studyMode,
-                      onChanged: (v) => setState(() {
-                        _studyMode = v;
-                        if (v) _enableNegativeMark = false;
-                      }),
-                    ),
-                    SwitchListTile.adaptive(
-                      contentPadding: EdgeInsets.zero,
-                      dense: true,
-                      title: const Text(
-                        'MEC Negative Marking (-0.25)',
-                        style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
-                      ),
-                      subtitle: const Text('Turn off for stress-free practice'),
-                      value: _enableNegativeMark,
-                      onChanged: (v) => setState(() => _enableNegativeMark = v),
-                    ),
                     const SizedBox(height: 16),
 
                     // Launch CTA
@@ -633,6 +606,15 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                         onPressed: effectiveCount == 0
                             ? null
                             : () {
+                                final inferredPaperKey =
+                                    _selectedBoards.length == 1 &&
+                                            _selectedYears.length == 1 &&
+                                            _selectedSubjects.isEmpty
+                                        ? CeeRepository.makePaperKey(
+                                            _selectedBoards.first,
+                                            _selectedYears.first,
+                                          )
+                                        : null;
                                 final config = CustomMockConfig(
                                   title: _buildTitle(effectiveCount),
                                   subjects: Set<String>.from(_selectedSubjects),
@@ -646,6 +628,7 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
                                   durationMinutes: estMinutes,
                                   negativeMark: _studyMode ? 0.0 : (_enableNegativeMark ? 0.25 : 0.0),
                                   studyMode: _studyMode,
+                                  paperKey: inferredPaperKey,
                                 );
                                 final router = GoRouter.of(context);
                                 ref.read(activeCustomMockProvider.notifier).state = config;
@@ -667,6 +650,52 @@ class _CustomMockBuilderSheetState extends ConsumerState<_CustomMockBuilderSheet
               },
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PresetButton extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+  final String label;
+  final VoidCallback onTap;
+
+  const _PresetButton({
+    required this.icon,
+    required this.color,
+    required this.label,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+        decoration: BoxDecoration(
+          color: AppColors.canvasOf(context),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: theme.dividerColor),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 14.5, color: color),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+                color: theme.colorScheme.onSurface,
+              ),
+            ),
+          ],
         ),
       ),
     );

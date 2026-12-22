@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -7,6 +8,7 @@ import '../../app.dart';
 import '../../core/config.dart';
 import '../../core/models.dart';
 import '../../core/repository.dart';
+import '../../core/widgets/studio_ui.dart';
 import '../auth/auth_dialog.dart';
 import '../feedback/feedback_dialog.dart';
 
@@ -134,6 +136,140 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     if (result != null) {
       await _saveProfile(profile.copyWith(displayName: result));
     }
+  }
+
+  Future<void> _openBackupDialog() async {
+    final repo = ref.read(ceeRepositoryProvider);
+    final exportedJson = repo.exportBackupJson();
+    final importCtrl = TextEditingController();
+    String? importError;
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setDialogState) {
+            final theme = Theme.of(ctx);
+            return Dialog(
+              backgroundColor: theme.colorScheme.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(color: theme.dividerColor),
+              ),
+              insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 480),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              'Backup & Restore Progress',
+                              style: theme.textTheme.titleLarge,
+                            ),
+                          ),
+                          IconButton(
+                            visualDensity: VisualDensity.compact,
+                            onPressed: () => Navigator.of(ctx).pop(),
+                            icon: const Icon(Icons.close_rounded, size: 20),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Copy your complete study backup (attempts, mistakes, bookmarks, personal notes, and goals) to move across browsers or devices.',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 16),
+                      OutlinedButton.icon(
+                        onPressed: () async {
+                          await Clipboard.setData(ClipboardData(text: exportedJson));
+                          if (!ctx.mounted) return;
+                          ScaffoldMessenger.of(ctx).showSnackBar(
+                            const SnackBar(
+                              content: Text('Backup JSON copied to clipboard.'),
+                            ),
+                          );
+                        },
+                        icon: const Icon(Icons.copy_rounded, size: 16),
+                        label: const Text('Copy Backup JSON to Clipboard'),
+                      ),
+                      const SizedBox(height: 18),
+                      Divider(height: 1, color: theme.dividerColor),
+                      const SizedBox(height: 16),
+                      Text(
+                        'Restore from Backup JSON',
+                        style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 8),
+                      TextField(
+                        controller: importCtrl,
+                        maxLines: 5,
+                        style: AppColors.mono(fontSize: 11.5),
+                        decoration: const InputDecoration(
+                          hintText: 'Paste your exported CEE Prep JSON backup here...',
+                        ),
+                      ),
+                      if (importError != null) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          importError!,
+                          style: const TextStyle(color: AppColors.danger, fontSize: 12),
+                        ),
+                      ],
+                      const SizedBox(height: 14),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          TextButton(
+                            onPressed: () => Navigator.of(ctx).pop(),
+                            child: const Text('Close'),
+                          ),
+                          const SizedBox(width: 8),
+                          FilledButton.icon(
+                            onPressed: () async {
+                              final raw = importCtrl.text.trim();
+                              if (raw.isEmpty) {
+                                setDialogState(() => importError = 'Paste a backup JSON first.');
+                                return;
+                              }
+                              try {
+                                await repo.importBackupJson(raw);
+                                ref.read(roiRefreshTickProvider.notifier).state++;
+                                if (!ctx.mounted) return;
+                                Navigator.of(ctx).pop();
+                                if (!mounted) return;
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Study progress restored successfully.'),
+                                  ),
+                                );
+                              } catch (_) {
+                                setDialogState(
+                                  () => importError = 'Invalid backup JSON. Check that you pasted the full text.',
+                                );
+                              }
+                            },
+                            icon: const Icon(Icons.restore_rounded, size: 16),
+                            label: const Text('Restore Backup'),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+    importCtrl.dispose();
   }
 
   Future<void> _confirmResetProgress() async {
@@ -431,7 +567,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     ? Icons.cloud_done_outlined
                                     : Icons.devices_outlined,
                                 label: user != null
-                                    ? 'Synced via ${provider == 'google' ? 'Google' : 'Email'}'
+                                    ? 'Official sets & goals synced (${provider == 'google' ? 'Google' : 'Email'})'
                                     : 'Local storage',
                                 color: user != null ? AppColors.success : muted,
                                 bg: user != null
@@ -712,22 +848,18 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final (prog, suggestedScore) in _programs)
-                            ChoiceChip(
-                              label: Text(prog),
-                              selected: profile.targetProgram == prog,
-                              onSelected: (_) => _saveProfile(
-                                profile.copyWith(
-                                  targetProgram: prog,
-                                  targetScore: suggestedScore,
-                                ),
-                              ),
+                      StudioFilterBar<String>(
+                        items: [for (final (prog, _) in _programs) (prog, prog)],
+                        selected: profile.targetProgram,
+                        onSelected: (prog) {
+                          final match = _programs.firstWhere((p) => p.$1 == prog);
+                          _saveProfile(
+                            profile.copyWith(
+                              targetProgram: match.$1,
+                              targetScore: match.$2,
                             ),
-                        ],
+                          );
+                        },
                       ),
                       const SizedBox(height: 20),
                       Row(
@@ -769,19 +901,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final goal in _dailyGoals)
-                            ChoiceChip(
-                              label: Text('$goal Qs / day'),
-                              selected: profile.dailyGoalQuestions == goal,
-                              onSelected: (_) => _saveProfile(
-                                profile.copyWith(dailyGoalQuestions: goal),
-                              ),
-                            ),
-                        ],
+                      StudioFilterBar<int>(
+                        items: [for (final goal in _dailyGoals) (goal, '$goal Qs / day')],
+                        selected: profile.dailyGoalQuestions,
+                        onSelected: (goal) => _saveProfile(
+                          profile.copyWith(dailyGoalQuestions: goal),
+                        ),
                       ),
                     ],
                   ),
@@ -809,6 +934,18 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       subtitle: const Text('Low-glare clinical slate for late-night study'),
                       value: isDark,
                       onChanged: (_) => ref.read(themeModeProvider.notifier).toggle(),
+                    ),
+                    Divider(height: 1, thickness: 1, color: theme.dividerColor),
+                    ListTile(
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+                      leading: const Icon(Icons.download_for_offline_outlined, size: 20),
+                      title: const Text(
+                        'Backup & restore progress (JSON)',
+                        style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5),
+                      ),
+                      subtitle: const Text('Export or restore attempts, bookmarks, notes, and goals'),
+                      trailing: const Icon(Icons.chevron_right_rounded, size: 20),
+                      onTap: _openBackupDialog,
                     ),
                     Divider(height: 1, thickness: 1, color: theme.dividerColor),
                     ListTile(

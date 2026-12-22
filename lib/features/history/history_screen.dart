@@ -18,7 +18,18 @@ class HistoryScreen extends ConsumerStatefulWidget {
 }
 
 class _HistoryScreenState extends ConsumerState<HistoryScreen> {
+  static const _subjects = ['All', 'Physics', 'Chemistry', 'Botany', 'Zoology', 'MAT'];
+
   int _sectionIndex = 0; // 0 = Attempts, 1 = Mistakes, 2 = Bookmarks
+  String _selectedSubject = 'All';
+  final _searchCtrl = TextEditingController();
+  String _searchQuery = '';
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   void _launchExplicitPractice(String title, List<Question> questions) {
     if (questions.isEmpty) return;
@@ -36,7 +47,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   }
 
   String _formatDate(DateTime dt) {
-    final months = [
+    const months = [
       'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
       'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
     ];
@@ -45,26 +56,137 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     return '${months[dt.month - 1]} ${dt.day}, $h:$m';
   }
 
+  List<Question> _filterQuestions(List<Question> source) {
+    final q = _searchQuery.toLowerCase();
+    return source.where((item) {
+      final subOk = _selectedSubject == 'All' || item.subjectName == _selectedSubject;
+      if (!subOk) return false;
+      if (q.isEmpty) return true;
+      final note = ref.read(ceeRepositoryProvider).getBookmarkNote(item.id) ?? '';
+      return item.stem.toLowerCase().contains(q) ||
+          item.conceptName.toLowerCase().contains(q) ||
+          item.chapterName.toLowerCase().contains(q) ||
+          note.toLowerCase().contains(q);
+    }).toList();
+  }
+
+  Future<void> _editBookmarkNote(Question q, String? currentNote) async {
+    final ctrl = TextEditingController(text: currentNote ?? '');
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) {
+        final theme = Theme.of(ctx);
+        return Dialog(
+          backgroundColor: theme.colorScheme.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(color: theme.dividerColor),
+          ),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Padding(
+              padding: const EdgeInsets.all(22),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    currentNote == null ? 'Add revision note' : 'Edit revision note',
+                    style: theme.textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${q.subjectName} · ${q.conceptName}',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 14),
+                  TextField(
+                    controller: ctrl,
+                    autofocus: true,
+                    maxLines: 4,
+                    decoration: const InputDecoration(
+                      labelText: 'Personal mnemonic, formula, or exception note',
+                      hintText: 'e.g., Remember: XeF4 has 2 axial lone pairs -> square planar',
+                      alignLabelWithHint: true,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      if (currentNote != null && currentNote.isNotEmpty)
+                        TextButton(
+                          style: TextButton.styleFrom(foregroundColor: AppColors.danger),
+                          onPressed: () => Navigator.of(ctx).pop(''),
+                          child: const Text('Clear note'),
+                        ),
+                      const Spacer(),
+                      TextButton(
+                        onPressed: () => Navigator.of(ctx).pop(),
+                        child: const Text('Cancel'),
+                      ),
+                      const SizedBox(width: 8),
+                      FilledButton(
+                        onPressed: () => Navigator.of(ctx).pop(ctrl.text.trim()),
+                        child: const Text('Save'),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+    ctrl.dispose();
+    if (result != null) {
+      ref.read(ceeRepositoryProvider).setBookmarkNote(q.id, result);
+      ref.read(roiRefreshTickProvider.notifier).state++;
+    }
+  }
+
+  void _clearMistakeWithUndo(Question q) {
+    final repo = ref.read(ceeRepositoryProvider);
+    repo.clearMistake(q.id);
+    ref.read(roiRefreshTickProvider.notifier).state++;
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text('Marked as mastered and cleared from Mistake Bank.'),
+        action: SnackBarAction(
+          label: 'Undo',
+          onPressed: () {
+            repo.restoreMistake(q.id);
+            ref.read(roiRefreshTickProvider.notifier).state++;
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final attempts = ref.watch(attemptHistoryProvider);
     final mistakesAsync = ref.watch(mistakeQuestionsProvider);
     final bookmarksAsync = ref.watch(bookmarkedQuestionsProvider);
+    final bookmarkNotes = ref.watch(bookmarkNotesProvider);
 
     final mistakes = mistakesAsync.valueOrNull ?? const <Question>[];
     final bookmarks = bookmarksAsync.valueOrNull ?? const <Question>[];
+    final filteredMistakes = _filterQuestions(mistakes);
+    final filteredBookmarks = _filterQuestions(bookmarks);
 
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final muted = isDark ? AppColors.darkMuted : AppColors.muted;
+    final muted = AppColors.mutedOf(context);
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(32, 32, 32, 56),
+      padding: StudioLayout.pagePaddingOf(context),
       children: [
         Text('Review', style: theme.textTheme.headlineMedium),
         const SizedBox(height: 5),
         Text(
-          'Re-practice wrong answers, revisit bookmarks, and track your score trend.',
+          'Re-practice wrong answers, add notes to bookmarks, and track your score trend.',
           style: theme.textTheme.bodyMedium?.copyWith(color: muted),
         ),
         const SizedBox(height: 20),
@@ -76,10 +198,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             final mistakeCard = _ReviewActionCard(
               icon: Icons.error_outline_rounded,
               accent: AppColors.danger,
-              softBg: AppColors.dangerSoft,
               title: 'Mistake Bank',
               countLabel: '${mistakes.length} question${mistakes.length == 1 ? '' : 's'} to master',
-              subtitle: 'Answered wrong in past tests. Automatically cleared when you get them right.',
+              subtitle: 'Answered wrong in past tests. Cleared automatically when you solve them right.',
               buttonLabel: 'Practice Mistakes',
               onPressed: mistakes.isEmpty
                   ? null
@@ -91,10 +212,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             final bookmarkCard = _ReviewActionCard(
               icon: Icons.bookmark_rounded,
               accent: AppColors.warning,
-              softBg: AppColors.warningSoft,
               title: 'Saved Bookmarks',
               countLabel: '${bookmarks.length} bookmarked MCQ${bookmarks.length == 1 ? '' : 's'}',
-              subtitle: 'High-yield traps or formulas you saved during practice.',
+              subtitle: 'High-yield traps or formulas you pinned with personal revision notes.',
               buttonLabel: 'Practice Bookmarks',
               onPressed: bookmarks.isEmpty
                   ? null
@@ -132,8 +252,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         ],
 
         // Studio section switcher
-        Align(
-          alignment: Alignment.centerLeft,
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
           child: StudioSegmentedControl<int>(
             segments: [
               StudioSegment(
@@ -156,11 +276,28 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             onChanged: (v) => setState(() => _sectionIndex = v),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
+
+        if (_sectionIndex == 1 || _sectionIndex == 2) ...[
+          StudioSearchField(
+            controller: _searchCtrl,
+            hintText: _sectionIndex == 1
+                ? 'Search mistakes by keyword, chapter, or topic...'
+                : 'Search bookmarks or personal notes...',
+            onChanged: (v) => setState(() => _searchQuery = v.trim()),
+          ),
+          const SizedBox(height: 10),
+          StudioFilterBar<String>(
+            items: [for (final s in _subjects) (s, s)],
+            selected: _selectedSubject,
+            onSelected: (s) => setState(() => _selectedSubject = s),
+          ),
+          const SizedBox(height: 14),
+        ],
 
         if (_sectionIndex == 0) ...[
           if (attempts.isEmpty)
-            _EmptyStateCard(
+            StudioEmptyState(
               icon: Icons.assignment_turned_in_outlined,
               title: 'No attempts yet',
               message: 'Complete any mock or custom drill to log your score and track progress over time.',
@@ -174,36 +311,61 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                 )),
         ] else if (_sectionIndex == 1) ...[
           if (mistakes.isEmpty)
-            const _EmptyStateCard(
+            const StudioEmptyState(
               icon: Icons.check_circle_outline_rounded,
-              title: 'Mistake bank is clean!',
+              title: 'Mistake bank is clean',
               message: 'Any question you miss in a test will appear here for focused re-practice.',
             )
+          else if (filteredMistakes.isEmpty)
+            StudioEmptyState(
+              icon: Icons.filter_alt_off_outlined,
+              title: 'No matching mistakes',
+              message: 'Try clearing your search or subject filter.',
+              actionLabel: 'Reset filters',
+              onAction: () => setState(() {
+                _selectedSubject = 'All';
+                _searchCtrl.clear();
+                _searchQuery = '';
+              }),
+            )
           else
-            ...mistakes.map((q) => Padding(
+            ...filteredMistakes.map((q) => Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: _QuestionReviewTile(
                     question: q,
                     badgeLabel: 'Missed',
-                    badgeColor: AppColors.danger,
-                    badgeBg: AppColors.dangerSoft,
+                    badgeTone: StudioTagTone.danger,
+                    onMarkCleared: () => _clearMistakeWithUndo(q),
                   ),
                 )),
         ] else ...[
           if (bookmarks.isEmpty)
-            const _EmptyStateCard(
+            const StudioEmptyState(
               icon: Icons.bookmark_border_rounded,
               title: 'No bookmarked questions yet',
-              message: 'Tap the bookmark icon (or press B) during any test to save tricky questions for revision.',
+              message: 'Tap the bookmark icon (or press S) during any test to save tricky questions for revision.',
+            )
+          else if (filteredBookmarks.isEmpty)
+            StudioEmptyState(
+              icon: Icons.filter_alt_off_outlined,
+              title: 'No matching bookmarks',
+              message: 'Try clearing your search or subject filter.',
+              actionLabel: 'Reset filters',
+              onAction: () => setState(() {
+                _selectedSubject = 'All';
+                _searchCtrl.clear();
+                _searchQuery = '';
+              }),
             )
           else
-            ...bookmarks.map((q) => Padding(
+            ...filteredBookmarks.map((q) => Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: _QuestionReviewTile(
                     question: q,
                     badgeLabel: 'Bookmarked',
-                    badgeColor: AppColors.warning,
-                    badgeBg: AppColors.warningSoft,
+                    badgeTone: StudioTagTone.warning,
+                    personalNote: bookmarkNotes[q.id],
+                    onEditNote: () => _editBookmarkNote(q, bookmarkNotes[q.id]),
                     onRemoveBookmark: () {
                       ref.read(ceeRepositoryProvider).toggleBookmark(q.id);
                       ref.read(roiRefreshTickProvider.notifier).state++;
@@ -219,7 +381,6 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 class _ReviewActionCard extends StatelessWidget {
   final IconData icon;
   final Color accent;
-  final Color softBg;
   final String title;
   final String countLabel;
   final String subtitle;
@@ -229,7 +390,6 @@ class _ReviewActionCard extends StatelessWidget {
   const _ReviewActionCard({
     required this.icon,
     required this.accent,
-    required this.softBg,
     required this.title,
     required this.countLabel,
     required this.subtitle,
@@ -248,12 +408,13 @@ class _ReviewActionCard extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(9),
                   decoration: BoxDecoration(
-                    color: softBg,
+                    color: AppColors.softBgOf(context, accent),
                     borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: AppColors.softBorderOf(context, accent)),
                   ),
-                  child: Icon(icon, color: accent, size: 22),
+                  child: Icon(icon, color: accent, size: 20),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -278,7 +439,10 @@ class _ReviewActionCard extends StatelessWidget {
             Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 14),
             FilledButton.icon(
-              style: FilledButton.styleFrom(backgroundColor: accent),
+              style: FilledButton.styleFrom(
+                backgroundColor: accent,
+                foregroundColor: Colors.white,
+              ),
               onPressed: onPressed,
               icon: const Icon(Icons.play_arrow_rounded, size: 18),
               label: Text(buttonLabel),
@@ -297,6 +461,9 @@ class _ScoreTrendCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final accent = AppColors.accentOf(context);
+    final muted = AppColors.mutedOf(context);
     final spots = List.generate(attempts.length, (i) {
       return FlSpot(i.toDouble(), attempts[i].accuracyPercent.clamp(0, 100));
     });
@@ -307,9 +474,9 @@ class _ScoreTrendCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Accuracy Trend (%)',
-              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+              style: theme.textTheme.titleMedium?.copyWith(fontSize: 15),
             ),
             const SizedBox(height: 14),
             SizedBox(
@@ -356,10 +523,27 @@ class _ScoreTrendCard extends StatelessWidget {
                     ),
                   ),
                   borderData: FlBorderData(show: false),
-                  gridData: const FlGridData(show: true, drawVerticalLine: false),
+                  gridData: FlGridData(
+                    show: true,
+                    drawVerticalLine: false,
+                    getDrawingHorizontalLine: (_) => FlLine(
+                      color: theme.dividerColor,
+                      strokeWidth: 1,
+                    ),
+                  ),
                   titlesData: FlTitlesData(
                     topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
                     rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                    leftTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        reservedSize: 32,
+                        getTitlesWidget: (val, _) => Text(
+                          '${val.toInt()}',
+                          style: TextStyle(fontSize: 10.5, color: muted),
+                        ),
+                      ),
+                    ),
                     bottomTitles: AxisTitles(
                       sideTitles: SideTitles(
                         showTitles: true,
@@ -369,7 +553,10 @@ class _ScoreTrendCard extends StatelessWidget {
                           if (idx < 0 || idx >= attempts.length) return const SizedBox();
                           return Padding(
                             padding: const EdgeInsets.only(top: 6),
-                            child: Text('#${idx + 1}', style: const TextStyle(fontSize: 11)),
+                            child: Text(
+                              '#${idx + 1}',
+                              style: TextStyle(fontSize: 11, color: muted),
+                            ),
                           );
                         },
                       ),
@@ -379,12 +566,12 @@ class _ScoreTrendCard extends StatelessWidget {
                     LineChartBarData(
                       spots: spots,
                       isCurved: true,
-                      color: AppColors.primary,
-                      barWidth: 3,
+                      color: accent,
+                      barWidth: 2.8,
                       dotData: const FlDotData(show: true),
                       belowBarData: BarAreaData(
                         show: true,
-                        color: AppColors.primary.withValues(alpha: 0.12),
+                        color: accent.withValues(alpha: 0.12),
                       ),
                     ),
                   ],
@@ -404,9 +591,20 @@ class _AttemptCard extends StatelessWidget {
 
   const _AttemptCard({required this.attempt, required this.dateLabel});
 
+  String _formatDuration(int sec) {
+    final m = sec ~/ 60;
+    final s = sec % 60;
+    if (m == 0) return '${s}s';
+    return '${m}m ${s}s';
+  }
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final accent = AppColors.accentOf(context);
     final accPct = attempt.accuracyPercent.round();
+    final negLost = attempt.negativeMarksDeducted;
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -418,21 +616,23 @@ class _AttemptCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     attempt.examTitle,
-                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                    style: theme.textTheme.titleMedium?.copyWith(fontSize: 15),
                   ),
                 ),
+                const SizedBox(width: 8),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: AppColors.primarySoft,
+                    color: AppColors.softBgOf(context, accent),
                     borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: AppColors.softBorderOf(context, accent)),
                   ),
                   child: Text(
                     '${attempt.score.toStringAsFixed(2)} / ${attempt.totalQuestions}',
-                    style: const TextStyle(
+                    style: AppColors.mono(
                       fontWeight: FontWeight.w800,
-                      fontSize: 13,
-                      color: AppColors.primary,
+                      fontSize: 12.5,
+                      color: accent,
                     ),
                   ),
                 ),
@@ -440,26 +640,21 @@ class _AttemptCard extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              '$dateLabel  •  $accPct% accuracy  •  ✓ ${attempt.correct}  ✗ ${attempt.wrong}  — ${attempt.skipped}',
-              style: Theme.of(context).textTheme.bodySmall,
+              '$dateLabel  ·  $accPct% accuracy  ·  ✓ ${attempt.correct}  ✗ ${attempt.wrong}  — ${attempt.skipped}'
+              '${negLost > 0 ? '  ·  −${negLost.toStringAsFixed(2)} neg' : ''}'
+              '${attempt.durationSeconds > 0 ? '  ·  ${_formatDuration(attempt.durationSeconds)}' : ''}',
+              style: theme.textTheme.bodySmall,
             ),
             if (attempt.subjectScores.isNotEmpty) ...[
               const SizedBox(height: 10),
               Wrap(
-                spacing: 8,
+                spacing: 6,
                 runSpacing: 6,
                 children: attempt.subjectScores.entries.map((e) {
-                  return Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: AppColors.canvas,
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: AppColors.border),
-                    ),
-                    child: Text(
-                      '${e.key}: ${e.value.correct}/${e.value.total}',
-                      style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600),
-                    ),
+                  return StudioTagPill(
+                    label: '${e.key}: ${e.value.correct}/${e.value.total}',
+                    tone: StudioTagTone.neutral,
+                    mono: true,
                   );
                 }).toList(),
               ),
@@ -474,21 +669,29 @@ class _AttemptCard extends StatelessWidget {
 class _QuestionReviewTile extends StatelessWidget {
   final Question question;
   final String badgeLabel;
-  final Color badgeColor;
-  final Color badgeBg;
+  final StudioTagTone badgeTone;
+  final String? personalNote;
+  final VoidCallback? onEditNote;
   final VoidCallback? onRemoveBookmark;
+  final VoidCallback? onMarkCleared;
 
   const _QuestionReviewTile({
     required this.question,
     required this.badgeLabel,
-    required this.badgeColor,
-    required this.badgeBg,
+    required this.badgeTone,
+    this.personalNote,
+    this.onEditNote,
     this.onRemoveBookmark,
+    this.onMarkCleared,
   });
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = AppColors.mutedOf(context);
+    final accent = AppColors.accentOf(context);
     final answerLetter = String.fromCharCode(65 + question.correctIndex);
+
     return Card(
       child: ExpansionTile(
         tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -496,47 +699,111 @@ class _QuestionReviewTile extends StatelessWidget {
         shape: const Border(),
         title: LatexText(
           question.stem,
-          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+          style: theme.textTheme.titleMedium?.copyWith(fontSize: 14),
         ),
         subtitle: Padding(
           padding: const EdgeInsets.only(top: 6),
           child: Wrap(
-            spacing: 8,
+            spacing: 7,
             runSpacing: 4,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: badgeBg,
-                  borderRadius: BorderRadius.circular(6),
+              StudioTagPill(label: badgeLabel, tone: badgeTone),
+              if (personalNote != null && personalNote!.isNotEmpty)
+                const StudioTagPill(
+                  icon: Icons.sticky_note_2_outlined,
+                  label: 'Has note',
+                  tone: StudioTagTone.primary,
                 ),
-                child: Text(
-                  badgeLabel,
-                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: badgeColor),
-                ),
-              ),
               Text(
-                '${question.subjectName} • ${question.conceptName}',
-                style: Theme.of(context).textTheme.bodySmall,
+                '${question.subjectName} · ${question.conceptName}',
+                style: theme.textTheme.bodySmall,
               ),
             ],
           ),
         ),
-        trailing: onRemoveBookmark != null
-            ? IconButton(
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (onMarkCleared != null)
+              IconButton(
+                tooltip: 'Mark mastered & clear',
+                icon: Icon(Icons.check_circle_outline_rounded, size: 19, color: muted),
+                onPressed: onMarkCleared,
+              ),
+            if (onEditNote != null)
+              IconButton(
+                tooltip: personalNote == null ? 'Add revision note' : 'Edit revision note',
+                icon: Icon(
+                  personalNote == null
+                      ? Icons.note_add_outlined
+                      : Icons.edit_note_rounded,
+                  size: 19,
+                  color: personalNote != null ? accent : muted,
+                ),
+                onPressed: onEditNote,
+              ),
+            if (onRemoveBookmark != null)
+              IconButton(
                 tooltip: 'Remove bookmark',
-                icon: const Icon(Icons.bookmark_remove_outlined, color: AppColors.muted),
+                icon: Icon(Icons.bookmark_remove_outlined, size: 19, color: muted),
                 onPressed: onRemoveBookmark,
-              )
-            : null,
+              ),
+          ],
+        ),
         children: [
-          const Divider(height: 16),
+          Divider(height: 16, color: theme.dividerColor),
           Align(
             alignment: Alignment.centerLeft,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (personalNote != null && personalNote!.isNotEmpty) ...[
+                  Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: AppColors.softBgOf(context, accent),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: AppColors.softBorderOf(context, accent)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(Icons.sticky_note_2_outlined, size: 14, color: accent),
+                            const SizedBox(width: 6),
+                            Text(
+                              'Your Revision Note',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: accent,
+                              ),
+                            ),
+                            const Spacer(),
+                            if (onEditNote != null)
+                              GestureDetector(
+                                onTap: onEditNote,
+                                child: Text(
+                                  'Edit',
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: accent,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Text(personalNote!, style: theme.textTheme.bodyMedium),
+                      ],
+                    ),
+                  ),
+                ],
                 Text(
                   'Correct Answer ($answerLetter):',
                   style: const TextStyle(
@@ -548,9 +815,12 @@ class _QuestionReviewTile extends StatelessWidget {
                 const SizedBox(height: 4),
                 LatexText(question.options[question.correctIndex]),
                 const SizedBox(height: 10),
-                const Text(
+                Text(
                   'Explanation:',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: theme.colorScheme.onSurface,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 LatexText(question.explanation),
@@ -558,48 +828,6 @@ class _QuestionReviewTile extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _EmptyStateCard extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String message;
-  final String? actionLabel;
-  final VoidCallback? onAction;
-
-  const _EmptyStateCard({
-    required this.icon,
-    required this.title,
-    required this.message,
-    this.actionLabel,
-    this.onAction,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          children: [
-            Icon(icon, size: 36, color: AppColors.muted),
-            const SizedBox(height: 10),
-            Text(title, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 4),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: 14),
-              FilledButton(onPressed: onAction, child: Text(actionLabel!)),
-            ],
-          ],
-        ),
       ),
     );
   }

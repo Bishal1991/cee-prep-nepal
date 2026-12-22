@@ -10,7 +10,7 @@
 
   <title>CEE Prep Nepal — Free MEC CEE Past Papers (2073–2082 BS), Mock Simulator &amp; Topic Priority</title>
   <meta name="description"
-    content="Free Nepal MEC CEE exam prep: 680+ verified MCQs across 15 past papers (MEC CEE 2077–2082 BS, IOM, BPKIHS, KU, MOE), realistic -0.25 mock simulator, and personal topic priority.">
+    content="Free Nepal MEC CEE exam prep: 1,028 verified MCQs across 15 past papers (including full 200-Q MEC CEE 2078 BS, 2077–2082 BS, IOM, BPKIHS, KU, MOE), realistic -0.25 mock simulator, and personal topic priority.">
   <meta name="keywords"
     content="MEC CEE Nepal, CEE past paper questions, CEE mock test free, MBBS entrance Nepal, IOM past paper, BPKIHS past questions, CEE 2082 questions">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -22,12 +22,12 @@
   <meta property="og:site_name" content="CEE Prep Nepal">
   <meta property="og:title" content="CEE Prep Nepal — MEC CEE Past Papers (2073–2082 BS) &amp; Mock Simulator">
   <meta property="og:description"
-    content="Practice 680+ verified MEC CEE, IOM, BPKIHS, KU &amp; MOE past paper MCQs with -0.25 negative marking, custom weighted mocks, and personal topic priority.">
+    content="Practice 1,028 verified MEC CEE, IOM, BPKIHS, KU &amp; MOE past paper MCQs with -0.25 negative marking, custom weighted mocks, and personal topic priority.">
   <meta property="og:image" content="https://cee-prep-nepal.pages.dev/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="CEE Prep Nepal — MEC CEE Past Papers &amp; Mock Simulator">
   <meta name="twitter:description"
-    content="680+ verified MCQs across 15 Nepal medical entrance past papers, custom mocks, and personal topic priority.">
+    content="1,028 verified MCQs across 15 Nepal medical entrance past papers, custom mocks, and personal topic priority.">
   <meta name="twitter:image" content="https://cee-prep-nepal.pages.dev/og-image.png">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -96,7 +96,7 @@
             "name": "Which past papers are included?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "680+ verified memory-based MCQs across 15 dated papers: MEC CEE 2077–2082 BS, TU IOM 2073–2076 BS, BPKIHS Dharan 2074–2075 BS, Kathmandu University 2075 BS, and MOE Scholarship 2074–2075 BS."
+              "text": "1,028 verified MCQs across 15 dated papers: MEC CEE 2077–2082 BS (including the complete 200-question MEC CEE 2078 BS paper), TU IOM 2073–2076 BS, BPKIHS Dharan 2074–2075 BS, Kathmandu University 2075 BS, and MOE Scholarship 2074–2075 BS, plus AI-predicted sets."
             }
           },
           {
@@ -168,7 +168,7 @@
         <div data-enter="1">
           <div class="notice-line">
             <span class="notice-dot" aria-hidden="true"></span>
-            <span>680+ verified MEC CEE MCQs · 2073–2082 BS · Free forever</span>
+            <span>1,028 verified MEC CEE MCQs · 15 past papers (2073–2082 BS) · Free forever</span>
           </div>
           <h1>Practice real MEC CEE papers. Know what to study next.</h1>
           <p class="hero__lead">
@@ -204,9 +204,11 @@
           </div>
           <div class="hero-demo__foot">
             <div class="demo-switch" role="group" aria-label="Sample subject switcher">
-              <button type="button" class="is-active" data-demo-q="0">Physics</button>
-              <button type="button" data-demo-q="1">Chemistry</button>
-              <button type="button" data-demo-q="2">Botany</button>
+              <button type="button" class="is-active" aria-pressed="true" data-demo-q="0">Physics</button>
+              <button type="button" aria-pressed="false" data-demo-q="1">Chemistry</button>
+              <button type="button" aria-pressed="false" data-demo-q="2">Botany</button>
+              <button type="button" aria-pressed="false" data-demo-q="3">Zoology</button>
+              <button type="button" aria-pressed="false" data-demo-q="4">MAT</button>
             </div>
             <a class="demo-link" href="/app/exam/1">Open 15-min diagnostic →</a>
           </div>
@@ -224,20 +226,24 @@
         </div>
 
         <div class="app-frame">
-          <aside class="app-frame__side" aria-label="Workspace preview tabs">
+          <aside class="app-frame__side" role="tablist" aria-label="Workspace preview tabs">
             <div class="app-frame__brand">
               <span class="brand__mark" style="width:22px;height:22px" aria-hidden="true"><img src="/favicon.svg" alt="" width="22" height="22"></span>
               <span>CEE Prep</span>
             </div>
-            <button type="button" class="app-frame__tab is-active" data-app-tab="sim">
+            <button type="button" role="tab" aria-selected="true" class="app-frame__tab is-active" data-app-tab="sim">
               <span>Exam Simulator</span>
               <span class="app-frame__badge">−0.25</span>
             </button>
-            <button type="button" class="app-frame__tab" data-app-tab="topics">
+            <button type="button" role="tab" aria-selected="false" class="app-frame__tab" data-app-tab="topics">
               <span>Focus Topics</span>
-              <span class="app-frame__badge">6 due</span>
+              <span class="app-frame__badge">ROI</span>
             </button>
-            <button type="button" class="app-frame__tab" data-app-tab="mistakes">
+            <button type="button" role="tab" aria-selected="false" class="app-frame__tab" data-app-tab="papers">
+              <span>Past Papers</span>
+              <span class="app-frame__badge">15 sets</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="app-frame__tab" data-app-tab="mistakes">
               <span>Mistake Bank</span>
               <span class="app-frame__badge">Auto</span>
             </button>
@@ -249,33 +255,32 @@
               <div class="app-pane__top">
                 <div>
                   <h3 class="app-pane__title">Timed Exam &amp; Instant Study Modes</h3>
-                  <p class="app-pane__sub">Full 200-mark official weighting, keyboard shortcuts (A–D, M, S), and LaTeX
-                    explanations.</p>
+                  <p class="app-pane__sub">Pause &amp; auto-resume drafts, option strikethrough, per-question pacing, and LaTeX explanations.</p>
                 </div>
                 <span class="pill-dark pill-dark--teal">02:54:18</span>
               </div>
               <div class="app-list">
-                <div class="app-row">
+                <a class="app-row app-row--link" href="/app/">
                   <div>
-                    <div class="app-row__title">MEC CEE 2082 BS Recalled Set</div>
-                    <div class="app-row__meta">Memory-based paper · Physics, Chemistry, Biology, MAT</div>
+                    <div class="app-row__title">Smart Daily Drill (Auto-Curated)</div>
+                    <div class="app-row__meta">Blends your Mistake Bank + overdue high-yield topics + unseen MCQs</div>
                   </div>
-                  <span class="pill-dark">Past paper</span>
-                </div>
-                <div class="app-row">
+                  <span class="pill-dark pill-dark--teal">15 Qs</span>
+                </a>
+                <a class="app-row app-row--link" href="/app/exam/1">
                   <div>
                     <div class="app-row__title">15-Minute Rapid Diagnostic</div>
-                    <div class="app-row__meta">Calibrates your personal accuracy across all 5 subjects</div>
+                    <div class="app-row__meta">Calibrates your personal accuracy across Physics, Chemistry, Biology &amp; MAT</div>
                   </div>
-                  <span class="pill-dark pill-dark--teal">Recommended</span>
-                </div>
-                <div class="app-row">
+                  <span class="pill-dark">Recommended</span>
+                </a>
+                <a class="app-row app-row--link" href="/app/">
                   <div>
                     <div class="app-row__title">Custom Weighted Mock Builder</div>
-                    <div class="app-row__meta">Filter by subject, chapter, topic, exam board, or BS year</div>
+                    <div class="app-row__meta">Filter by subject, chapter, topic, exam board, or BS year with official ratios</div>
                   </div>
                   <span class="pill-dark">10–200 Qs</span>
-                </div>
+                </a>
               </div>
             </div>
 
@@ -284,67 +289,100 @@
               <div class="app-pane__top">
                 <div>
                   <h3 class="app-pane__title">Focus Topics Ranked by Score Gain</h3>
-                  <p class="app-pane__sub">Combines historical MEC CEE exam frequency with your personal weak spots.</p>
+                  <p class="app-pane__sub">Combines historical MEC CEE exam frequency, overdue cycles, and your personal accuracy.</p>
                 </div>
-                <span class="pill-dark pill-dark--teal">My Priority</span>
+                <a class="pill-dark pill-dark--teal" href="/app/topics">Open Topics →</a>
               </div>
               <div class="app-list">
-                <div class="app-row">
+                <a class="app-row app-row--link" href="/app/topics">
                   <div>
-                    <div class="app-row__title">Rotational Dynamics &amp; Moment of Inertia</div>
-                    <div class="app-row__meta">Physics · Mechanics · Overdue since 2080 BS</div>
+                    <div class="app-row__title">Magnetic Effects, Lorentz Force &amp; AC Circuits</div>
+                    <div class="app-row__meta">Physics · Overdue since 2080 BS · Conceptual</div>
                   </div>
-                  <div class="app-bar app-bar--danger"><span style="width:88%"></span></div>
-                </div>
-                <div class="app-row">
+                  <div class="app-bar app-bar--danger"><span style="width:94%"></span></div>
+                </a>
+                <a class="app-row app-row--link" href="/app/topics">
                   <div>
-                    <div class="app-row__title">Named Organic Reactions &amp; Mechanisms</div>
-                    <div class="app-row__meta">Chemistry · Organic · High repeat rate</div>
+                    <div class="app-row__title">Morphology, Inflorescence &amp; Angiosperm Families</div>
+                    <div class="app-row__meta">Botany · Overdue since 2081 BS · Direct Fact</div>
                   </div>
-                  <div class="app-bar app-bar--warn"><span style="width:76%"></span></div>
-                </div>
-                <div class="app-row">
+                  <div class="app-bar app-bar--warn"><span style="width:88%"></span></div>
+                </a>
+                <a class="app-row app-row--link" href="/app/topics">
                   <div>
-                    <div class="app-row__title">Human Physiology — Cardiac &amp; Renal Control</div>
-                    <div class="app-row__meta">Zoology · Physiology · Your accuracy 54%</div>
+                    <div class="app-row__title">Volumetric Analysis, Normality &amp; Solubility Product</div>
+                    <div class="app-row__meta">Chemistry · Overdue since 2081 BS · Numerical</div>
                   </div>
-                  <div class="app-bar"><span style="width:68%"></span></div>
-                </div>
+                  <div class="app-bar"><span style="width:76%"></span></div>
+                </a>
               </div>
             </div>
 
-            <!-- Pane 3: Mistake Bank -->
+            <!-- Pane 3: Past Papers -->
+            <div class="app-pane" data-app-pane="papers">
+              <div class="app-pane__top">
+                <div>
+                  <h3 class="app-pane__title">15 Discrete Nepal Medical Past Papers</h3>
+                  <p class="app-pane__sub">Separated by board and BS year with personal best-score tracking in Timed or Study mode.</p>
+                </div>
+                <a class="pill-dark pill-dark--teal" href="/app/past-papers">Open Bank →</a>
+              </div>
+              <div class="app-list">
+                <a class="app-row app-row--link" href="/papers/mec-cee-2078/">
+                  <div>
+                    <div class="app-row__title">MEC CEE 2078 BS — Complete Paper</div>
+                    <div class="app-row__meta">Full 200-question official blueprint · Physics 50 · Chem 50 · Bio 80 · MAT 20</div>
+                  </div>
+                  <span class="pill-dark pill-dark--teal">200 Qs</span>
+                </a>
+                <a class="app-row app-row--link" href="/papers/mec-cee-2082/">
+                  <div>
+                    <div class="app-row__title">MEC CEE 2079–2082 BS Recalled Sets</div>
+                    <div class="app-row__meta">305 recent MEC CEE MCQs tagged by chapter, concept &amp; question style</div>
+                  </div>
+                  <span class="pill-dark">4 cycles</span>
+                </a>
+                <a class="app-row app-row--link" href="/papers/">
+                  <div>
+                    <div class="app-row__title">Pre-MEC Archives (TU IOM, BPKIHS, KU &amp; MOE)</div>
+                    <div class="app-row__meta">9 historical papers (2073–2076 BS) showing recurring cross-board concepts</div>
+                  </div>
+                  <span class="pill-dark">9 papers</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Pane 4: Mistake Bank -->
             <div class="app-pane" data-app-pane="mistakes">
               <div class="app-pane__top">
                 <div>
-                  <h3 class="app-pane__title">Self-Clearing Mistake Bank</h3>
-                  <p class="app-pane__sub">Every wrong answer is queued automatically and cleared only when you solve it
-                    right.</p>
+                  <h3 class="app-pane__title">Self-Clearing Mistake Bank &amp; Notes</h3>
+                  <p class="app-pane__sub">Every wrong answer is queued automatically and cleared only when you solve it right.</p>
                 </div>
-                <span class="pill-dark pill-dark--teal">Zero manual notes</span>
+                <a class="pill-dark pill-dark--teal" href="/app/review">Open Review →</a>
               </div>
               <div class="app-list">
-                <div class="app-row">
+                <a class="app-row app-row--link" href="/app/review">
                   <div>
                     <div class="app-row__title">Wrong answers captured after every mock</div>
-                    <div class="app-row__meta">Launch a focused untimed drill covering only questions you missed</div>
+                    <div class="app-row__meta">Filter by subject or search keywords, then launch a 1-click focused retry</div>
                   </div>
                   <span class="pill-dark">1 click</span>
-                </div>
-                <div class="app-row">
+                </a>
+                <a class="app-row app-row--link" href="/app/review">
                   <div>
-                    <div class="app-row__title">Bookmarked trap questions &amp; formulas</div>
-                    <div class="app-row__meta">Press S during any exam to pin high-yield exceptions for revision</div>
+                    <div class="app-row__title">Bookmarked MCQs with personal revision notes</div>
+                    <div class="app-row__meta">Press S during any exam to pin exceptions and attach your own mnemonics</div>
                   </div>
-                  <span class="pill-dark">Synced</span>
-                </div>
-                <div class="app-row">
+                  <span class="pill-dark">Searchable</span>
+                </a>
+                <a class="app-row app-row--link" href="/app/profile">
                   <div>
-                    <div class="app-row__title">Score trend &amp; readiness dial</div>
-                    <div class="app-row__meta">Track projected /200 score against your MBBS or BDS target</div>
+                    <div class="app-row__title">Projected /200 readiness &amp; portable JSON backup</div>
+                    <div class="app-row__meta">Track score trend against your MBBS/BDS target or export your full history</div>
                   </div>
                   <span class="pill-dark pill-dark--teal">Live</span>
-                </div>
+                </a>
               </div>
             </div>
           </div>
@@ -448,7 +486,7 @@
             <a class="blueprint-row" href="/subjects/physics/">
               <div>
                 <div style="font-weight:600">Physics</div>
-                <div style="font-size:12.5px;color:var(--muted)">25% of exam · 190+ MCQs</div>
+                <div style="font-size:12.5px;color:var(--muted)">25% of exam · 240 MCQs</div>
               </div>
               <div style="display:flex;align-items:center;gap:12px">
                 <div class="blueprint-bar"><span style="width:100%"></span></div>
@@ -458,7 +496,7 @@
             <a class="blueprint-row" href="/subjects/chemistry/">
               <div>
                 <div style="font-weight:600">Chemistry</div>
-                <div style="font-size:12.5px;color:var(--muted)">25% of exam · 188+ MCQs</div>
+                <div style="font-size:12.5px;color:var(--muted)">25% of exam · 243 MCQs</div>
               </div>
               <div style="display:flex;align-items:center;gap:12px">
                 <div class="blueprint-bar"><span style="width:100%"></span></div>
@@ -468,7 +506,7 @@
             <a class="blueprint-row" href="/subjects/botany/">
               <div>
                 <div style="font-weight:600">Botany</div>
-                <div style="font-size:12.5px;color:var(--muted)">20% of exam · 126+ MCQs</div>
+                <div style="font-size:12.5px;color:var(--muted)">20% of exam · 199 MCQs</div>
               </div>
               <div style="display:flex;align-items:center;gap:12px">
                 <div class="blueprint-bar"><span style="width:80%"></span></div>
@@ -478,7 +516,7 @@
             <a class="blueprint-row" href="/subjects/zoology/">
               <div>
                 <div style="font-weight:600">Zoology</div>
-                <div style="font-size:12.5px;color:var(--muted)">20% of exam · 108+ MCQs</div>
+                <div style="font-size:12.5px;color:var(--muted)">20% of exam · 206 MCQs</div>
               </div>
               <div style="display:flex;align-items:center;gap:12px">
                 <div class="blueprint-bar"><span style="width:80%"></span></div>
@@ -488,7 +526,7 @@
             <a class="blueprint-row" href="/subjects/mat/">
               <div>
                 <div style="font-weight:600">Mental Agility Test (MAT)</div>
-                <div style="font-size:12.5px;color:var(--muted)">10% of exam · 68+ MCQs</div>
+                <div style="font-size:12.5px;color:var(--muted)">10% of exam · 140 MCQs</div>
               </div>
               <div style="display:flex;align-items:center;gap:12px">
                 <div class="blueprint-bar"><span style="width:40%"></span></div>
@@ -507,7 +545,7 @@
               <a class="paper-link" href="/papers/mec-cee-2081/">MEC CEE 2081 <span>BS</span></a>
               <a class="paper-link" href="/papers/mec-cee-2080/">MEC CEE 2080 <span>BS</span></a>
               <a class="paper-link" href="/papers/mec-cee-2079/">MEC CEE 2079 <span>BS</span></a>
-              <a class="paper-link" href="/papers/mec-cee-2078/">MEC CEE 2078 <span>BS</span></a>
+              <a class="paper-link" href="/papers/mec-cee-2078/">MEC CEE 2078 <span>Full 200 Qs</span></a>
               <a class="paper-link" href="/papers/mec-cee-2077/">MEC CEE 2077 <span>BS</span></a>
               <a class="paper-link" href="/papers/iom-2076/">TU IOM 2076 <span>BS</span></a>
               <a class="paper-link" href="/papers/iom-2075/">TU IOM 2075 <span>BS</span></a>

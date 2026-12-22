@@ -1,6 +1,241 @@
 import 'package:flutter/material.dart';
 import '../../app.dart';
 
+class StudioLayout {
+  static EdgeInsets pagePadding(double maxWidth) {
+    if (maxWidth < 600) {
+      return const EdgeInsets.fromLTRB(16, 20, 16, 48);
+    }
+    if (maxWidth < 880) {
+      return const EdgeInsets.fromLTRB(24, 26, 24, 52);
+    }
+    return const EdgeInsets.fromLTRB(32, 32, 32, 56);
+  }
+
+  static EdgeInsets pagePaddingOf(BuildContext context) {
+    return pagePadding(MediaQuery.sizeOf(context).width);
+  }
+}
+
+enum StudioTagTone { neutral, primary, success, warning, danger }
+
+/// Theme-aware metadata & status pill that adapts cleanly in Light and Dark mode.
+class StudioTagPill extends StatelessWidget {
+  final String label;
+  final StudioTagTone tone;
+  final IconData? icon;
+  final bool mono;
+
+  const StudioTagPill({
+    super.key,
+    required this.label,
+    this.tone = StudioTagTone.neutral,
+    this.icon,
+    this.mono = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final accent = AppColors.accentOf(context);
+    final muted = AppColors.mutedOf(context);
+
+    final (Color bg, Color border, Color fg) = switch (tone) {
+      StudioTagTone.neutral => (
+          isDark ? AppColors.darkCanvas : AppColors.canvas,
+          theme.dividerColor,
+          muted,
+        ),
+      StudioTagTone.primary => (
+          AppColors.softBgOf(context, accent),
+          AppColors.softBorderOf(context, accent),
+          accent,
+        ),
+      StudioTagTone.success => (
+          AppColors.softBgOf(context, AppColors.success),
+          AppColors.softBorderOf(context, AppColors.success),
+          AppColors.success,
+        ),
+      StudioTagTone.warning => (
+          AppColors.softBgOf(context, AppColors.warning),
+          AppColors.softBorderOf(context, AppColors.warning),
+          AppColors.warning,
+        ),
+      StudioTagTone.danger => (
+          AppColors.softBgOf(context, AppColors.danger),
+          AppColors.softBorderOf(context, AppColors.danger),
+          AppColors.danger,
+        ),
+    };
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8.5, vertical: 3.5),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 12.5, color: fg),
+            const SizedBox(width: 4.5),
+          ],
+          Text(
+            label,
+            style: mono
+                ? AppColors.mono(fontSize: 11, fontWeight: FontWeight.w600, color: fg)
+                : TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: fg),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Multi-select crisp pill bar (replaces Material FilterChip checkmark bloat).
+class StudioMultiFilterBar<T> extends StatelessWidget {
+  final List<(T, String)> items;
+  final Set<T> selectedValues;
+  final ValueChanged<T> onToggle;
+  final Widget? leading;
+
+  const StudioMultiFilterBar({
+    super.key,
+    required this.items,
+    required this.selectedValues,
+    required this.onToggle,
+    this.leading,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        if (leading != null) leading!,
+        for (final (val, label) in items)
+          _StudioFilterPill(
+            label: label,
+            selected: selectedValues.contains(val),
+            onTap: () => onToggle(val),
+          ),
+      ],
+    );
+  }
+}
+
+/// Compact Studio search bar with clear button.
+class StudioSearchField extends StatelessWidget {
+  final TextEditingController controller;
+  final String hintText;
+  final ValueChanged<String> onChanged;
+
+  const StudioSearchField({
+    super.key,
+    required this.controller,
+    required this.hintText,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = AppColors.mutedOf(context);
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (context, value, _) {
+        return TextField(
+          controller: controller,
+          onChanged: onChanged,
+          style: const TextStyle(fontSize: 13.5),
+          decoration: InputDecoration(
+            hintText: hintText,
+            hintStyle: TextStyle(fontSize: 13.5, color: muted),
+            isDense: true,
+            prefixIcon: Icon(Icons.search_rounded, size: 18, color: muted),
+            prefixIconConstraints: const BoxConstraints(minWidth: 38, minHeight: 38),
+            suffixIcon: value.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: 'Clear search',
+                    icon: Icon(Icons.close_rounded, size: 16, color: muted),
+                    onPressed: () {
+                      controller.clear();
+                      onChanged('');
+                    },
+                  ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Unified Studio empty-state card.
+class StudioEmptyState extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String message;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  const StudioEmptyState({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.message,
+    this.actionLabel,
+    this.onAction,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = AppColors.mutedOf(context);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 30),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: AppColors.canvasOf(context),
+                borderRadius: BorderRadius.circular(11),
+                border: Border.all(color: theme.dividerColor),
+              ),
+              child: Icon(icon, size: 22, color: muted),
+            ),
+            const SizedBox(height: 12),
+            Text(title, style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
+            const SizedBox(height: 4),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 380),
+              child: Text(
+                message,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
+            if (actionLabel != null && onAction != null) ...[
+              const SizedBox(height: 16),
+              FilledButton(onPressed: onAction, child: Text(actionLabel!)),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class StudioSegment<T> {
   final T value;
   final String label;

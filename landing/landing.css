@@ -71,6 +71,19 @@ button {
   cursor: pointer;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.section--dark a:focus-visible,
+.section--dark button:focus-visible,
+.closing a:focus-visible,
+.closing button:focus-visible {
+  outline-color: var(--accent-bright);
+}
+
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -495,8 +508,10 @@ button {
 
 .hero-demo__foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 10px 14px;
   padding: 12px 22px;
   background: var(--bg-alt);
   border-top: 1px solid var(--border);
@@ -505,10 +520,12 @@ button {
 
 .demo-switch {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
 .demo-switch button {
+  min-height: 32px;
   padding: 4px 10px;
   border-radius: 6px;
   border: 1px solid var(--border);
@@ -516,6 +533,12 @@ button {
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-secondary);
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.demo-switch button:hover:not(.is-active) {
+  border-color: var(--border-strong);
+  color: var(--ink);
 }
 
 .demo-switch button.is-active {
@@ -692,6 +715,11 @@ button {
   padding: 14px 16px;
   border-bottom: 1px solid var(--border-dark);
   background: rgba(255, 255, 255, 0.015);
+  transition: background-color 120ms ease;
+}
+
+.app-row--link:hover {
+  background: rgba(255, 255, 255, 0.045);
 }
 
 .app-row:last-child {
@@ -1081,5 +1109,37 @@ button {
 
   .footer-cols {
     grid-template-columns: 1fr;
+  }
+
+  .nav__menu-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .demo-switch button {
+    min-height: 38px;
+    padding: 6px 11px;
+  }
+
+  .paper-link {
+    min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .pulse-line {
+    animation: none;
+  }
+
+  .btn,
+  .step-card,
+  .paper-link {
+    transition: none;
   }
 }

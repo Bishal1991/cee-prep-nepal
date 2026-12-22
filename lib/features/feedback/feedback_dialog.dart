@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../app.dart';
+import '../../core/widgets/studio_ui.dart';
 
 const String _web3FormsAccessKey = 'd2429160-a7b8-4e65-8e8a-396861657745';
 final Uri _web3FormsEndpoint = Uri.parse('https://api.web3forms.com/submit');
@@ -108,73 +109,79 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final accent = AppColors.accentOf(context);
+    final muted = AppColors.mutedOf(context);
 
-    return AlertDialog(
-      title: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: AppColors.primarySoft,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: const Icon(
-              Icons.feedback_outlined,
-              color: AppColors.primary,
-              size: 20,
-            ),
-          ),
-          const SizedBox(width: 10),
-          const Expanded(
-            child: Text(
-              'Send Feedback',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-            ),
-          ),
-        ],
+    return Dialog(
+      backgroundColor: theme.colorScheme.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: theme.dividerColor),
       ),
-      content: SizedBox(
-        width: 440,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 460),
         child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
           child: Form(
             key: _formKey,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: AppColors.softBgOf(context, accent),
+                        borderRadius: BorderRadius.circular(9),
+                        border: Border.all(color: AppColors.softBorderOf(context, accent)),
+                      ),
+                      child: Icon(
+                        Icons.feedback_outlined,
+                        color: accent,
+                        size: 18,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Send Feedback',
+                        style: theme.textTheme.titleLarge,
+                      ),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      onPressed: _submitting ? null : () => Navigator.of(context).pop(false),
+                      icon: const Icon(Icons.close_rounded, size: 20),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
                 Text(
                   'Help us improve CEE Prep Nepal — report bugs, suggest features, or flag past-paper questions.',
                   style: theme.textTheme.bodySmall,
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 16),
                 Text(
                   'Category',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
                 ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: _categories.map((cat) {
-                    return ChoiceChip(
-                      label: Text(cat),
-                      selected: _category == cat,
-                      onSelected: _submitting
-                          ? null
-                          : (_) => setState(() => _category = cat),
-                    );
-                  }).toList(),
+                const SizedBox(height: 8),
+                StudioFilterBar<String>(
+                  items: [for (final cat in _categories) (cat, cat)],
+                  selected: _category,
+                  onSelected: (cat) {
+                    if (!_submitting) setState(() => _category = cat);
+                  },
                 ),
                 const SizedBox(height: 14),
                 Row(
                   children: [
                     Text(
                       'Experience:',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(width: 8),
                     for (var star = 1; star <= 5; star++)
@@ -182,13 +189,11 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                         visualDensity: VisualDensity.compact,
                         padding: EdgeInsets.zero,
                         constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                        onPressed: _submitting
-                            ? null
-                            : () => setState(() => _rating = star),
+                        onPressed: _submitting ? null : () => setState(() => _rating = star),
                         icon: Icon(
                           star <= _rating ? Icons.star_rounded : Icons.star_border_rounded,
-                          color: star <= _rating ? AppColors.warning : AppColors.muted,
-                          size: 24,
+                          color: star <= _rating ? AppColors.warning : muted,
+                          size: 22,
                         ),
                       ),
                   ],
@@ -202,7 +207,6 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                         enabled: !_submitting,
                         decoration: const InputDecoration(
                           labelText: 'Name (optional)',
-                          border: OutlineInputBorder(),
                           isDense: true,
                         ),
                       ),
@@ -215,7 +219,6 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                         keyboardType: TextInputType.emailAddress,
                         decoration: const InputDecoration(
                           labelText: 'Email (optional)',
-                          border: OutlineInputBorder(),
                           isDense: true,
                         ),
                         validator: (val) {
@@ -239,7 +242,6 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                     labelText: 'Your feedback *',
                     hintText: 'Tell us what you liked, what felt confusing, or what we should add...',
                     alignLabelWithHint: true,
-                    border: OutlineInputBorder(),
                   ),
                   validator: (val) {
                     if (val == null || val.trim().length < 5) {
@@ -249,16 +251,19 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                   },
                 ),
                 if (_errorText != null) ...[
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: AppColors.dangerSoft,
+                      color: AppColors.softBgOf(context, AppColors.danger),
                       borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: AppColors.softBorderOf(context, AppColors.danger),
+                      ),
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.error_outline, color: AppColors.danger, size: 18),
+                        const Icon(Icons.error_outline, color: AppColors.danger, size: 17),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -270,28 +275,33 @@ class _FeedbackDialogState extends State<FeedbackDialog> {
                     ),
                   ),
                 ],
+                const SizedBox(height: 18),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      onPressed: _submitting ? null : () => Navigator.of(context).pop(false),
+                      child: const Text('Cancel'),
+                    ),
+                    const SizedBox(width: 8),
+                    FilledButton.icon(
+                      onPressed: _submitting ? null : _submit,
+                      icon: _submitting
+                          ? const SizedBox(
+                              width: 15,
+                              height: 15,
+                              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                            )
+                          : const Icon(Icons.send_rounded, size: 15),
+                      label: Text(_submitting ? 'Sending...' : 'Send Feedback'),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
         ),
       ),
-      actions: [
-        TextButton(
-          onPressed: _submitting ? null : () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
-        ),
-        FilledButton.icon(
-          onPressed: _submitting ? null : _submit,
-          icon: _submitting
-              ? const SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                )
-              : const Icon(Icons.send_rounded, size: 16),
-          label: Text(_submitting ? 'Sending...' : 'Send Feedback'),
-        ),
-      ],
     );
   }
 }

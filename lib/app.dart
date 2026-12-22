@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'core/local_store.dart';
 import 'core/models.dart';
+import 'core/repository.dart';
 import 'features/analytics/analytics_screen.dart';
 import 'features/exam_simulator/exam_simulator_screen.dart';
 import 'features/history/history_screen.dart';
@@ -94,6 +95,23 @@ final _router = GoRouter(
       builder: (context, state) => const ProfileScreen(),
     ),
     GoRoute(
+      path: '/exam/resume',
+      builder: (context, state) {
+        return Consumer(
+          builder: (context, ref, _) {
+            final draft = state.extra as ExamDraft? ?? ref.read(activeExamDraftProvider);
+            if (draft == null) {
+              return const ExamSimulatorScreen(examSetId: 1);
+            }
+            return ExamSimulatorScreen(
+              key: ValueKey('resume-${draft.key}-${draft.updatedAt.millisecondsSinceEpoch}'),
+              resumeDraft: draft,
+            );
+          },
+        );
+      },
+    ),
+    GoRoute(
       path: '/exam/custom',
       builder: (context, state) {
         return Consumer(
@@ -102,7 +120,7 @@ final _router = GoRouter(
                 ref.read(activeCustomMockProvider) ??
                 const CustomMockConfig(title: 'Custom CEE Mock', questionCount: 20);
             return ExamSimulatorScreen(
-              key: ValueKey('${config.title}-${config.studyMode}-${config.questionCount}'),
+              key: ValueKey('${config.title}-${config.studyMode}-${config.questionCount}-${config.paperKey ?? ''}'),
               customConfig: config,
             );
           },
@@ -169,6 +187,46 @@ class AppColors {
       color: color,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
+  }
+
+  static bool isDark(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  static Color accentOf(BuildContext context) =>
+      isDark(context) ? primaryDark : primary;
+
+  static Color mutedOf(BuildContext context) =>
+      isDark(context) ? darkMuted : muted;
+
+  static Color canvasOf(BuildContext context) =>
+      isDark(context) ? darkCanvas : canvas;
+
+  static Color surfaceOf(BuildContext context) =>
+      isDark(context) ? darkSurface : surface;
+
+  static Color sidebarOf(BuildContext context) =>
+      isDark(context) ? darkSidebar : sidebar;
+
+  static Color hoverOf(BuildContext context) =>
+      isDark(context) ? darkHover : hover;
+
+  static Color softBgOf(BuildContext context, Color semantic) {
+    if (isDark(context)) {
+      return semantic.withValues(alpha: 0.16);
+    }
+    if (semantic == primary || semantic == primaryDark) return primarySoft;
+    if (semantic == success) return successSoft;
+    if (semantic == warning) return warningSoft;
+    if (semantic == danger) return dangerSoft;
+    return semantic.withValues(alpha: 0.10);
+  }
+
+  static Color softBorderOf(BuildContext context, Color semantic) {
+    if (isDark(context)) {
+      return semantic.withValues(alpha: 0.36);
+    }
+    if (semantic == primary || semantic == primaryDark) return primaryBorder;
+    return semantic.withValues(alpha: 0.28);
   }
 }
 
@@ -286,6 +344,23 @@ class CeePrepApp extends ConsumerWidget {
           ),
         ),
       ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.canvas,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.border),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.border),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        ),
+      ),
     );
   }
 
@@ -398,6 +473,23 @@ class CeePrepApp extends ConsumerWidget {
             fontWeight: FontWeight.w600,
             fontSize: 13.5,
           ),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.darkCanvas,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.darkBorder),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.darkBorder),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: AppColors.primaryDark, width: 1.5),
         ),
       ),
     );

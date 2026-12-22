@@ -23,6 +23,14 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
   _TopicSortMode _sortMode = _TopicSortMode.priority;
   String _selectedSubject = 'All';
   bool _overdueOnly = false;
+  final _searchCtrl = TextEditingController();
+  String _searchQuery = '';
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   Future<void> _practiceConcept(ConceptInsight concept) async {
     final qs = await ref
@@ -50,18 +58,67 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
     context.push('/exam/custom', extra: config);
   }
 
+  Future<void> _drillTopConcepts(List<ConceptInsight> concepts) async {
+    if (concepts.isEmpty) return;
+    final topIds = concepts.take(5).map((c) => c.id).toSet();
+    final all = await ref.read(ceeRepositoryProvider).fetchAllPublishedQuestions();
+    if (!mounted) return;
+    final pool = all.where((q) => topIds.contains(q.conceptId)).toList()..shuffle();
+    if (pool.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No published questions found for these topics yet.')),
+      );
+      return;
+    }
+    final picked = pool.take(15).toList();
+    final scope = _selectedSubject == 'All' ? 'Top Priority' : '$_selectedSubject Top Priority';
+    final config = CustomMockConfig(
+      title: '$scope Drill (${picked.length} Qs)',
+      questionCount: picked.length,
+      durationMinutes: (picked.length * 1.2).ceil().clamp(5, 30),
+      negativeMark: 0.0,
+      shuffle: false,
+      studyMode: true,
+      explicitQuestions: picked,
+    );
+    ref.read(activeCustomMockProvider.notifier).state = config;
+    context.push('/exam/custom', extra: config);
+  }
+
   @override
   Widget build(BuildContext context) {
     final roiAsync = ref.watch(roiRadarProvider);
     final insightsAsync = ref.watch(conceptInsightsProvider);
+    final allQs = ref.watch(allPublishedQuestionsProvider).valueOrNull ?? const <Question>[];
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final muted = isDark ? AppColors.darkMuted : AppColors.muted;
-    final accent = isDark ? AppColors.primaryDark : AppColors.primary;
+    final muted = AppColors.mutedOf(context);
+    final accent = AppColors.accentOf(context);
     final subjects = ['All', ...DemoData.subjects.map((s) => s.name)];
 
+    // Precompute per-concept question count and dominant question style
+    final qCountByConcept = <int, int>{};
+    final styleCountsByConcept = <int, Map<String, int>>{};
+    for (final q in allQs) {
+      qCountByConcept[q.conceptId] = (qCountByConcept[q.conceptId] ?? 0) + 1;
+      final sm = styleCountsByConcept.putIfAbsent(q.conceptId, () => {});
+      sm[q.styleDisplayLabel] = (sm[q.styleDisplayLabel] ?? 0) + 1;
+    }
+    String? dominantStyleFor(int conceptId) {
+      final sm = styleCountsByConcept[conceptId];
+      if (sm == null || sm.isEmpty) return null;
+      return (sm.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).first.key;
+    }
+
+    bool matchesSearch(ConceptInsight c) {
+      if (_searchQuery.isEmpty) return true;
+      final q = _searchQuery.toLowerCase();
+      return c.conceptName.toLowerCase().contains(q) ||
+          c.chapterName.toLowerCase().contains(q) ||
+          c.subjectName.toLowerCase().contains(q);
+    }
+
     return ListView(
-      padding: const EdgeInsets.fromLTRB(32, 32, 32, 56),
+      padding: StudioLayout.pagePaddingOf(context),
       children: [
         LayoutBuilder(
           builder: (context, constraints) {
@@ -115,9 +172,15 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
             );
           },
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 18),
 
-        // Subject & Overdue Filters
+        // Search + Subject & Overdue Filters
+        StudioSearchField(
+          controller: _searchCtrl,
+          hintText: 'Search topics or chapters (e.g. Optics, Organic, ECG)...',
+          onChanged: (v) => setState(() => _searchQuery = v.trim()),
+        ),
+        const SizedBox(height: 10),
         StudioFilterBar<String>(
           items: [for (final sub in subjects) (sub, sub)],
           selected: _selectedSubject,
@@ -149,59 +212,98 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                 final subOk = _selectedSubject == 'All' ||
                     item.concept.subjectName == _selectedSubject;
                 final overdueOk = !_overdueOnly || item.concept.isOverdue;
-                return subOk && overdueOk;
+                return subOk && overdueOk && matchesSearch(item.concept);
               }).toList();
 
               return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (!hasAttempts && widget.onStartDiagnostic != null)
                     Container(
                       margin: const EdgeInsets.only(bottom: 14),
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                       decoration: BoxDecoration(
-                        color: isDark
-                            ? AppColors.primaryDark.withValues(alpha: 0.12)
-                            : AppColors.primarySoft,
+                        color: AppColors.softBgOf(context, accent),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: isDark
-                              ? AppColors.primaryDark.withValues(alpha: 0.3)
-                              : AppColors.primaryBorder,
-                        ),
+                        border: Border.all(color: AppColors.softBorderOf(context, accent)),
                       ),
-                      child: Row(
-                        children: [
-                          Icon(Icons.radar_rounded, size: 22, color: accent),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Personalize your topic order',
-                                  style: theme.textTheme.titleMedium?.copyWith(fontSize: 14),
+                      child: LayoutBuilder(
+                        builder: (context, c) {
+                          final wide = c.maxWidth >= 520;
+                          final info = Row(
+                            children: [
+                              Icon(Icons.radar_rounded, size: 22, color: accent),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Personalize your topic order',
+                                      style: theme.textTheme.titleMedium?.copyWith(fontSize: 14),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      'Take a 15-min diagnostic so your weak topics rise to the top.',
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  ],
                                 ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  'Take a 15-min diagnostic so your weak topics rise to the top.',
-                                  style: theme.textTheme.bodySmall,
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          FilledButton(
+                              ),
+                            ],
+                          );
+                          final btn = FilledButton(
                             onPressed: widget.onStartDiagnostic,
                             child: const Text('Start diagnostic'),
+                          );
+                          if (wide) {
+                            return Row(
+                              children: [
+                                Expanded(child: info),
+                                const SizedBox(width: 12),
+                                btn,
+                              ],
+                            );
+                          }
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [info, const SizedBox(height: 12), btn],
+                          );
+                        },
+                      ),
+                    ),
+                  if (filtered.isNotEmpty) ...[
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Row(
+                        children: [
+                          Text(
+                            '${filtered.length} topic${filtered.length == 1 ? '' : 's'}',
+                            style: AppColors.mono(fontSize: 12, color: muted),
+                          ),
+                          const Spacer(),
+                          OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                            onPressed: () => _drillTopConcepts(
+                              filtered.map((e) => e.concept).toList(),
+                            ),
+                            icon: Icon(Icons.bolt_rounded, size: 15, color: accent),
+                            label: const Text('Drill top 5'),
                           ),
                         ],
                       ),
                     ),
+                  ],
                   if (filtered.isEmpty)
                     _EmptyFilterCard(
                       onReset: () => setState(() {
                         _selectedSubject = 'All';
                         _overdueOnly = false;
+                        _searchCtrl.clear();
+                        _searchQuery = '';
                       }),
                     )
                   else
@@ -212,6 +314,8 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                           for (var i = 0; i < filtered.length; i++) ...[
                             _PriorityTopicRow(
                               item: filtered[i],
+                              questionCount: qCountByConcept[filtered[i].concept.id] ?? 0,
+                              dominantStyle: dominantStyleFor(filtered[i].concept.id),
                               onPractice: () => _practiceConcept(filtered[i].concept),
                             ),
                             if (i < filtered.length - 1)
@@ -240,7 +344,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
               final filtered = items.where((c) {
                 final subOk = _selectedSubject == 'All' || c.subjectName == _selectedSubject;
                 final overdueOk = !_overdueOnly || c.isOverdue;
-                return subOk && overdueOk;
+                return subOk && overdueOk && matchesSearch(c);
               }).toList();
 
               if (filtered.isEmpty) {
@@ -248,24 +352,54 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                   onReset: () => setState(() {
                     _selectedSubject = 'All';
                     _overdueOnly = false;
+                    _searchCtrl.clear();
+                    _searchQuery = '';
                   }),
                 );
               }
 
-              return Card(
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  children: [
-                    for (var i = 0; i < filtered.length; i++) ...[
-                      _FrequencyTopicRow(
-                        concept: filtered[i],
-                        onPractice: () => _practiceConcept(filtered[i]),
-                      ),
-                      if (i < filtered.length - 1)
-                        Divider(height: 1, thickness: 1, color: theme.dividerColor),
-                    ],
-                  ],
-                ),
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      children: [
+                        Text(
+                          '${filtered.length} topic${filtered.length == 1 ? '' : 's'}',
+                          style: AppColors.mono(fontSize: 12, color: muted),
+                        ),
+                        const Spacer(),
+                        OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                          onPressed: () => _drillTopConcepts(filtered),
+                          icon: Icon(Icons.bolt_rounded, size: 15, color: accent),
+                          label: const Text('Drill top 5'),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Card(
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      children: [
+                        for (var i = 0; i < filtered.length; i++) ...[
+                          _FrequencyTopicRow(
+                            concept: filtered[i],
+                            questionCount: qCountByConcept[filtered[i].id] ?? 0,
+                            dominantStyle: dominantStyleFor(filtered[i].id),
+                            onPractice: () => _practiceConcept(filtered[i]),
+                          ),
+                          if (i < filtered.length - 1)
+                            Divider(height: 1, thickness: 1, color: theme.dividerColor),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
               );
             },
           ),
@@ -327,19 +461,22 @@ class _EmptyFilterCard extends StatelessWidget {
 
 class _PriorityTopicRow extends StatelessWidget {
   final RoiItem item;
+  final int questionCount;
+  final String? dominantStyle;
   final VoidCallback onPractice;
 
   const _PriorityTopicRow({
     required this.item,
+    required this.questionCount,
+    this.dominantStyle,
     required this.onPractice,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final muted = isDark ? AppColors.darkMuted : AppColors.muted;
-    final primary = isDark ? AppColors.primaryDark : AppColors.primary;
+    final muted = AppColors.mutedOf(context);
+    final primary = AppColors.accentOf(context);
 
     final roiPct = (item.roiScore * 100).round();
     final accPct = (item.accuracy * 100).round();
@@ -347,7 +484,8 @@ class _PriorityTopicRow extends StatelessWidget {
     final isUrgent = roiPct >= 75;
     final barColor = isUrgent ? AppColors.danger : primary;
 
-    return Padding(
+    return StudioHoverRow(
+      onTap: onPractice,
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -359,7 +497,7 @@ class _PriorityTopicRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Wrap(
-                      spacing: 8,
+                      spacing: 6,
                       runSpacing: 4,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
@@ -368,18 +506,15 @@ class _PriorityTopicRow extends StatelessWidget {
                           style: theme.textTheme.titleMedium?.copyWith(fontSize: 15),
                         ),
                         if (item.concept.isOverdue)
-                          _StatusPill(
-                            label: 'Overdue',
-                            color: AppColors.warning,
-                            bg: isDark
-                                ? AppColors.warning.withValues(alpha: 0.18)
-                                : AppColors.warningSoft,
-                          ),
+                          const StudioTagPill(label: 'Overdue', tone: StudioTagTone.warning),
+                        if (dominantStyle != null)
+                          StudioTagPill(label: dominantStyle!, tone: StudioTagTone.neutral),
                       ],
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${item.concept.subjectName} · ${item.concept.chapterName}',
+                      '${item.concept.subjectName} · ${item.concept.chapterName}'
+                      '${questionCount > 0 ? ' · $questionCount MCQs' : ''}',
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
@@ -410,7 +545,7 @@ class _PriorityTopicRow extends StatelessWidget {
             value: item.roiScore.clamp(0.0, 1.0),
             minHeight: 5,
             borderRadius: BorderRadius.circular(3),
-            backgroundColor: isDark ? AppColors.darkCanvas : AppColors.canvas,
+            backgroundColor: AppColors.canvasOf(context),
             color: barColor,
           ),
           const SizedBox(height: 8),
@@ -446,22 +581,26 @@ class _PriorityTopicRow extends StatelessWidget {
 
 class _FrequencyTopicRow extends StatelessWidget {
   final ConceptInsight concept;
+  final int questionCount;
+  final String? dominantStyle;
   final VoidCallback onPractice;
 
   const _FrequencyTopicRow({
     required this.concept,
+    required this.questionCount,
+    this.dominantStyle,
     required this.onPractice,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final primary = isDark ? AppColors.primaryDark : AppColors.primary;
+    final primary = AppColors.accentOf(context);
     final pct = (concept.predictionScore * 100).round();
     final barColor = concept.isOverdue ? AppColors.warning : primary;
 
-    return Padding(
+    return StudioHoverRow(
+      onTap: onPractice,
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -473,7 +612,7 @@ class _FrequencyTopicRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Wrap(
-                      spacing: 8,
+                      spacing: 6,
                       runSpacing: 4,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
@@ -482,19 +621,16 @@ class _FrequencyTopicRow extends StatelessWidget {
                           style: theme.textTheme.titleMedium?.copyWith(fontSize: 15),
                         ),
                         if (concept.isOverdue)
-                          _StatusPill(
-                            label: 'Overdue',
-                            color: AppColors.warning,
-                            bg: isDark
-                                ? AppColors.warning.withValues(alpha: 0.18)
-                                : AppColors.warningSoft,
-                          ),
+                          const StudioTagPill(label: 'Overdue', tone: StudioTagTone.warning),
+                        if (dominantStyle != null)
+                          StudioTagPill(label: dominantStyle!, tone: StudioTagTone.neutral),
                       ],
                     ),
                     const SizedBox(height: 2),
                     Text(
                       '${concept.subjectName} · ${concept.chapterName} · ~${concept.avgPerYear}/yr'
-                      '${concept.lastSeenYearBs != null ? ' · Last seen ${concept.lastSeenYearBs} BS' : ''}',
+                      '${concept.lastSeenYearBs != null ? ' · Last seen ${concept.lastSeenYearBs} BS' : ''}'
+                      '${questionCount > 0 ? ' · $questionCount MCQs' : ''}',
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
@@ -516,7 +652,7 @@ class _FrequencyTopicRow extends StatelessWidget {
             value: concept.predictionScore.clamp(0.0, 1.0),
             minHeight: 5,
             borderRadius: BorderRadius.circular(3),
-            backgroundColor: isDark ? AppColors.darkCanvas : AppColors.canvas,
+            backgroundColor: AppColors.canvasOf(context),
             color: barColor,
           ),
           const SizedBox(height: 8),
@@ -533,33 +669,6 @@ class _FrequencyTopicRow extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _StatusPill extends StatelessWidget {
-  final String label;
-  final Color color;
-  final Color bg;
-
-  const _StatusPill({
-    required this.label,
-    required this.color,
-    required this.bg,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(5),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color),
       ),
     );
   }

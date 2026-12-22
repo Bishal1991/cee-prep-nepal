@@ -302,10 +302,41 @@ class HomeShell extends ConsumerWidget {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(
-                                currentIndex == i ? navItems[i].$4 : navItems[i].$3,
-                                size: 21,
-                                color: currentIndex == i ? accent : muted,
+                              Stack(
+                                clipBehavior: Clip.none,
+                                children: [
+                                  Icon(
+                                    currentIndex == i ? navItems[i].$4 : navItems[i].$3,
+                                    size: 21,
+                                    color: currentIndex == i ? accent : muted,
+                                  ),
+                                  if (navItems[i].$5 != null && navItems[i].$5! > 0)
+                                    Positioned(
+                                      right: -8,
+                                      top: -4,
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 4,
+                                          vertical: 1,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: i == 3 ? AppColors.danger : AppColors.warning,
+                                          borderRadius: BorderRadius.circular(999),
+                                        ),
+                                        constraints: const BoxConstraints(minWidth: 15),
+                                        child: Text(
+                                          navItems[i].$5! > 99 ? '99+' : '${navItems[i].$5}',
+                                          textAlign: TextAlign.center,
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 9,
+                                            fontWeight: FontWeight.w700,
+                                            height: 1.1,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                ],
                               ),
                               const SizedBox(height: 3),
                               Text(
@@ -612,6 +643,65 @@ class PracticeHubView extends ConsumerStatefulWidget {
 class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
   String _setFilter = 'all';
   bool _studyMode = false;
+  bool _buildingSmartDrill = false;
+
+  int _questionsAnsweredToday(List<AttemptRecord> attempts) {
+    final now = DateTime.now();
+    var total = 0;
+    for (final a in attempts) {
+      if (a.completedAt.year == now.year &&
+          a.completedAt.month == now.month &&
+          a.completedAt.day == now.day) {
+        total += a.correct + a.wrong;
+      }
+    }
+    return total;
+  }
+
+  int _computeStreakDays(List<AttemptRecord> attempts) {
+    if (attempts.isEmpty) return 0;
+    final days = attempts
+        .map((a) => DateTime(a.completedAt.year, a.completedAt.month, a.completedAt.day))
+        .toSet();
+    final now = DateTime.now();
+    var cursor = DateTime(now.year, now.month, now.day);
+    if (!days.contains(cursor)) {
+      cursor = cursor.subtract(const Duration(days: 1));
+      if (!days.contains(cursor)) return 0;
+    }
+    var streak = 0;
+    while (days.contains(cursor)) {
+      streak++;
+      cursor = cursor.subtract(const Duration(days: 1));
+    }
+    return streak;
+  }
+
+  Future<void> _launchSmartDailyDrill() async {
+    if (_buildingSmartDrill) return;
+    setState(() => _buildingSmartDrill = true);
+    try {
+      final config = await ref
+          .read(ceeRepositoryProvider)
+          .buildSmartDailyDrill(count: 15, studyMode: _studyMode);
+      if (!mounted) return;
+      if (config == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Question bank is still loading. Try again in a moment.')),
+        );
+        return;
+      }
+      ref.read(activeCustomMockProvider.notifier).state = config;
+      context.push('/exam/custom', extra: config);
+    } finally {
+      if (mounted) setState(() => _buildingSmartDrill = false);
+    }
+  }
+
+  Future<void> _discardDraft() async {
+    await ref.read(ceeRepositoryProvider).clearExamDraft();
+    ref.read(roiRefreshTickProvider.notifier).state++;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -621,20 +711,33 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
     final allQsAsync = ref.watch(allPublishedQuestionsProvider);
     final mistakesAsync = ref.watch(mistakeQuestionsProvider);
     final attempts = ref.watch(attemptHistoryProvider);
+    final profile = ref.watch(studentProfileProvider);
+    final activeDraft = ref.watch(activeExamDraftProvider);
 
     final overdueCount = insightsAsync.valueOrNull?.where((c) => c.isOverdue).length ?? 0;
     final attemptedTotal = roiAsync.valueOrNull
             ?.fold<int>(0, (sum, item) => sum + item.attemptedCount) ??
         0;
     final mistakeCount = mistakesAsync.valueOrNull?.length ?? 0;
-    final totalBankCount = allQsAsync.valueOrNull?.length ?? 680;
+    final totalBankCount = allQsAsync.valueOrNull?.length ?? 1028;
+    final todayQs = _questionsAnsweredToday(attempts);
+    final streakDays = _computeStreakDays(attempts);
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final muted = isDark ? AppColors.darkMuted : AppColors.muted;
+    final muted = AppColors.mutedOf(context);
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(32, 32, 32, 56),
+      padding: StudioLayout.pagePaddingOf(context),
       children: [
+        // 0. Resume Unfinished Exam Banner (if any auto-saved draft exists)
+        if (activeDraft != null) ...[
+          _ResumeDraftBanner(
+            draft: activeDraft,
+            onResume: () => context.push('/exam/resume', extra: activeDraft),
+            onDiscard: _discardDraft,
+          ),
+          const SizedBox(height: 18),
+        ],
+
         // 1. Clean Studio Header
         LayoutBuilder(
           builder: (context, constraints) {
@@ -693,7 +796,20 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
             );
           },
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 20),
+
+        // 1b. Today's Study Plan & Smart Daily Drill Card
+        _DailyFocusCard(
+          todayQs: todayQs,
+          dailyGoal: profile.dailyGoalQuestions,
+          streakDays: streakDays,
+          mistakeCount: mistakeCount,
+          overdueCount: overdueCount,
+          busy: _buildingSmartDrill,
+          onStartSmartDrill: _launchSmartDailyDrill,
+          onOpenProfile: () => context.push('/profile'),
+        ),
+        const SizedBox(height: 16),
 
         // 2. Live Progress Strip
         _InlineMetricRail(
@@ -836,6 +952,222 @@ class _PracticeHubViewState extends ConsumerState<PracticeHubView> {
           style: theme.textTheme.bodySmall,
         ),
       ],
+    );
+  }
+}
+
+class _ResumeDraftBanner extends StatelessWidget {
+  final ExamDraft draft;
+  final VoidCallback onResume;
+  final VoidCallback onDiscard;
+
+  const _ResumeDraftBanner({
+    required this.draft,
+    required this.onResume,
+    required this.onDiscard,
+  });
+
+  String _formatRemaining(int sec) {
+    final m = sec ~/ 60;
+    final s = sec % 60;
+    return '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final accent = AppColors.accentOf(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+      decoration: BoxDecoration(
+        color: AppColors.softBgOf(context, accent),
+        borderRadius: BorderRadius.circular(11),
+        border: Border.all(color: AppColors.softBorderOf(context, accent)),
+      ),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final wide = c.maxWidth >= 560;
+          final info = Row(
+            children: [
+              Icon(Icons.play_circle_outline_rounded, size: 22, color: accent),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Resume: ${draft.examTitle}',
+                      style: theme.textTheme.titleMedium?.copyWith(fontSize: 14),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      draft.studyMode
+                          ? '${draft.selectedAnswers.length}/${draft.questionIds.length} answered · Study Mode'
+                          : '${draft.selectedAnswers.length}/${draft.questionIds.length} answered · ${_formatRemaining(draft.secondsLeft)} left',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+
+          final buttons = Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              TextButton(onPressed: onDiscard, child: const Text('Discard')),
+              FilledButton.icon(
+                onPressed: onResume,
+                icon: const Icon(Icons.play_arrow_rounded, size: 16),
+                label: const Text('Resume'),
+              ),
+            ],
+          );
+
+          if (wide) {
+            return Row(
+              children: [
+                Expanded(child: info),
+                const SizedBox(width: 12),
+                buttons,
+              ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              info,
+              const SizedBox(height: 10),
+              buttons,
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _DailyFocusCard extends StatelessWidget {
+  final int todayQs;
+  final int dailyGoal;
+  final int streakDays;
+  final int mistakeCount;
+  final int overdueCount;
+  final bool busy;
+  final VoidCallback onStartSmartDrill;
+  final VoidCallback onOpenProfile;
+
+  const _DailyFocusCard({
+    required this.todayQs,
+    required this.dailyGoal,
+    required this.streakDays,
+    required this.mistakeCount,
+    required this.overdueCount,
+    required this.busy,
+    required this.onStartSmartDrill,
+    required this.onOpenProfile,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final accent = AppColors.accentOf(context);
+    final muted = AppColors.mutedOf(context);
+    final progress = dailyGoal == 0 ? 0.0 : (todayQs / dailyGoal).clamp(0.0, 1.0);
+    final reached = todayQs >= dailyGoal;
+
+    final blendSummary = mistakeCount > 0 && overdueCount > 0
+        ? 'Blends your $mistakeCount mistakes + $overdueCount overdue high-yield topics'
+        : overdueCount > 0
+            ? 'Targets your $overdueCount overdue high-yield CEE topics + unseen MCQs'
+            : 'Balanced 15-Q mix across all 5 MEC CEE subjects';
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final wide = c.maxWidth >= 600;
+            final left = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      "Today's Study Plan",
+                      style: theme.textTheme.titleMedium?.copyWith(fontSize: 14.5),
+                    ),
+                    StudioTagPill(
+                      icon: Icons.local_fire_department_outlined,
+                      label: '$streakDays-day streak',
+                      tone: streakDays > 0 ? StudioTagTone.warning : StudioTagTone.neutral,
+                      mono: true,
+                    ),
+                    GestureDetector(
+                      onTap: onOpenProfile,
+                      child: MouseRegion(
+                        cursor: SystemMouseCursors.click,
+                        child: StudioTagPill(
+                          label: '$todayQs / $dailyGoal Qs today',
+                          tone: reached ? StudioTagTone.success : StudioTagTone.primary,
+                          mono: true,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                LinearProgressIndicator(
+                  value: progress,
+                  minHeight: 5,
+                  borderRadius: BorderRadius.circular(3),
+                  backgroundColor: AppColors.canvasOf(context),
+                  color: reached ? AppColors.success : accent,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  blendSummary,
+                  style: TextStyle(fontSize: 12.5, color: muted),
+                ),
+              ],
+            );
+
+            final cta = OutlinedButton.icon(
+              onPressed: busy ? null : onStartSmartDrill,
+              icon: busy
+                  ? SizedBox(
+                      width: 14,
+                      height: 14,
+                      child: CircularProgressIndicator(strokeWidth: 2, color: accent),
+                    )
+                  : Icon(Icons.auto_awesome_outlined, size: 16, color: accent),
+              label: const Text('Smart Daily Drill'),
+            );
+
+            if (wide) {
+              return Row(
+                children: [
+                  Expanded(child: left),
+                  const SizedBox(width: 18),
+                  cta,
+                ],
+              );
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                left,
+                const SizedBox(height: 12),
+                cta,
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }
@@ -1155,103 +1487,134 @@ class _SubjectMatrixCard extends ConsumerWidget {
       isScrollControlled: true,
       showDragHandle: true,
       builder: (sheetCtx) {
-        final theme = Theme.of(sheetCtx);
-        return DraggableScrollableSheet(
-          expand: false,
-          initialChildSize: 0.7,
-          maxChildSize: 0.92,
-          minChildSize: 0.45,
-          builder: (_, controller) {
-            return Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+        final searchCtrl = TextEditingController();
+        var query = '';
+        return StatefulBuilder(
+          builder: (sheetCtx, setSheetState) {
+            final theme = Theme.of(sheetCtx);
+            final filteredEntries = query.isEmpty
+                ? entries
+                : entries.where((e) {
+                    final q = query.toLowerCase();
+                    return e.key.toLowerCase().contains(q) ||
+                        e.value.first.chapterName.toLowerCase().contains(q);
+                  }).toList();
+
+            return DraggableScrollableSheet(
+              expand: false,
+              initialChildSize: 0.72,
+              maxChildSize: 0.92,
+              minChildSize: 0.45,
+              builder: (_, controller) {
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(subject.icon, size: 20),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          '${subject.name} topics (${entries.length})',
-                          style: theme.textTheme.titleLarge,
-                        ),
+                      Row(
+                        children: [
+                          Icon(subject.icon, size: 20),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              '${subject.name} topics (${filteredEntries.length})',
+                              style: theme.textTheme.titleLarge,
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: subQs.isEmpty
+                                ? null
+                                : () => launchFromSheet(
+                                      sheetCtx,
+                                      '${subject.name} Untimed Study (${subQs.length} Qs)',
+                                      subQs,
+                                      studyMode: true,
+                                    ),
+                            child: const Text('Study all'),
+                          ),
+                        ],
                       ),
-                      TextButton(
-                        onPressed: subQs.isEmpty
-                            ? null
-                            : () => launchFromSheet(
-                                  sheetCtx,
-                                  '${subject.name} Untimed Study (${subQs.length} Qs)',
-                                  subQs,
-                                  studyMode: true,
+                      const SizedBox(height: 8),
+                      StudioSearchField(
+                        controller: searchCtrl,
+                        hintText: 'Search ${subject.name} topics or chapters...',
+                        onChanged: (v) => setSheetState(() => query = v.trim()),
+                      ),
+                      const SizedBox(height: 10),
+                      Expanded(
+                        child: filteredEntries.isEmpty
+                            ? Center(
+                                child: Text(
+                                  'No topics match "$query".',
+                                  style: theme.textTheme.bodySmall,
                                 ),
-                        child: const Text('Study all'),
+                              )
+                            : ListView.separated(
+                                controller: controller,
+                                itemCount: filteredEntries.length,
+                                separatorBuilder: (_, __) =>
+                                    Divider(height: 1, color: theme.dividerColor),
+                                itemBuilder: (_, idx) {
+                                  final entry = filteredEntries[idx];
+                                  final qs = entry.value;
+                                  return Padding(
+                                    padding: const EdgeInsets.symmetric(vertical: 10),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                entry.key,
+                                                style: const TextStyle(
+                                                  fontWeight: FontWeight.w600,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                              Text(
+                                                '${qs.first.chapterName} · ${qs.length} Q${qs.length == 1 ? '' : 's'}',
+                                                style: theme.textTheme.bodySmall,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        TextButton(
+                                          onPressed: () => launchFromSheet(
+                                            sheetCtx,
+                                            '${entry.key} (Study)',
+                                            qs,
+                                            studyMode: true,
+                                          ),
+                                          child: const Text('Study'),
+                                        ),
+                                        const SizedBox(width: 4),
+                                        OutlinedButton(
+                                          style: OutlinedButton.styleFrom(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 12,
+                                              vertical: 7,
+                                            ),
+                                            visualDensity: VisualDensity.compact,
+                                          ),
+                                          onPressed: () => launchFromSheet(
+                                            sheetCtx,
+                                            '${entry.key} (Timed Drill)',
+                                            qs,
+                                            studyMode: false,
+                                          ),
+                                          child: const Text('Drill'),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                },
+                              ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
-                  Expanded(
-                    child: ListView.separated(
-                      controller: controller,
-                      itemCount: entries.length,
-                      separatorBuilder: (_, __) => Divider(height: 1, color: theme.dividerColor),
-                      itemBuilder: (_, idx) {
-                        final entry = entries[idx];
-                        final qs = entry.value;
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      entry.key,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 14,
-                                      ),
-                                    ),
-                                    Text(
-                                      '${qs.first.chapterName} · ${qs.length} Q${qs.length == 1 ? '' : 's'}',
-                                      style: theme.textTheme.bodySmall,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              TextButton(
-                                onPressed: () => launchFromSheet(
-                                  sheetCtx,
-                                  '${entry.key} (Study)',
-                                  qs,
-                                  studyMode: true,
-                                ),
-                                child: const Text('Study'),
-                              ),
-                              const SizedBox(width: 4),
-                              OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                                  visualDensity: VisualDensity.compact,
-                                ),
-                                onPressed: () => launchFromSheet(
-                                  sheetCtx,
-                                  '${entry.key} (Timed Drill)',
-                                  qs,
-                                  studyMode: false,
-                                ),
-                                child: const Text('Drill'),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
+                );
+              },
             );
           },
         );

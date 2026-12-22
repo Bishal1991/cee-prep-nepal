@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../app.dart';
 import '../../core/config.dart';
 import '../../core/repository.dart';
+import '../../core/widgets/studio_ui.dart';
 
 Future<void> showAuthDialog(BuildContext context) {
   return showDialog<void>(
@@ -306,24 +307,7 @@ class _AuthDialogState extends ConsumerState<_AuthDialog> {
               // Brand header + close
               Row(
                 children: [
-                  Container(
-                    width: 28,
-                    height: 28,
-                    decoration: BoxDecoration(
-                      color: accent,
-                      borderRadius: BorderRadius.circular(7),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      '+',
-                      style: TextStyle(
-                        color: isDark ? AppColors.darkCanvas : Colors.white,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 17,
-                        height: 1,
-                      ),
-                    ),
-                  ),
+                  const CeeBrandMark(size: 28),
                   const SizedBox(width: 10),
                   Text(
                     'CEE Prep Nepal',
@@ -364,26 +348,23 @@ class _AuthDialogState extends ConsumerState<_AuthDialog> {
               const SizedBox(height: 18),
 
               // Segmented Sign in / Create account toggle
-              SegmentedButton<bool>(
-                showSelectedIcon: false,
-                style: ButtonStyle(
-                  visualDensity: VisualDensity.compact,
-                  shape: WidgetStatePropertyAll(
-                    RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: StudioSegmentedControl<bool>(
+                  segments: const [
+                    StudioSegment(value: false, label: 'Sign in'),
+                    StudioSegment(value: true, label: 'Create account'),
+                  ],
+                  selected: _isSignUp,
+                  onChanged: (val) {
+                    if (busy) return;
+                    setState(() {
+                      _isSignUp = val;
+                      _error = null;
+                      _info = null;
+                    });
+                  },
                 ),
-                segments: const [
-                  ButtonSegment(value: false, label: Text('Sign in')),
-                  ButtonSegment(value: true, label: Text('Create account')),
-                ],
-                selected: {_isSignUp},
-                onSelectionChanged: busy
-                    ? null
-                    : (s) => setState(() {
-                          _isSignUp = s.first;
-                          _error = null;
-                          _info = null;
-                        }),
               ),
               const SizedBox(height: 18),
 
