@@ -1,5 +1,7 @@
 # CEE Prep Nepal (Flutter Web PWA + Supabase)
 
+**Live Site:** [cee-prep-nepal.pages.dev](https://cee-prep-nepal.pages.dev/) · [Past Papers](https://cee-prep-nepal.pages.dev/papers/) · [Subjects](https://cee-prep-nepal.pages.dev/subjects/) · [Launch App](https://cee-prep-nepal.pages.dev/app/)
+
 A web-first Flutter **PWA** for Nepal's **MEC Common Entrance Examination (CEE)** featuring:
 - **Real CEE Exam Simulator** (timer, question palette, `-0.25` negative marking, LaTeX math, explanations)
 - **2-Layer High-Yield Prediction Engine** (Statistical Concept Probability + Verified Predicted Sets)
